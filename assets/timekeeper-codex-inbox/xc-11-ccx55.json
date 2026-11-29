@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-29T12:22:02.783Z",
+  "updatedAt": "2026-11-29T12:27:02.743Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-29T12:22:04.584Z",
+    "observedAt": "2026-11-29T12:27:03.600Z",
     "primary": {
       "usedPercent": 73,
       "remainingPercent": 27,
@@ -2705,6 +2705,52 @@
         "output_tokens": 1236,
         "reasoning_output_tokens": 490
       }
+    },
+    {
+      "id": "codex-33f1dc3033065f34d52e5611",
+      "threadId": "01a22725-d3f9-7950-b81c-1c5f77da4590",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-29T11:52:01.263Z",
+      "endTime": "2026-11-29T12:10:01.475Z",
+      "wallSeconds": 1042,
+      "focusFactor": 0.2495,
+      "effectiveSeconds": 260,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 1041,
+          "effectiveSeconds": 260
+        }
+      ],
+      "description": "Codex: email-helper"
     }
   ]
 }
