@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-29T10:57:02.658Z",
+  "updatedAt": "2026-11-29T11:02:02.643Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-29T10:57:04.402Z",
+    "observedAt": "2026-11-29T11:02:04.986Z",
     "primary": {
       "usedPercent": 71,
       "remainingPercent": 29,
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/timekeeper",
+      "displayPath": "GitHub/TimeKeeper",
+      "projectFolder": "TimeKeeper",
+      "repoName": "TimeKeeper",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-29T11:02:01.721Z"
+    },
     {
       "key": "documents/codex/2026-11-29/my-codex-remote-connected-pc-just",
       "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
@@ -40,7 +54,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-29T10:56:52.365Z"
+      "lastSeenAt": "2026-11-29T11:02:00.730Z"
     },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -69,20 +83,6 @@
       "sessionCount": 2,
       "assistantSessionCount": 2,
       "lastSeenAt": "2026-11-29T10:28:56.579Z"
-    },
-    {
-      "key": "github/timekeeper",
-      "displayPath": "GitHub/TimeKeeper",
-      "projectFolder": "TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-29T10:28:18.006Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -138,7 +138,7 @@
       "match": "IFLAI",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-29T10:56:56.082Z"
+      "lastSeenAt": "2026-11-29T11:01:58.976Z"
     },
     {
       "key": "github/anders/bao",
@@ -152,7 +152,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-29T10:56:50.712Z"
+      "lastSeenAt": "2026-11-29T11:00:01.901Z"
     },
     {
       "key": "github/anders/structured al",
@@ -171,6 +171,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a22665-331a-7442-8582-3f389184aee7",
+      "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/TimeKeeper",
+      "repoName": "TimeKeeper",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 699,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-29T11:02:01.721Z"
+    },
+    {
       "key": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
       "sessionId": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
       "title": "",
@@ -183,9 +200,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 672,
+      "activityCount": 848,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T10:56:52.365Z"
+      "lastSeenAt": "2026-11-29T11:02:00.730Z"
     },
     {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
@@ -220,23 +237,6 @@
       "activityCount": 30363,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-29T10:28:56.579Z"
-    },
-    {
-      "key": "01a22665-331a-7442-8582-3f389184aee7",
-      "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 538,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T10:28:18.006Z"
     },
     {
       "key": "01a1acd8-8895-71f0-ad02-b3e6143e2b88",
@@ -326,7 +326,7 @@
     {
       "key": "01a226f3-190d-7a01-bc64-c96d04fbe2a5",
       "sessionId": "01a226f3-190d-7a01-bc64-c96d04fbe2a5",
-      "title": "",
+      "title": "IFLAI LinkedIn invitation list",
       "threadSource": "",
       "displayPath": "GitHub/IFLAI/email-helper",
       "repoName": "email-helper",
@@ -336,9 +336,9 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 18,
+      "activityCount": 98,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T10:56:56.082Z"
+      "lastSeenAt": "2026-11-29T11:01:58.976Z"
     },
     {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
@@ -353,9 +353,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 202,
+      "activityCount": 305,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T10:56:50.712Z"
+      "lastSeenAt": "2026-11-29T11:00:01.901Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
