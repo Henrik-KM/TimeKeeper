@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-29T16:22:02.122Z",
+  "updatedAt": "2026-11-29T16:27:02.142Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-29T16:22:04.593Z",
+    "observedAt": "2026-11-29T16:27:03.848Z",
     "primary": {
       "usedPercent": 74,
       "remainingPercent": 26,
@@ -2815,6 +2815,52 @@
         }
       ],
       "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-76672a416cdc59d6ea0f5532",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-29T15:45:27.476Z",
+      "endTime": "2026-11-29T16:07:59.579Z",
+      "wallSeconds": 888,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 444,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 888,
+          "effectiveSeconds": 444
+        }
+      ],
+      "description": "Codex: Stanford family visas"
     },
     {
       "id": "codex-94bc13bded3d35f2c7489b41",
