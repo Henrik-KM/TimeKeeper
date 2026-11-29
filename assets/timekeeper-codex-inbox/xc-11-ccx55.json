@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-29T18:47:02.362Z",
+  "updatedAt": "2026-11-29T18:52:02.456Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-29T18:47:04.638Z",
+    "observedAt": "2026-11-29T18:52:04.201Z",
     "primary": {
       "usedPercent": 74,
       "remainingPercent": 26,
@@ -3031,6 +3031,38 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-b1d02604c120b98cc066cb02",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-29T18:29:22.676Z",
+      "endTime": "2026-11-29T18:30:29.292Z",
+      "wallSeconds": 66,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 33,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 66,
+          "effectiveSeconds": 33
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
