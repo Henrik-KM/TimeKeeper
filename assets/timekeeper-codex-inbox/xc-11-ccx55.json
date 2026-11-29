@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-29T11:17:04.249Z",
+  "updatedAt": "2026-11-29T11:22:02.671Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-29T11:17:06.791Z",
+    "observedAt": "2026-11-29T11:22:05.487Z",
     "primary": {
       "usedPercent": 72,
       "remainingPercent": 28,
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "documents/codex/2026-11-29/my-codex-remote-connected-pc-just",
-      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
-      "projectFolder": "",
-      "repoName": "my-codex-remote-connected-pc-just",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-29T11:17:03.540Z"
-    },
     {
       "key": "github/timekeeper",
       "displayPath": "GitHub/TimeKeeper",
@@ -54,7 +40,21 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-29T11:16:54.359Z"
+      "lastSeenAt": "2026-11-29T11:22:03.012Z"
+    },
+    {
+      "key": "documents/codex/2026-11-29/my-codex-remote-connected-pc-just",
+      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
+      "projectFolder": "",
+      "repoName": "my-codex-remote-connected-pc-just",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-29T11:20:30.343Z"
     },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -171,23 +171,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
-      "sessionId": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
-      "repoName": "my-codex-remote-connected-pc-just",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 1108,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T11:17:03.540Z"
-    },
-    {
       "key": "01a22665-331a-7442-8582-3f389184aee7",
       "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
       "title": "",
@@ -200,9 +183,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 974,
+      "activityCount": 1045,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T11:16:54.359Z"
+      "lastSeenAt": "2026-11-29T11:22:03.012Z"
+    },
+    {
+      "key": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
+      "sessionId": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
+      "repoName": "my-codex-remote-connected-pc-just",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 1186,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-29T11:20:30.343Z"
     },
     {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
@@ -2568,6 +2568,52 @@
         }
       ],
       "description": "Codex: Stanford budget"
+    },
+    {
+      "id": "codex-8c9705737a824e5f5763dc43",
+      "threadId": "01a226f3-190d-7a01-bc64-c96d04fbe2a5",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-29T10:56:35.923Z",
+      "endTime": "2026-11-29T11:04:40.123Z",
+      "wallSeconds": 484,
+      "focusFactor": 0.2479,
+      "effectiveSeconds": 120,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 1,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 482,
+          "effectiveSeconds": 120
+        }
+      ],
+      "description": "Codex: IFLAI LinkedIn invitation list"
     }
   ]
 }
