@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-29T11:27:02.611Z",
+  "updatedAt": "2026-11-29T11:32:02.658Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,17 +17,31 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-29T11:27:04.733Z",
+    "observedAt": "2026-11-29T11:32:04.537Z",
     "primary": {
       "usedPercent": 72,
       "remainingPercent": 28,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-04T07:22:35.000Z"
+      "resetsAt": "2026-12-04T07:22:34.000Z"
     },
     "secondary": null
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "documents/codex/2026-11-29/my-codex-remote-connected-pc-just",
+      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
+      "projectFolder": "",
+      "repoName": "my-codex-remote-connected-pc-just",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-29T11:31:48.841Z"
+    },
     {
       "key": "github/timekeeper",
       "displayPath": "GitHub/TimeKeeper",
@@ -41,20 +55,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-11-29T11:22:18.084Z"
-    },
-    {
-      "key": "documents/codex/2026-11-29/my-codex-remote-connected-pc-just",
-      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
-      "projectFolder": "",
-      "repoName": "my-codex-remote-connected-pc-just",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-29T11:20:30.343Z"
     },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -127,6 +127,20 @@
       "lastSeenAt": "2026-11-25T16:23:31.768Z"
     },
     {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 6,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-11-29T11:32:00.957Z"
+    },
+    {
       "key": "github/iflai/email-helper",
       "displayPath": "GitHub/IFLAI/email-helper",
       "projectFolder": "IFLAI",
@@ -139,20 +153,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-11-29T11:04:40.123Z"
-    },
-    {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 6,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-29T11:00:01.901Z"
     },
     {
       "key": "github/anders/structured al",
@@ -171,6 +171,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
+      "sessionId": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
+      "repoName": "my-codex-remote-connected-pc-just",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 1278,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-29T11:31:48.841Z"
+    },
+    {
       "key": "01a22665-331a-7442-8582-3f389184aee7",
       "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
       "title": "",
@@ -186,23 +203,6 @@
       "activityCount": 1059,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-29T11:22:18.084Z"
-    },
-    {
-      "key": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
-      "sessionId": "01a22667-0b4a-70f3-9cab-97b2a86b94f8",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "Documents/Codex/2026-11-29/my-codex-remote-connected-pc-just",
-      "repoName": "my-codex-remote-connected-pc-just",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 1186,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T11:20:30.343Z"
     },
     {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
@@ -324,6 +324,23 @@
       "lastSeenAt": "2026-11-25T16:23:31.768Z"
     },
     {
+      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "title": "Stanford budget",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 430,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-29T11:32:00.957Z"
+    },
+    {
       "key": "01a226f3-190d-7a01-bc64-c96d04fbe2a5",
       "sessionId": "01a226f3-190d-7a01-bc64-c96d04fbe2a5",
       "title": "IFLAI LinkedIn invitation list",
@@ -339,23 +356,6 @@
       "activityCount": 136,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-29T11:04:40.123Z"
-    },
-    {
-      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "title": "Stanford budget",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 305,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T11:00:01.901Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
