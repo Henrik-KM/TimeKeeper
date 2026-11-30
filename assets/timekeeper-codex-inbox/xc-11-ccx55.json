@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T08:17:02.665Z",
+  "updatedAt": "2026-11-30T08:22:02.642Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T08:17:04.963Z",
+    "observedAt": "2026-11-30T08:22:05.904Z",
     "primary": {
       "usedPercent": 75,
       "remainingPercent": 25,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-30T08:16:46.973Z"
+      "lastSeenAt": "2026-11-30T08:17:37.700Z"
     },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -183,9 +183,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 30697,
+      "activityCount": 30711,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T08:16:46.973Z"
+      "lastSeenAt": "2026-11-30T08:17:37.700Z"
     },
     {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
@@ -2902,6 +2902,102 @@
         "output_tokens": 665,
         "reasoning_output_tokens": 288
       }
+    },
+    {
+      "id": "codex-a8ab4164fa5e8ccac210bedb",
+      "threadId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T07:58:35.100Z",
+      "endTime": "2026-11-30T08:00:25.718Z",
+      "wallSeconds": 109,
+      "focusFactor": 0.4954,
+      "effectiveSeconds": 54,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 109,
+          "effectiveSeconds": 54
+        }
+      ],
+      "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-8a2b5a2472a88c2b276a61ae",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T07:58:35.267Z",
+      "endTime": "2026-11-30T08:01:54.923Z",
+      "wallSeconds": 199,
+      "focusFactor": 0.4975,
+      "effectiveSeconds": 99,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 199,
+          "effectiveSeconds": 99
+        }
+      ],
+      "description": "Codex: Stanford family visas"
+    },
+    {
+      "id": "codex-321663ac0dd828255aff9360",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T07:59:04.982Z",
+      "endTime": "2026-11-30T08:00:43.429Z",
+      "wallSeconds": 98,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 49,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 98,
+          "effectiveSeconds": 49
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
     }
   ]
 }
