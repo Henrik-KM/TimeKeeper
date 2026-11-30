@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "laptop-nrd4bv2g-ccx55",
-  "updatedAt": "2026-11-30T13:52:02.379Z",
+  "updatedAt": "2026-11-30T15:47:41.974Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T13:52:03.229Z",
+    "observedAt": "2026-11-30T15:47:43.119Z",
     "primary": {
-      "usedPercent": 80,
-      "remainingPercent": 20,
+      "usedPercent": 81,
+      "remainingPercent": 19,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-04T07:22:34.000Z"
     },
@@ -103,5 +103,52 @@
     "estimatedSessions": 0,
     "blocker": ""
   },
-  "records": []
+  "records": [
+    {
+      "id": "codex-93e61202c5a55b9c3f7ad722",
+      "threadId": "01a22c9a-be66-7ec2-88af-6031bf16dcec",
+      "projectKey": "IFLAI",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-30T13:17:49.126Z",
+      "endTime": "2026-11-30T13:36:01.274Z",
+      "wallSeconds": 619,
+      "focusFactor": 0.4992,
+      "effectiveSeconds": 309,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 618,
+          "effectiveSeconds": 309
+        }
+      ],
+      "description": "Codex: Draft Jonna meeting invite"
+    }
+  ]
 }
