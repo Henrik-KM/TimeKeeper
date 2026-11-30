@@ -3,7 +3,7 @@
   "focusPolicyVersion": 3,
   "source": "timekeeper-claude-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T09:06:01.754Z",
+  "updatedAt": "2026-11-30T10:26:02.082Z",
   "rangeStart": "2026-10-31T23:00:00.000Z",
   "lookbackDays": 30,
   "retractedExternalIds": [
@@ -7471,6 +7471,42 @@
         }
       ],
       "focusFactor": 0.4545,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:a0c197231f5d3c0f4809740b1fbf5601",
+      "sessionId": "324dfc25-af33-4f63-958a-308220844375",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "Anders",
+      "description": "Claude: Anders",
+      "startTime": "2026-11-30T09:19:54.284Z",
+      "endTime": "2026-11-30T10:07:41.222Z",
+      "wallSeconds": 1802,
+      "effectiveSeconds": 909,
+      "delegatedSessionCount": 2,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 1802,
+          "effectiveSeconds": 901
+        },
+        {
+          "role": "subagent",
+          "model": "haiku",
+          "factor": 0.3,
+          "creditMultiplier": 0.35,
+          "creditedFactor": 0.105,
+          "wallSeconds": 77,
+          "effectiveSeconds": 8
+        }
+      ],
+      "focusFactor": 0.5044,
       "focusPolicyVersion": 3,
       "delegationCredit": 0.35
     }
