@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T07:57:02.580Z",
+  "updatedAt": "2026-11-30T08:02:02.629Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T07:57:04.092Z",
+    "observedAt": "2026-11-30T08:02:05.843Z",
     "primary": {
       "usedPercent": 74,
       "remainingPercent": 26,
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-11-30T08:02:02.548Z"
+    },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
       "displayPath": "Documents/Codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -69,20 +83,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-11-29T11:22:18.084Z"
-    },
-    {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-29T10:28:56.579Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -127,6 +127,20 @@
       "lastSeenAt": "2026-11-25T16:23:31.768Z"
     },
     {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 6,
+      "assistantSessionCount": 6,
+      "lastSeenAt": "2026-11-30T08:01:54.923Z"
+    },
+    {
       "key": "github/iflai/email-helper",
       "displayPath": "GitHub/IFLAI/email-helper",
       "projectFolder": "IFLAI",
@@ -153,23 +167,26 @@
       "sessionCount": 3,
       "assistantSessionCount": 3,
       "lastSeenAt": "2026-11-30T06:31:13.790Z"
-    },
-    {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 6,
-      "assistantSessionCount": 6,
-      "lastSeenAt": "2026-11-29T16:07:59.579Z"
     }
   ],
   "sessionMappingAudit": [
+    {
+      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 30447,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T08:02:02.548Z"
+    },
     {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
       "sessionId": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
@@ -220,23 +237,6 @@
       "activityCount": 1059,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-29T11:22:18.084Z"
-    },
-    {
-      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 30363,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T10:28:56.579Z"
     },
     {
       "key": "01a1acd8-8895-71f0-ad02-b3e6143e2b88",
@@ -324,6 +324,57 @@
       "lastSeenAt": "2026-11-25T16:23:31.768Z"
     },
     {
+      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "title": "Stanford family visas",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 451,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T08:01:54.923Z"
+    },
+    {
+      "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "title": "Stanford travel and arrival",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 251,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T08:00:43.429Z"
+    },
+    {
+      "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "sessionId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "title": "Stanford IP and legal",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 265,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T08:00:25.718Z"
+    },
+    {
       "key": "01a22b72-4a6f-7590-bd59-b1c3a3451cbd",
       "sessionId": "01a22b72-4a6f-7590-bd59-b1c3a3451cbd",
       "title": "",
@@ -358,40 +409,6 @@
       "lastSeenAt": "2026-11-30T06:31:13.790Z"
     },
     {
-      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "title": "Stanford family visas",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 371,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T16:07:59.579Z"
-    },
-    {
-      "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "title": "Stanford travel and arrival",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 150,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T16:04:03.013Z"
-    },
-    {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
       "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
       "title": "Stanford budget",
@@ -407,23 +424,6 @@
       "activityCount": 584,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-29T16:02:46.647Z"
-    },
-    {
-      "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
-      "sessionId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
-      "title": "Stanford IP and legal",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 177,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-29T16:02:19.820Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
