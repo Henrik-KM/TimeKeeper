@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T18:17:01.996Z",
+  "updatedAt": "2026-11-30T18:22:01.857Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T18:17:03.815Z",
+    "observedAt": "2026-11-30T18:22:03.461Z",
     "primary": {
-      "usedPercent": 84,
-      "remainingPercent": 16,
+      "usedPercent": 85,
+      "remainingPercent": 15,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-04T07:22:34.000Z"
     },
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
-      "displayPath": "Documents/Codex/2026-11-29/my-other-pc-just-crashed-it",
-      "projectFolder": "",
-      "repoName": "my-other-pc-just-crashed-it",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T18:17:04.215Z"
-    },
     {
       "key": "github/mathem-agent",
       "displayPath": "GitHub/Mathem-agent",
@@ -54,7 +40,35 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T18:17:03.785Z"
+      "lastSeenAt": "2026-11-30T18:22:05.054Z"
+    },
+    {
+      "key": "github/income-agents",
+      "displayPath": "GitHub/income-agents",
+      "projectFolder": "income-agents",
+      "repoName": "income-agents",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-11-30T18:22:00.308Z"
+    },
+    {
+      "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
+      "displayPath": "Documents/Codex/2026-11-29/my-other-pc-just-crashed-it",
+      "projectFolder": "",
+      "repoName": "my-other-pc-just-crashed-it",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-30T18:18:42.763Z"
     },
     {
       "key": "github/scholarships",
@@ -69,20 +83,6 @@
       "sessionCount": 2,
       "assistantSessionCount": 2,
       "lastSeenAt": "2026-11-30T17:51:34.261Z"
-    },
-    {
-      "key": "github/income-agents",
-      "displayPath": "GitHub/income-agents",
-      "projectFolder": "income-agents",
-      "repoName": "income-agents",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T17:19:49.179Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -227,23 +227,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
-      "sessionId": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "Documents/Codex/2026-11-29/my-other-pc-just-crashed-it",
-      "repoName": "my-other-pc-just-crashed-it",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 4738,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T18:17:04.215Z"
-    },
-    {
       "key": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
       "sessionId": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
       "title": "",
@@ -256,9 +239,43 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 8703,
+      "activityCount": 8820,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T18:17:03.785Z"
+      "lastSeenAt": "2026-11-30T18:22:05.054Z"
+    },
+    {
+      "key": "01a22dac-eb70-7bd1-8449-2f574e180c7c",
+      "sessionId": "01a22dac-eb70-7bd1-8449-2f574e180c7c",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/income-agents",
+      "repoName": "income-agents",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 470,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T18:22:00.308Z"
+    },
+    {
+      "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
+      "sessionId": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "Documents/Codex/2026-11-29/my-other-pc-just-crashed-it",
+      "repoName": "my-other-pc-just-crashed-it",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 4778,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T18:18:42.763Z"
     },
     {
       "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
@@ -3938,6 +3955,38 @@
         }
       ],
       "description": "Codex: Stanford family visas"
+    },
+    {
+      "id": "codex-7a9106885d619896104210de",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T17:58:54.695Z",
+      "endTime": "2026-11-30T18:02:24.158Z",
+      "wallSeconds": 209,
+      "focusFactor": 0.4976,
+      "effectiveSeconds": 104,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 209,
+          "effectiveSeconds": 104
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
