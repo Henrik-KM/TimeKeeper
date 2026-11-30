@@ -1,0 +1,76 @@
+{
+  "version": 5,
+  "activityPolicyVersion": 1,
+  "schemaVersion": 2,
+  "source": "timekeeper-codex-bridge",
+  "machineId": "laptop-nrd4bv2g-ccx55",
+  "updatedAt": "2026-11-30T11:28:56.298Z",
+  "dayStart": "2026-11-29T23:00:00.000Z",
+  "rangeStart": "2026-09-01T22:00:00.000Z",
+  "lookbackDays": 90,
+  "recentLookbackDays": 7,
+  "policyBackfillRepositories": [
+    "research",
+    "email-helper"
+  ],
+  "policyBackfillSessions": [
+    "01a05bde-fee1-7303-89e3-8f54b5e16505"
+  ],
+  "usageLimits": {
+    "observedAt": "2026-11-30T11:28:57.103Z",
+    "primary": {
+      "usedPercent": 80,
+      "remainingPercent": 20,
+      "windowMinutes": 10080,
+      "resetsAt": "2026-12-04T07:22:34.000Z"
+    },
+    "secondary": null
+  },
+  "retractedExternalIds": [],
+  "mappingAudit": [
+    {
+      "key": "documents/codex/2026-11-30/please-download-and-setup-the-timekeeper",
+      "displayPath": "Documents/Codex/2026-11-30/please-download-and-setup-the-timekeeper",
+      "projectFolder": "",
+      "repoName": "please-download-and-setup-the-timekeeper",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-30T11:28:55.889Z"
+    }
+  ],
+  "sessionMappingAudit": [
+    {
+      "key": "01a22c17-6146-7b53-90bf-764c1abbff05",
+      "sessionId": "01a22c17-6146-7b53-90bf-764c1abbff05",
+      "title": "Set up Timekeeper under GitHub",
+      "threadSource": "user",
+      "displayPath": "Documents/Codex/2026-11-30/please-download-and-setup-the-timekeeper",
+      "repoName": "please-download-and-setup-the-timekeeper",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 498,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T11:28:55.889Z"
+    }
+  ],
+  "emailUsageAudit": {
+    "source": "henrik-email",
+    "discovered": 0,
+    "imported": 0,
+    "invalid": 0,
+    "outsideWindow": 0,
+    "duplicateSessions": 0,
+    "estimatedSessions": 0,
+    "blocker": ""
+  },
+  "records": []
+}
