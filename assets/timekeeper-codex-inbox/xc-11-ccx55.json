@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T18:22:01.857Z",
+  "updatedAt": "2026-11-30T18:27:01.897Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T18:22:03.461Z",
+    "observedAt": "2026-11-30T18:27:03.451Z",
     "primary": {
-      "usedPercent": 85,
-      "remainingPercent": 15,
+      "usedPercent": 86,
+      "remainingPercent": 14,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-04T07:22:34.000Z"
     },
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "github/mathem-agent",
-      "displayPath": "GitHub/Mathem-agent",
-      "projectFolder": "Mathem-agent",
-      "repoName": "Mathem-agent",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T18:22:05.054Z"
-    },
     {
       "key": "github/income-agents",
       "displayPath": "GitHub/income-agents",
@@ -54,7 +40,21 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-30T18:22:00.308Z"
+      "lastSeenAt": "2026-11-30T18:27:01.175Z"
+    },
+    {
+      "key": "github/mathem-agent",
+      "displayPath": "GitHub/Mathem-agent",
+      "projectFolder": "Mathem-agent",
+      "repoName": "Mathem-agent",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-30T18:26:59.670Z"
     },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -227,23 +227,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
-      "sessionId": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Mathem-agent",
-      "repoName": "Mathem-agent",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 8820,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T18:22:05.054Z"
-    },
-    {
       "key": "01a22dac-eb70-7bd1-8449-2f574e180c7c",
       "sessionId": "01a22dac-eb70-7bd1-8449-2f574e180c7c",
       "title": "",
@@ -256,9 +239,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 470,
+      "activityCount": 915,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T18:22:00.308Z"
+      "lastSeenAt": "2026-11-30T18:27:01.175Z"
+    },
+    {
+      "key": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
+      "sessionId": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Mathem-agent",
+      "repoName": "Mathem-agent",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 8958,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T18:26:59.670Z"
     },
     {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
@@ -3984,6 +3984,38 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 209,
           "effectiveSeconds": 104
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-51a6362e25d441f5dd3f77f8",
+      "threadId": "01a22215-f6be-7693-bb06-1b29827fa6e0",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T18:00:24.571Z",
+      "endTime": "2026-11-30T18:05:48.427Z",
+      "wallSeconds": 323,
+      "focusFactor": 0.7492,
+      "effectiveSeconds": 242,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 323,
+          "effectiveSeconds": 242
         }
       ],
       "description": "Codex: Structured AL"
