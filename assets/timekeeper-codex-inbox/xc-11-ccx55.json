@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T10:17:02.074Z",
+  "updatedAt": "2026-11-30T10:22:02.200Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T10:17:05.280Z",
+    "observedAt": "2026-11-30T10:22:06.560Z",
     "primary": {
       "usedPercent": 78,
       "remainingPercent": 22,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T10:17:04.737Z"
+      "lastSeenAt": "2026-11-30T10:21:51.414Z"
     },
     {
       "key": "documents/codex/2026-11-30/plea",
@@ -54,7 +54,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T10:16:56.866Z"
+      "lastSeenAt": "2026-11-30T10:21:46.261Z"
     },
     {
       "key": "github/scholarships",
@@ -197,9 +197,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 4180,
+      "activityCount": 4294,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T10:17:04.737Z"
+      "lastSeenAt": "2026-11-30T10:21:51.414Z"
     },
     {
       "key": "01a22bbe-f6d4-7c02-8ac8-c38b7aeb9faa",
@@ -214,9 +214,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 1210,
+      "activityCount": 1315,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T10:16:56.866Z"
+      "lastSeenAt": "2026-11-30T10:21:46.261Z"
     },
     {
       "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
@@ -561,8 +561,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 4,
-    "imported": 4,
+    "discovered": 5,
+    "imported": 5,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -3290,6 +3290,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 6500,
         "reasoning_output_tokens": 2410
+      }
+    },
+    {
+      "id": "codex-fbda7995032efc7a4059ce5d",
+      "threadId": "01a22bf5-d827-7ea0-a673-603cf1bd9703",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-30T10:17:40.479Z",
+      "endTime": "2026-11-30T10:20:52.057Z",
+      "wallSeconds": 191,
+      "focusFactor": 0.2461,
+      "effectiveSeconds": 47,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 191,
+          "effectiveSeconds": 47
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 521888,
+        "cached_input_tokens": 446976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6352,
+        "reasoning_output_tokens": 2149
       }
     }
   ]
