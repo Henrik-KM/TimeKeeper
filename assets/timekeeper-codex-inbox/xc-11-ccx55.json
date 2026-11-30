@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T10:27:02.698Z",
+  "updatedAt": "2026-11-30T10:32:01.921Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T10:27:22.020Z",
+    "observedAt": "2026-11-30T10:32:04.035Z",
     "primary": {
       "usedPercent": 78,
       "remainingPercent": 22,
@@ -561,8 +561,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 5,
-    "imported": 5,
+    "discovered": 7,
+    "imported": 7,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -3332,6 +3332,90 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 6352,
         "reasoning_output_tokens": 2149
+      }
+    },
+    {
+      "id": "codex-29b66650b3f2182ea66c11ea",
+      "threadId": "01a22bff-2417-7ec1-9c92-1033535baf70",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-30T10:27:49.717Z",
+      "endTime": "2026-11-30T10:28:37.576Z",
+      "wallSeconds": 47,
+      "focusFactor": 0.234,
+      "effectiveSeconds": 11,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 47,
+          "effectiveSeconds": 11
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 163918,
+        "cached_input_tokens": 110464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1068,
+        "reasoning_output_tokens": 282
+      }
+    },
+    {
+      "id": "codex-9cc29f86f8514df15f837313",
+      "threadId": "01a22c02-4d50-78e3-bff8-46180079ca66",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-30T10:31:17.296Z",
+      "endTime": "2026-11-30T10:31:48.452Z",
+      "wallSeconds": 31,
+      "focusFactor": 0.2258,
+      "effectiveSeconds": 7,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 31,
+          "effectiveSeconds": 7
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 85753,
+        "cached_input_tokens": 52480,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 774,
+        "reasoning_output_tokens": 197
       }
     }
   ]
