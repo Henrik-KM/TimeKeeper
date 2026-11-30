@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T10:02:02.327Z",
+  "updatedAt": "2026-11-30T10:07:02.078Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T10:02:05.957Z",
+    "observedAt": "2026-11-30T10:07:05.446Z",
     "primary": {
       "usedPercent": 77,
       "remainingPercent": 23,
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "documents/codex/2026-11-30/plea",
-      "displayPath": "Documents/Codex/2026-11-30/plea",
-      "projectFolder": "",
-      "repoName": "plea",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T10:02:03.142Z"
-    },
     {
       "key": "documents/codex/2026-11-29/my-other-pc-just-crashed-it",
       "displayPath": "Documents/Codex/2026-11-29/my-other-pc-just-crashed-it",
@@ -54,7 +40,21 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-30T10:02:00.220Z"
+      "lastSeenAt": "2026-11-30T10:07:03.994Z"
+    },
+    {
+      "key": "documents/codex/2026-11-30/plea",
+      "displayPath": "Documents/Codex/2026-11-30/plea",
+      "projectFolder": "",
+      "repoName": "plea",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-30T10:07:01.195Z"
     },
     {
       "key": "github/scholarships",
@@ -185,23 +185,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a22bbe-f6d4-7c02-8ac8-c38b7aeb9faa",
-      "sessionId": "01a22bbe-f6d4-7c02-8ac8-c38b7aeb9faa",
-      "title": "Back up GitHub repositories",
-      "threadSource": "user",
-      "displayPath": "Documents/Codex/2026-11-30/plea",
-      "repoName": "plea",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 889,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T10:02:03.142Z"
-    },
-    {
       "key": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
       "sessionId": "01a22649-d22d-7a73-b80b-ffe90c0ac2b7",
       "title": "",
@@ -214,9 +197,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 3739,
+      "activityCount": 3868,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T10:02:00.220Z"
+      "lastSeenAt": "2026-11-30T10:07:03.994Z"
+    },
+    {
+      "key": "01a22bbe-f6d4-7c02-8ac8-c38b7aeb9faa",
+      "sessionId": "01a22bbe-f6d4-7c02-8ac8-c38b7aeb9faa",
+      "title": "Back up GitHub repositories",
+      "threadSource": "user",
+      "displayPath": "Documents/Codex/2026-11-30/plea",
+      "repoName": "plea",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 1015,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-30T10:07:01.195Z"
     },
     {
       "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
@@ -3182,6 +3182,38 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 366,
           "effectiveSeconds": 183
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-3e34e9cca1874f62b071b6fd",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T09:21:31.727Z",
+      "endTime": "2026-11-30T09:45:53.372Z",
+      "wallSeconds": 1461,
+      "focusFactor": 0.4997,
+      "effectiveSeconds": 730,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1461,
+          "effectiveSeconds": 730
         }
       ],
       "description": "Codex: Stanford housing and payment"
