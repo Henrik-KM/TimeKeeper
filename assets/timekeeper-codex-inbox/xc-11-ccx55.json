@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-11-30T17:22:02.773Z",
+  "updatedAt": "2026-11-30T17:27:02.770Z",
   "dayStart": "2026-11-29T23:00:00.000Z",
   "rangeStart": "2026-09-01T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-30T17:22:05.143Z",
+    "observedAt": "2026-11-30T17:27:04.400Z",
     "primary": {
       "usedPercent": 83,
       "remainingPercent": 17,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-30T17:22:09.552Z"
+      "lastSeenAt": "2026-11-30T17:27:10.224Z"
     },
     {
       "key": "github/income-agents",
@@ -166,7 +166,7 @@
       "match": "Anders",
       "sessionCount": 3,
       "assistantSessionCount": 3,
-      "lastSeenAt": "2026-11-30T17:22:07.444Z"
+      "lastSeenAt": "2026-11-30T17:25:52.954Z"
     },
     {
       "key": "github/anders/bao",
@@ -239,9 +239,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 31179,
+      "activityCount": 31224,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T17:22:09.552Z"
+      "lastSeenAt": "2026-11-30T17:27:10.224Z"
     },
     {
       "key": "01a181eb-f7e7-7fc1-ba6a-b6b8cf54d076",
@@ -426,9 +426,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 9827,
+      "activityCount": 9914,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T17:22:07.444Z"
+      "lastSeenAt": "2026-11-30T17:25:52.954Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
@@ -3716,6 +3716,38 @@
       "description": "Codex: Review website improvements"
     },
     {
+      "id": "codex-616e092593dba3274826643e",
+      "threadId": "01a22cbc-0b79-7591-965d-4718cd7d3357",
+      "projectKey": "Web",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-30T17:01:39.174Z",
+      "endTime": "2026-11-30T17:07:55.651Z",
+      "wallSeconds": 376,
+      "focusFactor": 0.75,
+      "effectiveSeconds": 282,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 376,
+          "effectiveSeconds": 282
+        }
+      ],
+      "description": "Codex: Review website improvements"
+    },
+    {
       "id": "codex-3d4c6d7c9fcbf70b96090ada",
       "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
       "projectKey": "Bao",
@@ -3746,6 +3778,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-140fb367adc08456849000fe",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-30T17:02:07.871Z",
+      "endTime": "2026-11-30T17:06:41.606Z",
+      "wallSeconds": 273,
+      "focusFactor": 0.4982,
+      "effectiveSeconds": 136,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 273,
+          "effectiveSeconds": 136
+        }
+      ],
+      "description": "Codex: Stanford budget"
     },
     {
       "id": "codex-9496775d1ef90eae9cc1bc84",
