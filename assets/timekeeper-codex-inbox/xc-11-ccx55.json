@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T07:57:01.895Z",
+  "updatedAt": "2026-12-01T08:02:01.965Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T07:57:03.789Z",
+    "observedAt": "2026-12-01T08:02:03.720Z",
     "primary": {
-      "usedPercent": 24,
-      "remainingPercent": 76,
+      "usedPercent": 26,
+      "remainingPercent": 74,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-12-01T08:02:04.286Z"
+    },
     {
       "key": "documents/chatgpt/iflai",
       "displayPath": "Documents/ChatGPT/IFLAI",
@@ -40,7 +54,7 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-01T07:56:52.838Z"
+      "lastSeenAt": "2026-12-01T08:02:00.094Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -99,20 +113,6 @@
       "lastSeenAt": "2026-11-30T19:04:51.180Z"
     },
     {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-11-30T17:51:34.261Z"
-    },
-    {
       "key": "documents/codex/2026-11-30/plea",
       "displayPath": "Documents/Codex/2026-11-30/plea",
       "projectFolder": "",
@@ -169,20 +169,6 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 6,
-      "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-01T07:57:02.924Z"
-    },
-    {
       "key": "github/anders/structured al",
       "displayPath": "GitHub/Anders/Structured AL",
       "projectFolder": "Anders",
@@ -194,7 +180,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T07:56:59.128Z"
+      "lastSeenAt": "2026-12-01T08:02:02.200Z"
     },
     {
       "key": "github/anders",
@@ -208,7 +194,21 @@
       "match": "Anders",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T07:56:47.236Z"
+      "lastSeenAt": "2026-12-01T08:02:02.188Z"
+    },
+    {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 6,
+      "assistantSessionCount": 6,
+      "lastSeenAt": "2026-12-01T08:02:01.272Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -269,6 +269,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 31720,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T08:02:04.286Z"
+    },
+    {
       "key": "01a23088-f33c-7c80-ac8a-a2a633f87388",
       "sessionId": "01a23088-f33c-7c80-ac8a-a2a633f87388",
       "title": "Draft November Slack workday reports",
@@ -281,9 +298,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 457,
+      "activityCount": 540,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:56:52.838Z"
+      "lastSeenAt": "2026-12-01T08:02:00.094Z"
     },
     {
       "key": "01a2306b-2bb4-75e1-b2d1-316f1d44aa43",
@@ -369,23 +386,6 @@
       "activityCount": 2556,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-30T19:04:51.180Z"
-    },
-    {
-      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 31630,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T17:51:34.261Z"
     },
     {
       "key": "01a181eb-f7e7-7fc1-ba6a-b6b8cf54d076",
@@ -507,23 +507,6 @@
       "lastSeenAt": "2026-11-29T09:28:45.640Z"
     },
     {
-      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "title": "Stanford housing and payment",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 1501,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:57:02.924Z"
-    },
-    {
       "key": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "sessionId": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "title": "",
@@ -536,9 +519,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 1447,
+      "activityCount": 1768,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:56:59.128Z"
+      "lastSeenAt": "2026-12-01T08:02:02.200Z"
     },
     {
       "key": "01a2308b-4c34-7622-9ff4-e6df987a56ec",
@@ -553,9 +536,77 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 1191,
+      "activityCount": 1591,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:56:47.236Z"
+      "lastSeenAt": "2026-12-01T08:02:02.188Z"
+    },
+    {
+      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "title": "Stanford budget",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 948,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T08:02:01.272Z"
+    },
+    {
+      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "title": "Stanford housing and payment",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1568,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T08:02:00.290Z"
+    },
+    {
+      "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Structured AL",
+      "repoName": "Structured AL",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 11142,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T08:01:57.238Z"
+    },
+    {
+      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "title": "Stanford family visas",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 627,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T08:01:43.418Z"
     },
     {
       "key": "01a23075-6af7-7370-92db-1efd316d0c07",
@@ -573,40 +624,6 @@
       "activityCount": 565,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-01T07:55:01.893Z"
-    },
-    {
-      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "title": "Stanford budget",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 921,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:26:04.145Z"
-    },
-    {
-      "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 11129,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T06:53:28.265Z"
     },
     {
       "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
@@ -658,23 +675,6 @@
       "activityCount": 553,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-30T18:05:48.427Z"
-    },
-    {
-      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "title": "Stanford family visas",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 593,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-30T17:11:47.146Z"
     },
     {
       "key": "01a22cbc-0b79-7591-965d-4718cd7d3357",
@@ -799,8 +799,8 @@
   "emailUsageAudit": {
     "source": "henrik-email",
     "discovered": 21,
-    "imported": 20,
-    "invalid": 1,
+    "imported": 21,
+    "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
@@ -4575,6 +4575,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 6418,
         "reasoning_output_tokens": 2000
+      }
+    },
+    {
+      "id": "codex-31e127a5884c62ec296bd207",
+      "threadId": "01a2309b-0c3b-7e72-8db2-eababc813066",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T07:56:36.420Z",
+      "endTime": "2026-12-01T07:57:28.342Z",
+      "wallSeconds": 51,
+      "focusFactor": 0.2353,
+      "effectiveSeconds": 12,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 51,
+          "effectiveSeconds": 12
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 163980,
+        "cached_input_tokens": 111232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1034,
+        "reasoning_output_tokens": 277
       }
     }
   ]
