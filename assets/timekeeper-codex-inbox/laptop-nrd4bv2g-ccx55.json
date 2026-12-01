@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "laptop-nrd4bv2g-ccx55",
-  "updatedAt": "2026-12-01T11:07:02.560Z",
+  "updatedAt": "2026-12-01T11:22:02.707Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T11:07:03.349Z",
+    "observedAt": "2026-12-01T11:22:03.722Z",
     "primary": {
-      "usedPercent": 53,
-      "remainingPercent": 47,
+      "usedPercent": 54,
+      "remainingPercent": 46,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -82,7 +82,7 @@
       "match": "IFLAI",
       "sessionCount": 3,
       "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-01T10:59:41.697Z"
+      "lastSeenAt": "2026-12-01T11:07:44.857Z"
     }
   ],
   "sessionMappingAudit": [
@@ -138,6 +138,23 @@
       "lastSeenAt": "2026-11-30T16:30:06.158Z"
     },
     {
+      "key": "01a2313c-161b-7863-8ab5-776e66d3b81b",
+      "sessionId": "01a2313c-161b-7863-8ab5-776e66d3b81b",
+      "title": "Polish Zeiss email draft",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI",
+      "repoName": "IFLAI",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 202,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T11:07:44.857Z"
+    },
+    {
       "key": "01a2313a-2a4b-7da2-b875-ee67f5c40def",
       "sessionId": "01a2313a-2a4b-7da2-b875-ee67f5c40def",
       "title": "Set up the Zeiss repo",
@@ -153,23 +170,6 @@
       "activityCount": 412,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-01T10:59:41.697Z"
-    },
-    {
-      "key": "01a2313c-161b-7863-8ab5-776e66d3b81b",
-      "sessionId": "01a2313c-161b-7863-8ab5-776e66d3b81b",
-      "title": "Polish Zeiss email draft",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI",
-      "repoName": "IFLAI",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 182,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T10:56:43.997Z"
     },
     {
       "key": "01a22c9a-be66-7ec2-88af-6031bf16dcec",
@@ -277,6 +277,52 @@
         }
       ],
       "description": "Codex: Draft Jonna meeting invite"
+    },
+    {
+      "id": "codex-e6fc4d4563de0dd6a488ca7f",
+      "threadId": "01a2313a-2a4b-7da2-b875-ee67f5c40def",
+      "projectKey": "IFLAI",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T10:50:25.820Z",
+      "endTime": "2026-12-01T10:59:41.697Z",
+      "wallSeconds": 555,
+      "focusFactor": 0.4991,
+      "effectiveSeconds": 277,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 554,
+          "effectiveSeconds": 277
+        }
+      ],
+      "description": "Codex: Set up the Zeiss repo"
     }
   ]
 }
