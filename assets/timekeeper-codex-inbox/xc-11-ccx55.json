@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T07:32:02.316Z",
+  "updatedAt": "2026-12-01T07:37:01.880Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T07:32:05.005Z",
+    "observedAt": "2026-12-01T07:37:03.630Z",
     "primary": {
       "usedPercent": 16,
       "remainingPercent": 84,
@@ -38,9 +38,9 @@
       "projectName": "",
       "matchType": null,
       "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T07:08:58.167Z"
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-12-01T07:36:52.958Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -169,20 +169,6 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 6,
-      "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-01T07:32:02.726Z"
-    },
-    {
       "key": "github/iflai/sem-imaging",
       "displayPath": "GitHub/IFLAI/sem-imaging",
       "projectFolder": "IFLAI",
@@ -194,7 +180,21 @@
       "match": "IFLAI",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T07:31:50.074Z"
+      "lastSeenAt": "2026-12-01T07:36:58.212Z"
+    },
+    {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 6,
+      "assistantSessionCount": 6,
+      "lastSeenAt": "2026-12-01T07:36:57.954Z"
     },
     {
       "key": "github/anders/structured al",
@@ -254,6 +254,23 @@
     }
   ],
   "sessionMappingAudit": [
+    {
+      "key": "01a23088-f33c-7c80-ac8a-a2a633f87388",
+      "sessionId": "01a23088-f33c-7c80-ac8a-a2a633f87388",
+      "title": "Draft November Slack workday reports",
+      "threadSource": "user",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 7,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T07:36:52.958Z"
+    },
     {
       "key": "01a2306b-2bb4-75e1-b2d1-316f1d44aa43",
       "sessionId": "01a2306b-2bb4-75e1-b2d1-316f1d44aa43",
@@ -476,23 +493,6 @@
       "lastSeenAt": "2026-11-29T09:28:45.640Z"
     },
     {
-      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "title": "Stanford housing and payment",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 1040,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:32:02.726Z"
-    },
-    {
       "key": "01a23075-6af7-7370-92db-1efd316d0c07",
       "sessionId": "01a23075-6af7-7370-92db-1efd316d0c07",
       "title": "Draft reply to Balakrishnan",
@@ -505,9 +505,26 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 279,
+      "activityCount": 369,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:31:50.074Z"
+      "lastSeenAt": "2026-12-01T07:36:58.212Z"
+    },
+    {
+      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "title": "Stanford housing and payment",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1104,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T07:36:57.954Z"
     },
     {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
