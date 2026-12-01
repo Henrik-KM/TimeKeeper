@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-11-28T18:31:02.350Z",
+  "updatedAt": "2026-11-28T19:16:02.843Z",
   "dayStart": "2026-11-27T23:00:00.000Z",
   "rangeStart": "2026-08-30T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-28T18:31:04.508Z",
+    "observedAt": "2026-11-28T19:16:07.009Z",
     "primary": {
-      "usedPercent": 48,
-      "remainingPercent": 52,
+      "usedPercent": 57,
+      "remainingPercent": 43,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-04T07:22:34.000Z"
+      "resetsAt": "2026-12-07T19:57:39.000Z"
     },
     "secondary": null
   },
@@ -112,8 +112,8 @@
       "projectName": "Anders",
       "matchType": "githubParentFolder",
       "match": "Anders",
-      "sessionCount": 7,
-      "assistantSessionCount": 7,
+      "sessionCount": 5,
+      "assistantSessionCount": 5,
       "lastSeenAt": "2026-11-28T16:08:46.628Z"
     },
     {
@@ -154,8 +154,8 @@
       "projectName": "IFLAI",
       "matchType": "githubParentFolder",
       "match": "IFLAI",
-      "sessionCount": 7,
-      "assistantSessionCount": 7,
+      "sessionCount": 5,
+      "assistantSessionCount": 5,
       "lastSeenAt": "2026-11-27T13:44:36.035Z"
     },
     {
@@ -660,74 +660,6 @@
       "activityCount": 1909,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-22T09:37:05.573Z"
-    },
-    {
-      "key": "01a1fd5d-9ef2-7281-8740-ffd2397bb6ba",
-      "sessionId": "01a1fd5d-9ef2-7281-8740-ffd2397bb6ba",
-      "title": "Compare cards for Stanford stay",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 319,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-21T09:29:27.690Z"
-    },
-    {
-      "key": "01a1f3a5-8d0a-7332-bf56-99534c964127",
-      "sessionId": "01a1f3a5-8d0a-7332-bf56-99534c964127",
-      "title": "Store group meeting notes",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI",
-      "repoName": "IFLAI",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 106,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-19T11:55:33.271Z"
-    },
-    {
-      "key": "01a1d3ed-1637-7230-9f52-d303bcc9fee4",
-      "sessionId": "01a1d3ed-1637-7230-9f52-d303bcc9fee4",
-      "title": "Prepare full trip budget",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 2425,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-19T11:34:50.460Z"
-    },
-    {
-      "key": "01a1eeb6-f7cc-7e73-a194-8e25386398ee",
-      "sessionId": "01a1eeb6-f7cc-7e73-a194-8e25386398ee",
-      "title": "Prepare GAIA speaker application",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI",
-      "repoName": "IFLAI",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 1023,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-18T15:16:11.937Z"
     },
     {
       "key": "01a0e1a0-f1ca-76d1-9512-c9748c50f3d1",
@@ -37299,8 +37231,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 713,
-    "imported": 659,
+    "discovered": 714,
+    "imported": 660,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -141113,6 +141045,50 @@
         }
       ],
       "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-1321f3dc854dcc4339b55cf1",
+      "threadId": "f293a1ed-0586-4d36-8edf-758fd6da6557",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-28T18:33:05.377Z",
+      "endTime": "2026-11-28T18:36:29.424Z",
+      "wallSeconds": 204,
+      "focusFactor": 0.25,
+      "effectiveSeconds": 51,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 204,
+          "effectiveSeconds": 51
+        }
+      ],
+      "description": "API: email drafting",
+      "executionProvider": "openai-responses",
+      "authoringWorkflow": "henrik-email",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 382986,
+        "cached_input_tokens": 286930,
+        "cache_write_input_tokens": 79163,
+        "output_tokens": 9670,
+        "reasoning_output_tokens": 5186
+      }
     }
   ]
 }
