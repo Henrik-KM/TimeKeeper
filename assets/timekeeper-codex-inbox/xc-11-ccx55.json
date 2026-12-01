@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T08:17:02.034Z",
+  "updatedAt": "2026-12-01T08:22:01.988Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T08:17:03.723Z",
+    "observedAt": "2026-12-01T08:22:03.665Z",
     "primary": {
-      "usedPercent": 31,
-      "remainingPercent": 69,
+      "usedPercent": 32,
+      "remainingPercent": 68,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-01T08:17:00.026Z"
+      "lastSeenAt": "2026-12-01T08:22:07.468Z"
     },
     {
       "key": "documents/chatgpt/iflai",
@@ -169,20 +169,6 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
-      "key": "github/anders",
-      "displayPath": "GitHub/Anders",
-      "projectFolder": "Anders",
-      "repoName": "Anders",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T08:17:02.822Z"
-    },
-    {
       "key": "github/anders/structured al",
       "displayPath": "GitHub/Anders/Structured AL",
       "projectFolder": "Anders",
@@ -194,7 +180,21 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T08:16:58.450Z"
+      "lastSeenAt": "2026-12-01T08:22:02.985Z"
+    },
+    {
+      "key": "github/anders",
+      "displayPath": "GitHub/Anders",
+      "projectFolder": "Anders",
+      "repoName": "Anders",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-12-01T08:22:02.084Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -281,9 +281,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 31975,
+      "activityCount": 32055,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T08:17:00.026Z"
+      "lastSeenAt": "2026-12-01T08:22:07.468Z"
     },
     {
       "key": "01a23088-f33c-7c80-ac8a-a2a633f87388",
@@ -507,23 +507,6 @@
       "lastSeenAt": "2026-11-29T09:28:45.640Z"
     },
     {
-      "key": "01a2308b-4c34-7622-9ff4-e6df987a56ec",
-      "sessionId": "01a2308b-4c34-7622-9ff4-e6df987a56ec",
-      "title": "Review the referenced document",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders",
-      "repoName": "Anders",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 2405,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T08:17:02.822Z"
-    },
-    {
       "key": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "sessionId": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "title": "",
@@ -536,9 +519,26 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 2709,
+      "activityCount": 3074,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T08:16:58.450Z"
+      "lastSeenAt": "2026-12-01T08:22:02.985Z"
+    },
+    {
+      "key": "01a2308b-4c34-7622-9ff4-e6df987a56ec",
+      "sessionId": "01a2308b-4c34-7622-9ff4-e6df987a56ec",
+      "title": "Review the referenced document",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders",
+      "repoName": "Anders",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 2720,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T08:22:02.084Z"
     },
     {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
@@ -4382,6 +4382,38 @@
       }
     },
     {
+      "id": "codex-6acf86a0dc41e414452a0219",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T07:23:40.921Z",
+      "endTime": "2026-12-01T08:04:14.021Z",
+      "wallSeconds": 2240,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 1120,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 2240,
+          "effectiveSeconds": 1120
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
       "id": "codex-7f8b9d1bb7513f55f49ac085",
       "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
       "projectKey": "Bao",
@@ -4664,6 +4696,102 @@
         "output_tokens": 1034,
         "reasoning_output_tokens": 277
       }
+    },
+    {
+      "id": "codex-e1a651ef50975b719da60aee",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T08:01:05.641Z",
+      "endTime": "2026-12-01T08:04:07.862Z",
+      "wallSeconds": 166,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 83,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 166,
+          "effectiveSeconds": 83
+        }
+      ],
+      "description": "Codex: Stanford budget"
+    },
+    {
+      "id": "codex-3262eeeac590dec65391a4c7",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T08:01:35.943Z",
+      "endTime": "2026-12-01T08:02:19.754Z",
+      "wallSeconds": 43,
+      "focusFactor": 0.4884,
+      "effectiveSeconds": 21,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 43,
+          "effectiveSeconds": 21
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-3c3dc5138587f5acd450dfef",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T08:03:05.687Z",
+      "endTime": "2026-12-01T08:04:08.477Z",
+      "wallSeconds": 62,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 31,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 62,
+          "effectiveSeconds": 31
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
     }
   ]
 }
