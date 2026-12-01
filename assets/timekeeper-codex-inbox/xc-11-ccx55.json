@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T07:27:01.889Z",
+  "updatedAt": "2026-12-01T07:32:02.316Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T07:27:03.743Z",
+    "observedAt": "2026-12-01T07:32:05.005Z",
     "primary": {
       "usedPercent": 16,
       "remainingPercent": 84,
@@ -180,7 +180,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-01T07:26:58.120Z"
+      "lastSeenAt": "2026-12-01T07:32:02.726Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -194,7 +194,7 @@
       "match": "IFLAI",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T07:26:48.188Z"
+      "lastSeenAt": "2026-12-01T07:31:50.074Z"
     },
     {
       "key": "github/anders/structured al",
@@ -488,9 +488,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 928,
+      "activityCount": 1040,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:26:58.120Z"
+      "lastSeenAt": "2026-12-01T07:32:02.726Z"
     },
     {
       "key": "01a23075-6af7-7370-92db-1efd316d0c07",
@@ -505,9 +505,9 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 235,
+      "activityCount": 279,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T07:26:48.188Z"
+      "lastSeenAt": "2026-12-01T07:31:50.074Z"
     },
     {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
@@ -733,8 +733,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 15,
-    "imported": 15,
+    "discovered": 16,
+    "imported": 16,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -4268,6 +4268,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 862,
         "reasoning_output_tokens": 236
+      }
+    },
+    {
+      "id": "codex-7e7dff12413cbd0b83bb6d7f",
+      "threadId": "01a2307f-2013-7043-b98a-a6d1c8f66d89",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T07:26:06.992Z",
+      "endTime": "2026-12-01T07:32:01.757Z",
+      "wallSeconds": 354,
+      "focusFactor": 0.2486,
+      "effectiveSeconds": 88,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 354,
+          "effectiveSeconds": 88
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 1075264,
+        "cached_input_tokens": 981120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13456,
+        "reasoning_output_tokens": 4556
       }
     }
   ]
