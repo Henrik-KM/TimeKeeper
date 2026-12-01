@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T12:47:02.365Z",
+  "updatedAt": "2026-12-01T12:52:02.452Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T12:47:04.233Z",
+    "observedAt": "2026-12-01T12:52:05.403Z",
     "primary": {
-      "usedPercent": 59,
-      "remainingPercent": 41,
+      "usedPercent": 60,
+      "remainingPercent": 40,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "documents/chatgpt/iflai",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "projectFolder": "",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-01T12:52:02.443Z"
+    },
     {
       "key": "github/timekeeper",
       "displayPath": "GitHub/TimeKeeper",
@@ -41,20 +55,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-01T12:34:00.998Z"
-    },
-    {
-      "key": "documents/chatgpt/iflai",
-      "displayPath": "Documents/ChatGPT/IFLAI",
-      "projectFolder": "",
-      "repoName": "IFLAI",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-01T12:15:30.654Z"
     },
     {
       "key": "github/scholarships",
@@ -180,7 +180,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T12:47:04.424Z"
+      "lastSeenAt": "2026-12-01T12:52:02.510Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -269,6 +269,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
+      "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 1731,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T12:52:02.443Z"
+    },
+    {
       "key": "01a22665-331a-7442-8582-3f389184aee7",
       "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
       "title": "",
@@ -284,23 +301,6 @@
       "activityCount": 2208,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-01T12:34:00.998Z"
-    },
-    {
-      "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
-      "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "Documents/ChatGPT/IFLAI",
-      "repoName": "IFLAI",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 1706,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T12:15:30.654Z"
     },
     {
       "key": "01a23088-f33c-7c80-ac8a-a2a633f87388",
@@ -536,9 +536,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 9241,
+      "activityCount": 9349,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T12:47:04.424Z"
+      "lastSeenAt": "2026-12-01T12:52:02.510Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -815,9 +815,9 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 26,
+    "discovered": 27,
     "imported": 26,
-    "invalid": 0,
+    "invalid": 1,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
