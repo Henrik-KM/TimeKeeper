@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-11-28T22:16:11.825Z",
+  "updatedAt": "2026-11-28T22:59:02.039Z",
   "dayStart": "2026-11-27T23:00:00.000Z",
   "rangeStart": "2026-08-30T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-28T22:16:30.362Z",
+    "observedAt": "2026-11-28T22:59:09.925Z",
     "primary": {
-      "usedPercent": 74,
-      "remainingPercent": 26,
+      "usedPercent": 78,
+      "remainingPercent": 22,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -44,7 +44,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-28T22:16:19.958Z"
+      "lastSeenAt": "2026-11-28T22:59:33.779Z"
     },
     {
       "key": "documents/codex/2026-11-28/plea",
@@ -142,7 +142,7 @@
       "match": "Anders",
       "sessionCount": 8,
       "assistantSessionCount": 8,
-      "lastSeenAt": "2026-11-28T22:16:31.939Z"
+      "lastSeenAt": "2026-11-28T22:59:24.136Z"
     },
     {
       "key": "github/iflai/aventix-iflai",
@@ -257,9 +257,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 4066,
+      "activityCount": 4651,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T22:16:19.958Z"
+      "lastSeenAt": "2026-11-28T22:59:33.779Z"
     },
     {
       "key": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
@@ -376,9 +376,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 706,
+      "activityCount": 857,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T22:16:31.939Z"
+      "lastSeenAt": "2026-11-28T22:59:24.136Z"
     },
     {
       "key": "01a22425-44b7-75d0-b351-4ecd652c060b",
@@ -141781,6 +141781,98 @@
         }
       ],
       "description": "Codex: Stanford insurance"
+    },
+    {
+      "id": "codex-65f8ac95f71c6fe9a440e5a1",
+      "threadId": "01a22410-56f6-7d61-9910-837edcebfdb0",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T21:29:41.476Z",
+      "endTime": "2026-11-28T22:37:58.691Z",
+      "wallSeconds": 1456,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 728,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1455,
+          "effectiveSeconds": 727
+        }
+      ],
+      "description": "Codex: Upload relevant PPTX files to Drive"
+    },
+    {
+      "id": "codex-f656bab06687230312fca408",
+      "threadId": "01a22425-44b7-75d0-b351-4ecd652c060b",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T21:52:32.739Z",
+      "endTime": "2026-11-28T22:07:53.466Z",
+      "wallSeconds": 832,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 416,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 831,
+          "effectiveSeconds": 415
+        }
+      ],
+      "description": "Codex: Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2"
     }
   ]
 }
