@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T13:17:02.531Z",
+  "updatedAt": "2026-12-01T13:22:03.355Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T13:17:04.823Z",
+    "observedAt": "2026-12-01T13:22:04.972Z",
     "primary": {
-      "usedPercent": 62,
-      "remainingPercent": 38,
+      "usedPercent": 63,
+      "remainingPercent": 37,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "documents/chatgpt/iflai",
-      "displayPath": "Documents/ChatGPT/IFLAI",
-      "projectFolder": "",
-      "repoName": "IFLAI",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-01T13:17:03.774Z"
-    },
     {
       "key": "documents/codex/2026-12-01/i-ve-got-some-tokens-to",
       "displayPath": "Documents/Codex/2026-12-01/i-ve-got-some-tokens-to",
@@ -54,7 +40,21 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T13:16:53.761Z"
+      "lastSeenAt": "2026-12-01T13:22:04.606Z"
+    },
+    {
+      "key": "documents/chatgpt/iflai",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "projectFolder": "",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-01T13:21:42.226Z"
     },
     {
       "key": "github/timekeeper",
@@ -283,23 +283,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
-      "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "Documents/ChatGPT/IFLAI",
-      "repoName": "IFLAI",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 2216,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T13:17:03.774Z"
-    },
-    {
       "key": "01a231bb-4355-7750-bce7-9201abe787fb",
       "sessionId": "01a231bb-4355-7750-bce7-9201abe787fb",
       "title": "Find high-value token uses",
@@ -312,9 +295,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 241,
+      "activityCount": 742,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T13:16:53.761Z"
+      "lastSeenAt": "2026-12-01T13:22:04.606Z"
+    },
+    {
+      "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
+      "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 2293,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T13:21:42.226Z"
     },
     {
       "key": "01a22665-331a-7442-8582-3f389184aee7",
@@ -4534,6 +4534,89 @@
         "output_tokens": 13456,
         "reasoning_output_tokens": 4556
       }
+    },
+    {
+      "id": "codex-9b1fe1952122c22fb1a8c141",
+      "threadId": "01a23089-d07e-7182-9a7b-11505b6a448e",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T07:37:48.524Z",
+      "endTime": "2026-12-01T13:00:59.876Z",
+      "wallSeconds": 19202,
+      "focusFactor": 0.8151,
+      "effectiveSeconds": 15651,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "delegationCredit": 0.35,
+      "delegatedSessionCount": 3,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0,
+          "baseFactor": 0.4,
+          "repositoryMultiplier": 1
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-astra",
+          "effort": "max",
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "wallSeconds": 19201,
+          "effectiveSeconds": 14400,
+          "baseFactor": 0.75,
+          "repositoryMultiplier": 1
+        },
+        {
+          "role": "subagent",
+          "model": "unknown",
+          "effort": "unknown",
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 0.35,
+          "creditedFactor": 0.14,
+          "wallSeconds": 6,
+          "effectiveSeconds": 0,
+          "baseFactor": 0.4,
+          "repositoryMultiplier": 1
+        },
+        {
+          "role": "subagent",
+          "model": "gpt-6-luna",
+          "effort": "xhigh",
+          "factor": 0.3,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 0.35,
+          "creditedFactor": 0.105,
+          "wallSeconds": 11891,
+          "effectiveSeconds": 1248,
+          "baseFactor": 0.3,
+          "repositoryMultiplier": 1
+        }
+      ],
+      "supersedesExternalIds": [
+        "codex-7e0c922d43a9f6a824b972e3",
+        "codex-363e11c98fe63d0234d033a2",
+        "codex-ce7d11964c5f216e819d5364",
+        "codex-f86f6ce659fded729244f3ee",
+        "codex-e179b20d1393e6657ff67007"
+      ],
+      "description": "Codex: Structured AL"
     },
     {
       "id": "codex-dad7321a80a6bd031e793e54",
