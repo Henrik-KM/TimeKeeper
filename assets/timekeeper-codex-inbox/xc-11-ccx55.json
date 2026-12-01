@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T08:22:01.988Z",
+  "updatedAt": "2026-12-01T08:27:02.007Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T08:22:03.665Z",
+    "observedAt": "2026-12-01T08:27:03.597Z",
     "primary": {
-      "usedPercent": 32,
-      "remainingPercent": 68,
+      "usedPercent": 33,
+      "remainingPercent": 67,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-01T08:22:07.468Z"
+      "lastSeenAt": "2026-12-01T08:27:07.963Z"
     },
     {
       "key": "documents/chatgpt/iflai",
@@ -180,7 +180,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T08:22:02.985Z"
+      "lastSeenAt": "2026-12-01T08:27:02.643Z"
     },
     {
       "key": "github/anders",
@@ -194,7 +194,7 @@
       "match": "Anders",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T08:22:02.084Z"
+      "lastSeenAt": "2026-12-01T08:27:00.948Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -281,9 +281,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 32055,
+      "activityCount": 32105,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T08:22:07.468Z"
+      "lastSeenAt": "2026-12-01T08:27:07.963Z"
     },
     {
       "key": "01a23088-f33c-7c80-ac8a-a2a633f87388",
@@ -519,9 +519,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 3074,
+      "activityCount": 3526,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T08:22:02.985Z"
+      "lastSeenAt": "2026-12-01T08:27:02.643Z"
     },
     {
       "key": "01a2308b-4c34-7622-9ff4-e6df987a56ec",
@@ -536,9 +536,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 2720,
+      "activityCount": 2991,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T08:22:02.084Z"
+      "lastSeenAt": "2026-12-01T08:27:00.948Z"
     },
     {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
@@ -4698,6 +4698,38 @@
       }
     },
     {
+      "id": "codex-0e72c7f199b403fc7efba3c2",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T07:59:35.789Z",
+      "endTime": "2026-12-01T08:08:54.650Z",
+      "wallSeconds": 493,
+      "focusFactor": 0.499,
+      "effectiveSeconds": 246,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 493,
+          "effectiveSeconds": 246
+        }
+      ],
+      "description": "Codex: Stanford family visas"
+    },
+    {
       "id": "codex-e1a651ef50975b719da60aee",
       "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
       "projectKey": "Bao",
@@ -4762,6 +4794,38 @@
       "description": "Codex: Structured AL"
     },
     {
+      "id": "codex-625e364a3ca50a09d0c3d4b8",
+      "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T08:02:35.677Z",
+      "endTime": "2026-12-01T08:09:21.404Z",
+      "wallSeconds": 405,
+      "focusFactor": 0.2,
+      "effectiveSeconds": 81,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-terra",
+          "effort": "low",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 405,
+          "effectiveSeconds": 81
+        }
+      ],
+      "description": "Codex: email-helper"
+    },
+    {
       "id": "codex-3c3dc5138587f5acd450dfef",
       "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
       "projectKey": "Bao",
@@ -4792,6 +4856,38 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-f47f7ab5843078b5fb5f226f",
+      "threadId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T08:04:35.906Z",
+      "endTime": "2026-12-01T08:08:54.260Z",
+      "wallSeconds": 161,
+      "focusFactor": 0.4969,
+      "effectiveSeconds": 80,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 161,
+          "effectiveSeconds": 80
+        }
+      ],
+      "description": "Codex: Stanford IP and legal"
     }
   ]
 }
