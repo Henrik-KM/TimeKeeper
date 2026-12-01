@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T10:07:02.235Z",
+  "updatedAt": "2026-12-01T10:12:02.153Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T10:07:04.254Z",
+    "observedAt": "2026-12-01T10:12:05.232Z",
     "primary": {
-      "usedPercent": 45,
-      "remainingPercent": 55,
+      "usedPercent": 46,
+      "remainingPercent": 54,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "github/timekeeper",
-      "displayPath": "GitHub/TimeKeeper",
-      "projectFolder": "TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T10:06:55.538Z"
-    },
     {
       "key": "documents/chatgpt/iflai",
       "displayPath": "Documents/ChatGPT/IFLAI",
@@ -54,7 +40,21 @@
       "match": "",
       "sessionCount": 3,
       "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-01T10:06:54.816Z"
+      "lastSeenAt": "2026-12-01T10:11:13.786Z"
+    },
+    {
+      "key": "github/timekeeper",
+      "displayPath": "GitHub/TimeKeeper",
+      "projectFolder": "TimeKeeper",
+      "repoName": "TimeKeeper",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-12-01T10:10:04.660Z"
     },
     {
       "key": "github/scholarships",
@@ -180,7 +180,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T10:06:48.950Z"
+      "lastSeenAt": "2026-12-01T10:12:03.178Z"
     },
     {
       "key": "github/anders/bao",
@@ -269,23 +269,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a22665-331a-7442-8582-3f389184aee7",
-      "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 1668,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T10:06:55.538Z"
-    },
-    {
       "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
       "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
       "title": "",
@@ -298,9 +281,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 698,
+      "activityCount": 726,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T10:06:54.816Z"
+      "lastSeenAt": "2026-12-01T10:11:13.786Z"
+    },
+    {
+      "key": "01a22665-331a-7442-8582-3f389184aee7",
+      "sessionId": "01a22665-331a-7442-8582-3f389184aee7",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/TimeKeeper",
+      "repoName": "TimeKeeper",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 1776,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T10:10:04.660Z"
     },
     {
       "key": "01a23088-f33c-7c80-ac8a-a2a633f87388",
@@ -536,9 +536,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 6221,
+      "activityCount": 6290,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T10:06:48.950Z"
+      "lastSeenAt": "2026-12-01T10:12:03.178Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
@@ -5134,6 +5134,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-f0474dc9ca5170178c922c87",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T09:36:27.169Z",
+      "endTime": "2026-12-01T09:54:34.391Z",
+      "wallSeconds": 988,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 494,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 988,
+          "effectiveSeconds": 494
+        }
+      ],
+      "description": "Codex: Stanford family visas"
     },
     {
       "id": "codex-b4de854cf1a37df8ea8bba34",
