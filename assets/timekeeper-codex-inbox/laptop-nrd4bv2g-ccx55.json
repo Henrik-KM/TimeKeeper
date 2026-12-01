@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "laptop-nrd4bv2g-ccx55",
-  "updatedAt": "2026-12-01T11:22:02.707Z",
+  "updatedAt": "2026-12-01T11:37:02.520Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T11:22:03.722Z",
+    "observedAt": "2026-12-01T11:37:03.556Z",
     "primary": {
-      "usedPercent": 54,
-      "remainingPercent": 46,
+      "usedPercent": 55,
+      "remainingPercent": 45,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -323,6 +323,52 @@
         }
       ],
       "description": "Codex: Set up the Zeiss repo"
+    },
+    {
+      "id": "codex-3cb4b148dc918e395e6a9ec9",
+      "threadId": "01a2313c-161b-7863-8ab5-776e66d3b81b",
+      "projectKey": "IFLAI",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T10:52:32.352Z",
+      "endTime": "2026-12-01T11:07:44.857Z",
+      "wallSeconds": 280,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 140,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 279,
+          "effectiveSeconds": 139
+        }
+      ],
+      "description": "Codex: Polish Zeiss email draft"
     }
   ]
 }
