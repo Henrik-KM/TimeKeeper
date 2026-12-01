@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-11-28T21:46:06.302Z",
+  "updatedAt": "2026-11-28T22:01:14.976Z",
   "dayStart": "2026-11-27T23:00:00.000Z",
   "rangeStart": "2026-08-30T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-28T21:46:23.236Z",
+    "observedAt": "2026-11-28T22:01:37.010Z",
     "primary": {
-      "usedPercent": 70,
-      "remainingPercent": 30,
+      "usedPercent": 72,
+      "remainingPercent": 28,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -44,7 +44,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-28T21:46:24.868Z"
+      "lastSeenAt": "2026-11-28T22:01:39.588Z"
     },
     {
       "key": "documents/codex/2026-11-28/plea",
@@ -140,9 +140,9 @@
       "projectName": "Anders",
       "matchType": "githubParentFolder",
       "match": "Anders",
-      "sessionCount": 7,
-      "assistantSessionCount": 7,
-      "lastSeenAt": "2026-11-28T21:46:04.922Z"
+      "sessionCount": 8,
+      "assistantSessionCount": 8,
+      "lastSeenAt": "2026-11-28T22:01:37.010Z"
     },
     {
       "key": "github/iflai/aventix-iflai",
@@ -257,9 +257,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 2426,
+      "activityCount": 3385,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:46:24.868Z"
+      "lastSeenAt": "2026-11-28T22:01:39.588Z"
     },
     {
       "key": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
@@ -364,6 +364,23 @@
       "lastSeenAt": "2026-11-23T13:00:43.388Z"
     },
     {
+      "key": "01a22425-44b7-75d0-b351-4ecd652c060b",
+      "sessionId": "01a22425-44b7-75d0-b351-4ecd652c060b",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 210,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-28T22:01:37.010Z"
+    },
+    {
       "key": "01a22410-56f6-7d61-9910-837edcebfdb0",
       "sessionId": "01a22410-56f6-7d61-9910-837edcebfdb0",
       "title": "Upload relevant PPTX files to Drive",
@@ -376,9 +393,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 464,
+      "activityCount": 584,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:46:04.922Z"
+      "lastSeenAt": "2026-11-28T22:01:13.049Z"
     },
     {
       "key": "01a1ca46-f905-7ff1-bddb-3127397b9b8e",
@@ -141636,6 +141653,134 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-f3c51a48f9668376eba02671",
+      "threadId": "01a0f7d5-26e1-7093-90e1-42707e8fe213",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T21:27:22.680Z",
+      "endTime": "2026-11-28T21:31:27.482Z",
+      "wallSeconds": 244,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 122,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 244,
+          "effectiveSeconds": 122
+        }
+      ],
+      "description": "Codex: Stanford family visas"
+    },
+    {
+      "id": "codex-e43860ceaae49d72bc9d3ded",
+      "threadId": "01a1ca47-463f-7f80-a131-227d4e6b67e5",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T21:27:45.298Z",
+      "endTime": "2026-11-28T21:35:13.078Z",
+      "wallSeconds": 447,
+      "focusFactor": 0.4989,
+      "effectiveSeconds": 223,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 447,
+          "effectiveSeconds": 223
+        }
+      ],
+      "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-fd0aaeb3c7a4d31eb6db366a",
+      "threadId": "01a1ca47-2dba-7dd1-aa42-ce3e13529ec3",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T21:27:57.075Z",
+      "endTime": "2026-11-28T21:31:02.892Z",
+      "wallSeconds": 185,
+      "focusFactor": 0.4973,
+      "effectiveSeconds": 92,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 185,
+          "effectiveSeconds": 92
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-bdfb8dce2d1f3e6c50587365",
+      "threadId": "01a1ca46-f905-7ff1-bddb-3127397b9b8e",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T21:28:11.759Z",
+      "endTime": "2026-11-28T21:37:38.146Z",
+      "wallSeconds": 564,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 282,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 564,
+          "effectiveSeconds": 282
+        }
+      ],
+      "description": "Codex: Stanford insurance"
     }
   ]
 }
