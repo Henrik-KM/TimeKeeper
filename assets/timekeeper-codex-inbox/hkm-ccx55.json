@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-11-28T21:31:05.226Z",
+  "updatedAt": "2026-11-28T21:46:06.302Z",
   "dayStart": "2026-11-27T23:00:00.000Z",
   "rangeStart": "2026-08-30T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-28T21:31:08.448Z",
+    "observedAt": "2026-11-28T21:46:23.236Z",
     "primary": {
-      "usedPercent": 67,
-      "remainingPercent": 33,
+      "usedPercent": 70,
+      "remainingPercent": 30,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -33,20 +33,6 @@
   ],
   "mappingAudit": [
     {
-      "key": "documents/codex/2026-11-28/plea",
-      "displayPath": "Documents/Codex/2026-11-28/plea",
-      "projectFolder": "",
-      "repoName": "plea",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-28T21:31:19.132Z"
-    },
-    {
       "key": "documents/codex/2026-11-28/this",
       "displayPath": "Documents/Codex/2026-11-28/this",
       "projectFolder": "",
@@ -58,7 +44,21 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-28T21:31:07.058Z"
+      "lastSeenAt": "2026-11-28T21:46:24.868Z"
+    },
+    {
+      "key": "documents/codex/2026-11-28/plea",
+      "displayPath": "Documents/Codex/2026-11-28/plea",
+      "projectFolder": "",
+      "repoName": "plea",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-28T21:38:11.553Z"
     },
     {
       "key": "github/timekeeper",
@@ -142,7 +142,21 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-11-28T21:31:31.819Z"
+      "lastSeenAt": "2026-11-28T21:46:04.922Z"
+    },
+    {
+      "key": "github/iflai/aventix-iflai",
+      "displayPath": "GitHub/IFLAI/Aventix-IFLAI",
+      "projectFolder": "IFLAI",
+      "repoName": "Aventix-IFLAI",
+      "status": "automatic",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "matchType": "githubParentFolder",
+      "match": "IFLAI",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-11-28T21:37:32.294Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -154,9 +168,9 @@
       "projectName": "IFLAI",
       "matchType": "githubParentFolder",
       "match": "IFLAI",
-      "sessionCount": 2160,
-      "assistantSessionCount": 2160,
-      "lastSeenAt": "2026-11-28T21:30:53.833Z"
+      "sessionCount": 2161,
+      "assistantSessionCount": 2161,
+      "lastSeenAt": "2026-11-28T21:37:23.497Z"
     },
     {
       "key": "github/iflai",
@@ -231,23 +245,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
-      "sessionId": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
-      "title": "Recover Codex sessions",
-      "threadSource": "user",
-      "displayPath": "Documents/Codex/2026-11-28/plea",
-      "repoName": "plea",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 109,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:31:19.132Z"
-    },
-    {
       "key": "01a22403-1d85-7df2-9232-c71ce329f621",
       "sessionId": "01a22403-1d85-7df2-9232-c71ce329f621",
       "title": "This PC just crashed into BIOS and was unavailable for seve…",
@@ -260,9 +257,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 1067,
+      "activityCount": 2426,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:31:07.058Z"
+      "lastSeenAt": "2026-11-28T21:46:24.868Z"
+    },
+    {
+      "key": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
+      "sessionId": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
+      "title": "Recover Codex sessions",
+      "threadSource": "user",
+      "displayPath": "Documents/Codex/2026-11-28/plea",
+      "repoName": "plea",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 513,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-28T21:38:11.553Z"
     },
     {
       "key": "01a21d7f-4cd9-72a1-973a-30cf03ec0ec5",
@@ -350,6 +364,23 @@
       "lastSeenAt": "2026-11-23T13:00:43.388Z"
     },
     {
+      "key": "01a22410-56f6-7d61-9910-837edcebfdb0",
+      "sessionId": "01a22410-56f6-7d61-9910-837edcebfdb0",
+      "title": "Upload relevant PPTX files to Drive",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 464,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-28T21:46:04.922Z"
+    },
+    {
       "key": "01a1ca46-f905-7ff1-bddb-3127397b9b8e",
       "sessionId": "01a1ca46-f905-7ff1-bddb-3127397b9b8e",
       "title": "Stanford insurance",
@@ -362,9 +393,60 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 4741,
+      "activityCount": 4828,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:31:31.819Z"
+      "lastSeenAt": "2026-11-28T21:37:38.146Z"
+    },
+    {
+      "key": "01a03a27-fbc0-7193-a2ae-6a546693096d",
+      "sessionId": "01a03a27-fbc0-7193-a2ae-6a546693096d",
+      "title": "Update Aventix repo from Slack",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI/Aventix-IFLAI",
+      "repoName": "Aventix-IFLAI",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 19489,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-28T21:37:32.294Z"
+    },
+    {
+      "key": "01a1b066-d663-7fe0-b4fb-ab93a31e8d3e",
+      "sessionId": "01a1b066-d663-7fe0-b4fb-ab93a31e8d3e",
+      "title": "Answer Ulrika’s email",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 803,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-28T21:37:23.497Z"
+    },
+    {
+      "key": "01a1ca47-463f-7f80-a131-227d4e6b67e5",
+      "sessionId": "01a1ca47-463f-7f80-a131-227d4e6b67e5",
+      "title": "Stanford IP and legal",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 12033,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-11-28T21:35:13.078Z"
     },
     {
       "key": "01a0f7d5-26e1-7093-90e1-42707e8fe213",
@@ -382,40 +464,6 @@
       "activityCount": 19875,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-28T21:31:27.482Z"
-    },
-    {
-      "key": "01a1ca47-463f-7f80-a131-227d4e6b67e5",
-      "sessionId": "01a1ca47-463f-7f80-a131-227d4e6b67e5",
-      "title": "Stanford IP and legal",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 11939,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:31:17.876Z"
-    },
-    {
-      "key": "01a22410-56f6-7d61-9910-837edcebfdb0",
-      "sessionId": "01a22410-56f6-7d61-9910-837edcebfdb0",
-      "title": "Upload relevant PPTX files to Drive",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "repoName": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 95,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T21:31:15.577Z"
     },
     {
       "key": "01a1ca47-2dba-7dd1-aa42-ce3e13529ec3",
@@ -128171,6 +128219,53 @@
       "codexBackfill": true
     },
     {
+      "id": "codex-545168f2a29b6540ae9628c4",
+      "threadId": "01a1b066-d663-7fe0-b4fb-ab93a31e8d3e",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-06T10:28:13.300Z",
+      "endTime": "2026-11-06T10:52:36.520Z",
+      "wallSeconds": 1463,
+      "focusFactor": 0.2495,
+      "effectiveSeconds": 365,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 1462,
+          "effectiveSeconds": 365
+        }
+      ],
+      "description": "Codex: Answer Ulrika’s email",
+      "codexBackfill": true
+    },
+    {
       "id": "codex-dcf9f4c374929f4472ae6a02",
       "threadId": "01a1b06d-dcb9-7482-9190-2eb5f3763c6c",
       "projectKey": "email-helper",
@@ -128631,6 +128726,39 @@
         "output_tokens": 6662,
         "reasoning_output_tokens": 2734
       },
+      "codexBackfill": true
+    },
+    {
+      "id": "codex-09eefd8742aa4128bd340feb",
+      "threadId": "01a1b066-d663-7fe0-b4fb-ab93a31e8d3e",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-11-06T17:31:40.101Z",
+      "endTime": "2026-11-06T17:47:33.509Z",
+      "wallSeconds": 953,
+      "focusFactor": 0.2497,
+      "effectiveSeconds": 238,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 953,
+          "effectiveSeconds": 238
+        }
+      ],
+      "description": "Codex: Answer Ulrika’s email",
       "codexBackfill": true
     },
     {
