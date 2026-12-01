@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-11-28T20:01:07.696Z",
+  "updatedAt": "2026-11-28T20:16:03.297Z",
   "dayStart": "2026-11-27T23:00:00.000Z",
   "rangeStart": "2026-08-30T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-28T20:01:17.256Z",
+    "observedAt": "2026-11-28T20:16:04.586Z",
     "primary": {
-      "usedPercent": 62,
-      "remainingPercent": 38,
+      "usedPercent": 63,
+      "remainingPercent": 37,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -141182,6 +141182,102 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 916,
           "effectiveSeconds": 458
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-9ff6b691cb7ca7fc3d022313",
+      "threadId": "01a1ca47-7103-7c02-9086-a72afd9ce9e5",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T19:49:33.632Z",
+      "endTime": "2026-11-28T19:56:22.909Z",
+      "wallSeconds": 409,
+      "focusFactor": 0.4988,
+      "effectiveSeconds": 204,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 409,
+          "effectiveSeconds": 204
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-0f1d10fbc3f62569b7ef22fd",
+      "threadId": "01a1ca46-f905-7ff1-bddb-3127397b9b8e",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T19:49:33.795Z",
+      "endTime": "2026-11-28T19:54:44.118Z",
+      "wallSeconds": 310,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 155,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 310,
+          "effectiveSeconds": 155
+        }
+      ],
+      "description": "Codex: Stanford insurance"
+    },
+    {
+      "id": "codex-bbf85ef355881deb2362f2e4",
+      "threadId": "01a1ca47-2dba-7dd1-aa42-ce3e13529ec3",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T19:49:33.887Z",
+      "endTime": "2026-11-28T19:54:41.183Z",
+      "wallSeconds": 307,
+      "focusFactor": 0.4984,
+      "effectiveSeconds": 153,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 307,
+          "effectiveSeconds": 153
         }
       ],
       "description": "Codex: Stanford housing and payment"
