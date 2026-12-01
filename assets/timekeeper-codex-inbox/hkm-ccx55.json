@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-11-28T23:16:07.665Z",
+  "updatedAt": "2026-11-28T23:46:08.227Z",
   "dayStart": "2026-11-28T23:00:00.000Z",
   "rangeStart": "2026-08-31T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-11-28T23:16:11.624Z",
+    "observedAt": "2026-11-28T23:46:23.130Z",
     "primary": {
-      "usedPercent": 80,
-      "remainingPercent": 20,
+      "usedPercent": 81,
+      "remainingPercent": 19,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -44,7 +44,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-11-28T23:16:12.662Z"
+      "lastSeenAt": "2026-11-28T23:22:22.961Z"
     },
     {
       "key": "documents/codex/2026-11-28/plea",
@@ -142,7 +142,7 @@
       "match": "Anders",
       "sessionCount": 8,
       "assistantSessionCount": 8,
-      "lastSeenAt": "2026-11-28T23:16:28.288Z"
+      "lastSeenAt": "2026-11-28T23:21:32.962Z"
     },
     {
       "key": "github/iflai/aventix-iflai",
@@ -257,9 +257,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 6025,
+      "activityCount": 6112,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T23:16:12.662Z"
+      "lastSeenAt": "2026-11-28T23:22:22.961Z"
     },
     {
       "key": "01a22411-10a5-71b0-83f1-55a0bd3131f1",
@@ -376,9 +376,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 1033,
+      "activityCount": 1045,
       "assistantActivity": true,
-      "lastSeenAt": "2026-11-28T23:16:28.288Z"
+      "lastSeenAt": "2026-11-28T23:21:32.962Z"
     },
     {
       "key": "01a22425-44b7-75d0-b351-4ecd652c060b",
@@ -141093,6 +141093,38 @@
         }
       ],
       "description": "Codex: Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2"
+    },
+    {
+      "id": "codex-e2f514fca2a8309562d2687c",
+      "threadId": "01a22410-56f6-7d61-9910-837edcebfdb0",
+      "projectKey": "Fulbright_Codex_Operator_Repo_Henrik_Klein_Moberg_v2",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-11-28T22:55:03.030Z",
+      "endTime": "2026-11-28T23:21:32.962Z",
+      "wallSeconds": 345,
+      "focusFactor": 0.4986,
+      "effectiveSeconds": 172,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 345,
+          "effectiveSeconds": 172
+        }
+      ],
+      "description": "Codex: Upload relevant PPTX files to Drive"
     }
   ]
 }
