@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T16:22:03.594Z",
+  "updatedAt": "2026-12-01T16:27:03.434Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T16:22:05.316Z",
+    "observedAt": "2026-12-01T16:27:05.491Z",
     "primary": {
-      "usedPercent": 80,
-      "remainingPercent": 20,
+      "usedPercent": 81,
+      "remainingPercent": 19,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -6246,6 +6246,38 @@
         }
       ],
       "description": "Codex: Stanford family visas"
+    },
+    {
+      "id": "codex-908d4bd9ba9a64ac7cbf69b3",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T16:01:43.771Z",
+      "endTime": "2026-12-01T16:05:50.411Z",
+      "wallSeconds": 246,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 123,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 246,
+          "effectiveSeconds": 123
+        }
+      ],
+      "description": "Codex: Stanford budget"
     },
     {
       "id": "codex-2539bd68ff9ba76e6259ce05",
