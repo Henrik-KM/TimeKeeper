@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T15:07:03.455Z",
+  "updatedAt": "2026-12-01T15:12:03.518Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T15:07:05.185Z",
+    "observedAt": "2026-12-01T15:12:05.241Z",
     "primary": {
-      "usedPercent": 71,
-      "remainingPercent": 29,
+      "usedPercent": 72,
+      "remainingPercent": 28,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -183,20 +183,6 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
-      "key": "github/anders/structured al",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "projectFolder": "Anders",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 4,
-      "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T15:06:56.236Z"
-    },
-    {
       "key": "github/anders/bao",
       "displayPath": "GitHub/Anders/Bao",
       "projectFolder": "Anders",
@@ -208,7 +194,21 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-01T15:06:52.916Z"
+      "lastSeenAt": "2026-12-01T15:12:00.394Z"
+    },
+    {
+      "key": "github/anders/structured al",
+      "displayPath": "GitHub/Anders/Structured AL",
+      "projectFolder": "Anders",
+      "repoName": "Structured AL",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 4,
+      "assistantSessionCount": 4,
+      "lastSeenAt": "2026-12-01T15:11:51.948Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -555,6 +555,23 @@
       "lastSeenAt": "2026-11-29T09:28:45.640Z"
     },
     {
+      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "title": "Stanford family visas",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1511,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T15:12:00.394Z"
+    },
+    {
       "key": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "sessionId": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "title": "",
@@ -567,9 +584,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 10042,
+      "activityCount": 10096,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T15:06:56.236Z"
+      "lastSeenAt": "2026-12-01T15:11:51.948Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -584,26 +601,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 2186,
+      "activityCount": 2201,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T15:06:52.916Z"
-    },
-    {
-      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "title": "Stanford family visas",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 1417,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T15:00:30.163Z"
+      "lastSeenAt": "2026-12-01T15:07:33.928Z"
     },
     {
       "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
@@ -863,8 +863,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 33,
-    "imported": 33,
+    "discovered": 34,
+    "imported": 34,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -5933,6 +5933,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1739,
         "reasoning_output_tokens": 502
+      }
+    },
+    {
+      "id": "codex-cb906472df38c19901cd5f4c",
+      "threadId": "01a23224-e2ef-74f0-a260-a96ef598f134",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T15:06:34.002Z",
+      "endTime": "2026-12-01T15:10:11.720Z",
+      "wallSeconds": 217,
+      "focusFactor": 0.2488,
+      "effectiveSeconds": 54,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 217,
+          "effectiveSeconds": 54
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 642553,
+        "cached_input_tokens": 563072,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7597,
+        "reasoning_output_tokens": 3352
       }
     }
   ]
