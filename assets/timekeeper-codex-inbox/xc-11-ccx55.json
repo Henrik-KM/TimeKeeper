@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T12:22:02.277Z",
+  "updatedAt": "2026-12-01T12:27:02.270Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T12:22:03.917Z",
+    "observedAt": "2026-12-01T12:27:04.418Z",
     "primary": {
-      "usedPercent": 57,
-      "remainingPercent": 43,
+      "usedPercent": 58,
+      "remainingPercent": 42,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-01T12:21:57.086Z"
+      "lastSeenAt": "2026-12-01T12:27:04.369Z"
     },
     {
       "key": "documents/chatgpt/iflai",
@@ -180,7 +180,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T12:21:56.744Z"
+      "lastSeenAt": "2026-12-01T12:27:00.031Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -281,9 +281,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 1809,
+      "activityCount": 1980,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T12:21:57.086Z"
+      "lastSeenAt": "2026-12-01T12:27:04.369Z"
     },
     {
       "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
@@ -536,9 +536,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 8686,
+      "activityCount": 8804,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T12:21:56.744Z"
+      "lastSeenAt": "2026-12-01T12:27:00.031Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -815,8 +815,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 25,
-    "imported": 25,
+    "discovered": 26,
+    "imported": 26,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -5397,6 +5397,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1185,
         "reasoning_output_tokens": 442
+      }
+    },
+    {
+      "id": "codex-b77bf81fef739c2d9410a441",
+      "threadId": "01a2318f-67d9-7c70-999d-73de198957a1",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T12:23:30.861Z",
+      "endTime": "2026-12-01T12:24:00.486Z",
+      "wallSeconds": 29,
+      "focusFactor": 0.2414,
+      "effectiveSeconds": 7,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 29,
+          "effectiveSeconds": 7
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 98858,
+        "cached_input_tokens": 66432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 790,
+        "reasoning_output_tokens": 218
       }
     }
   ]
