@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T15:12:03.518Z",
+  "updatedAt": "2026-12-01T15:17:02.954Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T15:12:05.241Z",
+    "observedAt": "2026-12-01T15:17:04.678Z",
     "primary": {
-      "usedPercent": 72,
-      "remainingPercent": 28,
+      "usedPercent": 73,
+      "remainingPercent": 27,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-07T19:57:39.000Z"
     },
@@ -194,7 +194,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-01T15:12:00.394Z"
+      "lastSeenAt": "2026-12-01T15:16:53.116Z"
     },
     {
       "key": "github/anders/structured al",
@@ -208,7 +208,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T15:11:51.948Z"
+      "lastSeenAt": "2026-12-01T15:16:48.124Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -567,9 +567,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 1511,
+      "activityCount": 1630,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T15:12:00.394Z"
+      "lastSeenAt": "2026-12-01T15:16:53.116Z"
     },
     {
       "key": "01a23089-d07e-7182-9a7b-11505b6a448e",
@@ -584,9 +584,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 10096,
+      "activityCount": 10164,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T15:11:51.948Z"
+      "lastSeenAt": "2026-12-01T15:16:48.124Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -5810,6 +5810,38 @@
       }
     },
     {
+      "id": "codex-c841dfbd0152bb8853bd01db",
+      "threadId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T14:45:07.454Z",
+      "endTime": "2026-12-01T14:59:59.740Z",
+      "wallSeconds": 892,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 446,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 892,
+          "effectiveSeconds": 446
+        }
+      ],
+      "description": "Codex: Stanford IP and legal"
+    },
+    {
       "id": "codex-35e373d415361541815c1310",
       "threadId": "01a23212-8223-76a0-9d78-f908a5d1830d",
       "projectKey": "email-helper",
@@ -5850,6 +5882,52 @@
         "output_tokens": 1024,
         "reasoning_output_tokens": 348
       }
+    },
+    {
+      "id": "codex-d400cbc570af5799e8b0732e",
+      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-01T14:47:10.996Z",
+      "endTime": "2026-12-01T14:55:07.915Z",
+      "wallSeconds": 476,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 238,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 476,
+          "effectiveSeconds": 238
+        }
+      ],
+      "description": "Codex: Stanford insurance"
     },
     {
       "id": "codex-133f6eed85ff08cd0b5c064b",
