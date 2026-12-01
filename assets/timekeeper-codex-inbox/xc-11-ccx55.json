@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-01T13:37:32.757Z",
+  "updatedAt": "2026-12-01T13:52:02.558Z",
   "dayStart": "2026-11-30T23:00:00.000Z",
   "rangeStart": "2026-09-02T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-01T13:46:08.431Z",
+    "observedAt": "2026-12-01T13:52:04.579Z",
     "primary": {
       "usedPercent": 64,
       "remainingPercent": 36,
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "documents/chatgpt/iflai",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "projectFolder": "",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-01T13:51:44.032Z"
+    },
     {
       "key": "documents/codex/2026-12-01/i-ve-got-some-tokens-to",
       "displayPath": "Documents/Codex/2026-12-01/i-ve-got-some-tokens-to",
@@ -41,20 +55,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-01T13:46:08.498Z"
-    },
-    {
-      "key": "documents/chatgpt/iflai",
-      "displayPath": "Documents/ChatGPT/IFLAI",
-      "projectFolder": "",
-      "repoName": "IFLAI",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-01T13:24:19.156Z"
     },
     {
       "key": "github/timekeeper",
@@ -194,7 +194,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T13:00:59.876Z"
+      "lastSeenAt": "2026-12-01T13:51:41.170Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -283,6 +283,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
+      "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "Documents/ChatGPT/IFLAI",
+      "repoName": "IFLAI",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 2375,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-01T13:51:44.032Z"
+    },
+    {
       "key": "01a231bb-4355-7750-bce7-9201abe787fb",
       "sessionId": "01a231bb-4355-7750-bce7-9201abe787fb",
       "title": "Find high-value token uses",
@@ -298,23 +315,6 @@
       "activityCount": 1633,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-01T13:46:08.498Z"
-    },
-    {
-      "key": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
-      "sessionId": "01a230e2-1497-76e2-a5a1-01586a8ec2d8",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "Documents/ChatGPT/IFLAI",
-      "repoName": "IFLAI",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 2330,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T13:24:19.156Z"
     },
     {
       "key": "01a22665-331a-7442-8582-3f389184aee7",
@@ -567,9 +567,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 9570,
+      "activityCount": 9575,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T13:00:59.876Z"
+      "lastSeenAt": "2026-12-01T13:51:41.170Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -846,8 +846,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 27,
-    "imported": 27,
+    "discovered": 28,
+    "imported": 28,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -5595,6 +5595,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 878,
         "reasoning_output_tokens": 253
+      }
+    },
+    {
+      "id": "codex-d628bf4ae6a62b09ea6d4c6a",
+      "threadId": "01a231db-87b4-73c0-ba6e-b6404647206b",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-01T13:46:20.764Z",
+      "endTime": "2026-12-01T13:49:22.592Z",
+      "wallSeconds": 181,
+      "focusFactor": 0.2486,
+      "effectiveSeconds": 45,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 181,
+          "effectiveSeconds": 45
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 470770,
+        "cached_input_tokens": 394368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5447,
+        "reasoning_output_tokens": 2382
       }
     }
   ]
