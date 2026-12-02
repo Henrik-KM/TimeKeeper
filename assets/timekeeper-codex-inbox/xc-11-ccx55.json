@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-02T07:07:02.114Z",
+  "updatedAt": "2026-12-02T07:12:02.128Z",
   "dayStart": "2026-12-01T23:00:00.000Z",
   "rangeStart": "2026-09-03T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-02T07:07:04.661Z",
+    "observedAt": "2026-12-02T07:12:04.142Z",
     "primary": {
       "usedPercent": 0,
       "remainingPercent": 100,
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-12-02T07:13:20.325Z"
+    },
     {
       "key": "github/project ironwright",
       "displayPath": "GitHub/Project Ironwright",
@@ -41,20 +55,6 @@
       "sessionCount": 3,
       "assistantSessionCount": 3,
       "lastSeenAt": "2026-12-01T22:38:45.318Z"
-    },
-    {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-01T22:38:40.825Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -206,9 +206,9 @@
       "projectName": "Anders",
       "matchType": "githubParentFolder",
       "match": "Anders",
-      "sessionCount": 4,
-      "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-01T21:52:48.507Z"
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-02T07:11:40.478Z"
     },
     {
       "key": "github/anders/bao",
@@ -297,6 +297,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a16ecb-b7e7-77a3-baec-450668f44c0f",
+      "sessionId": "01a16ecb-b7e7-77a3-baec-450668f44c0f",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 962820,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-02T07:13:20.325Z"
+    },
+    {
       "key": "01a10083-9cce-7c71-b170-8fb8aaef58b5",
       "sessionId": "01a10083-9cce-7c71-b170-8fb8aaef58b5",
       "title": "",
@@ -312,23 +329,6 @@
       "activityCount": 168838,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-01T22:38:45.318Z"
-    },
-    {
-      "key": "01a16ecb-b7e7-77a3-baec-450668f44c0f",
-      "sessionId": "01a16ecb-b7e7-77a3-baec-450668f44c0f",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 962812,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T22:38:40.825Z"
     },
     {
       "key": "01a1ac62-cc54-7d81-9858-6f337c6122a9",
@@ -620,6 +620,23 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
+      "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Structured AL",
+      "repoName": "Structured AL",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 11283,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-02T07:11:40.478Z"
+    },
+    {
       "key": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "sessionId": "01a23089-d07e-7182-9a7b-11505b6a448e",
       "title": "",
@@ -635,23 +652,6 @@
       "activityCount": 13563,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-01T21:52:48.507Z"
-    },
-    {
-      "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 11245,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-01T20:03:28.878Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -907,23 +907,6 @@
       "activityCount": 6552,
       "assistantActivity": true,
       "lastSeenAt": "2026-11-26T12:19:21.938Z"
-    },
-    {
-      "key": "01a08aed-fd69-7ee0-8b50-617d5570ae6c",
-      "sessionId": "01a08aed-fd69-7ee0-8b50-617d5570ae6c",
-      "title": "Restart HPC Arrhenius access",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 3943,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-11-24T13:35:05.799Z"
     }
   ],
   "emailUsageAudit": {
