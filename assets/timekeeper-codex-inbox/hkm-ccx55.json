@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-12-02T17:46:02.322Z",
+  "updatedAt": "2026-12-02T18:01:02.177Z",
   "dayStart": "2026-12-01T23:00:00.000Z",
   "rangeStart": "2026-09-03T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-02T17:46:04.272Z",
+    "observedAt": "2026-12-02T18:01:04.660Z",
     "primary": {
-      "usedPercent": 84,
-      "remainingPercent": 16,
+      "usedPercent": 86,
+      "remainingPercent": 14,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-09T04:58:49.000Z"
     },
@@ -43,7 +43,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-02T17:46:23.453Z"
+      "lastSeenAt": "2026-12-02T18:01:12.331Z"
     },
     {
       "key": "documents/codex/2026-11-28/this",
@@ -228,9 +228,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 10682,
+      "activityCount": 11232,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T17:46:23.453Z"
+      "lastSeenAt": "2026-12-02T18:01:12.331Z"
     },
     {
       "key": "01a22403-1d85-7df2-9232-c71ce329f621",
@@ -136336,6 +136336,38 @@
         "output_tokens": 11095,
         "reasoning_output_tokens": 5724
       }
+    },
+    {
+      "id": "codex-6ffb03f05ef320e45db4b0c3",
+      "threadId": "01a032a0-5879-73a3-b05d-6d03297f9945",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-02T17:37:44.291Z",
+      "endTime": "2026-12-02T17:37:53.485Z",
+      "wallSeconds": 9,
+      "focusFactor": 0.2222,
+      "effectiveSeconds": 2,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 9,
+          "effectiveSeconds": 2
+        }
+      ],
+      "description": "Codex: Edit outreach drafts"
     }
   ]
 }
