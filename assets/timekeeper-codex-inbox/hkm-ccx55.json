@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-12-02T14:31:05.646Z",
+  "updatedAt": "2026-12-02T14:46:02.377Z",
   "dayStart": "2026-12-01T23:00:00.000Z",
   "rangeStart": "2026-09-03T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-02T14:31:07.294Z",
+    "observedAt": "2026-12-02T14:46:03.719Z",
     "primary": {
-      "usedPercent": 72,
-      "remainingPercent": 28,
+      "usedPercent": 73,
+      "remainingPercent": 27,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-09T04:58:49.000Z"
     },
@@ -43,7 +43,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-02T14:31:06.344Z"
+      "lastSeenAt": "2026-12-02T14:46:01.710Z"
     },
     {
       "key": "documents/codex/2026-11-28/this",
@@ -228,9 +228,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 1165,
+      "activityCount": 1530,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T14:31:06.344Z"
+      "lastSeenAt": "2026-12-02T14:46:01.710Z"
     },
     {
       "key": "01a22403-1d85-7df2-9232-c71ce329f621",
@@ -135964,6 +135964,38 @@
         }
       ],
       "description": "Codex: Draft AI meeting reminder"
+    },
+    {
+      "id": "codex-aba95bf6d3be830d46ddc3ae",
+      "threadId": "01a03a27-fbc0-7193-a2ae-6a546693096d",
+      "projectKey": "Aventix-IFLAI",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-02T14:20:08.258Z",
+      "endTime": "2026-12-02T14:26:35.610Z",
+      "wallSeconds": 387,
+      "focusFactor": 0.4987,
+      "effectiveSeconds": 193,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 387,
+          "effectiveSeconds": 193
+        }
+      ],
+      "description": "Codex: Update Aventix repo from Slack"
     }
   ]
 }
