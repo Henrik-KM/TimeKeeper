@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-02T08:22:02.196Z",
+  "updatedAt": "2026-12-02T08:27:02.273Z",
   "dayStart": "2026-12-01T23:00:00.000Z",
   "rangeStart": "2026-09-03T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-02T08:22:04.380Z",
+    "observedAt": "2026-12-02T08:27:04.234Z",
     "primary": {
       "usedPercent": 32,
       "remainingPercent": 68,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-02T08:23:23.986Z"
+      "lastSeenAt": "2026-12-02T08:28:20.435Z"
     },
     {
       "key": "github/project ironwright",
@@ -54,7 +54,7 @@
       "match": "",
       "sessionCount": 3,
       "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-02T08:21:51.819Z"
+      "lastSeenAt": "2026-12-02T08:27:07.385Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -208,7 +208,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-02T08:22:03.414Z"
+      "lastSeenAt": "2026-12-02T08:22:11.790Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -309,9 +309,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 964132,
+      "activityCount": 964229,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T08:23:23.986Z"
+      "lastSeenAt": "2026-12-02T08:28:20.435Z"
     },
     {
       "key": "01a10083-9cce-7c71-b170-8fb8aaef58b5",
@@ -326,9 +326,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 177094,
+      "activityCount": 177299,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T08:21:51.819Z"
+      "lastSeenAt": "2026-12-02T08:27:07.385Z"
     },
     {
       "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
@@ -632,9 +632,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 3034,
+      "activityCount": 3039,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T08:22:03.414Z"
+      "lastSeenAt": "2026-12-02T08:22:11.790Z"
     },
     {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
@@ -6874,6 +6874,38 @@
         }
       ],
       "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-33f54bb14f97a07c42f3ad25",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-02T08:03:49.603Z",
+      "endTime": "2026-12-02T08:06:56.752Z",
+      "wallSeconds": 187,
+      "focusFactor": 0.4973,
+      "effectiveSeconds": 93,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 187,
+          "effectiveSeconds": 93
+        }
+      ],
+      "description": "Codex: Stanford budget"
     }
   ]
 }
