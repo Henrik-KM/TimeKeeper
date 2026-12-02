@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-12-02T02:46:02.589Z",
+  "updatedAt": "2026-12-02T03:01:02.784Z",
   "dayStart": "2026-12-01T23:00:00.000Z",
   "rangeStart": "2026-09-03T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-02T02:46:06.323Z",
+    "observedAt": "2026-12-02T03:01:06.378Z",
     "primary": {
       "usedPercent": 54,
       "remainingPercent": 46,
@@ -35862,8 +35862,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 727,
-    "imported": 673,
+    "discovered": 729,
+    "imported": 675,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -135526,6 +135526,94 @@
         "cache_write_input_tokens": 145764,
         "output_tokens": 9374,
         "reasoning_output_tokens": 4784
+      }
+    },
+    {
+      "id": "codex-9d17c7b0e6fa52dbd93e1f8f",
+      "threadId": "0705e155-1763-44f9-b7e2-4a7e34bd3e1d",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-02T02:53:12.138Z",
+      "endTime": "2026-12-02T02:53:34.748Z",
+      "wallSeconds": 22,
+      "focusFactor": 0.2273,
+      "effectiveSeconds": 5,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 22,
+          "effectiveSeconds": 5
+        }
+      ],
+      "description": "API: email drafting",
+      "executionProvider": "openai-responses",
+      "authoringWorkflow": "henrik-email",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 79986,
+        "cached_input_tokens": 37774,
+        "cache_write_input_tokens": 42206,
+        "output_tokens": 1048,
+        "reasoning_output_tokens": 340
+      }
+    },
+    {
+      "id": "codex-68f3a034f363146581a290ab",
+      "threadId": "9b0b2b59-c299-4eea-92ec-e09a1f3fde67",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-02T02:57:58.407Z",
+      "endTime": "2026-12-02T02:58:39.344Z",
+      "wallSeconds": 40,
+      "focusFactor": 0.25,
+      "effectiveSeconds": 10,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 40,
+          "effectiveSeconds": 10
+        }
+      ],
+      "description": "API: email drafting",
+      "executionProvider": "openai-responses",
+      "authoringWorkflow": "henrik-email",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 233530,
+        "cached_input_tokens": 114181,
+        "cache_write_input_tokens": 119343,
+        "output_tokens": 2062,
+        "reasoning_output_tokens": 1231
       }
     }
   ]
