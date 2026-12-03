@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-03T12:22:01.998Z",
+  "updatedAt": "2026-12-03T12:27:02.028Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T12:22:04.248Z",
+    "observedAt": "2026-12-03T12:27:04.352Z",
     "primary": {
-      "usedPercent": 3,
-      "remainingPercent": 97,
+      "usedPercent": 4,
+      "remainingPercent": 96,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-10T07:54:49.000Z"
     },
@@ -7985,6 +7985,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-cfaaa011edaccc6e650b1624",
+      "threadId": "01a23b5c-c23a-7a50-8ed8-478d3f898a7a",
+      "projectKey": "sem-imaging",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T11:26:33.476Z",
+      "endTime": "2026-12-03T12:05:56.573Z",
+      "wallSeconds": 2184,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 1092,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 2184,
+          "effectiveSeconds": 1092
+        }
+      ],
+      "description": "Codex: sem-imaging"
     },
     {
       "id": "codex-4a7a3eca1646eb5e67638616",
