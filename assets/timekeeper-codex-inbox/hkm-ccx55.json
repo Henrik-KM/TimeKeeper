@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-12-03T10:04:44.390Z",
+  "updatedAt": "2026-12-03T13:31:02.825Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T10:05:41.575Z",
+    "observedAt": "2026-12-03T13:31:49.025Z",
     "primary": {
-      "usedPercent": 2,
-      "remainingPercent": 98,
+      "usedPercent": 4,
+      "remainingPercent": 96,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-10T07:54:49.000Z"
     },
@@ -127,7 +127,7 @@
       "match": "IFLAI",
       "sessionCount": 2045,
       "assistantSessionCount": 2045,
-      "lastSeenAt": "2026-12-03T10:05:41.575Z"
+      "lastSeenAt": "2026-12-03T13:31:49.164Z"
     },
     {
       "key": "github/iflai/aventix-iflai",
@@ -330,9 +330,9 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 20537,
+      "activityCount": 20657,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T10:05:41.575Z"
+      "lastSeenAt": "2026-12-03T13:31:49.164Z"
     },
     {
       "key": "01a03a27-fbc0-7193-a2ae-6a546693096d",
@@ -35357,8 +35357,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 757,
-    "imported": 702,
+    "discovered": 759,
+    "imported": 704,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -135200,6 +135200,126 @@
         "cache_write_input_tokens": 45539,
         "output_tokens": 884,
         "reasoning_output_tokens": 501
+      }
+    },
+    {
+      "id": "codex-b40fb16f314a1502e1082249",
+      "threadId": "01a032a0-5879-73a3-b05d-6d03297f9945",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T10:03:41.298Z",
+      "endTime": "2026-12-03T10:20:18.713Z",
+      "wallSeconds": 217,
+      "focusFactor": 0.2488,
+      "effectiveSeconds": 54,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 217,
+          "effectiveSeconds": 54
+        }
+      ],
+      "description": "Codex: Edit outreach drafts"
+    },
+    {
+      "id": "codex-8d085307dc75a826cee24327",
+      "threadId": "5b51b01f-db8a-4abb-8b1d-f7db227c145e",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T10:05:57.213Z",
+      "endTime": "2026-12-03T10:07:14.526Z",
+      "wallSeconds": 77,
+      "focusFactor": 0.2468,
+      "effectiveSeconds": 19,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 77,
+          "effectiveSeconds": 19
+        }
+      ],
+      "description": "API: outreach",
+      "executionProvider": "openai-responses",
+      "authoringWorkflow": "henrik-outreach",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 184568,
+        "cached_input_tokens": 114212,
+        "cache_write_input_tokens": 70344,
+        "output_tokens": 3246,
+        "reasoning_output_tokens": 1682
+      }
+    },
+    {
+      "id": "codex-dd53e52edb8abd4c1ca44d53",
+      "threadId": "08c7cacf-e4da-4b46-a665-ff611bd5f516",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T10:07:14.678Z",
+      "endTime": "2026-12-03T10:07:54.256Z",
+      "wallSeconds": 39,
+      "focusFactor": 0.2308,
+      "effectiveSeconds": 9,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 39,
+          "effectiveSeconds": 9
+        }
+      ],
+      "description": "API: outreach",
+      "executionProvider": "openai-responses",
+      "authoringWorkflow": "henrik-outreach",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 114622,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 114619,
+        "output_tokens": 1647,
+        "reasoning_output_tokens": 1583
       }
     }
   ]
