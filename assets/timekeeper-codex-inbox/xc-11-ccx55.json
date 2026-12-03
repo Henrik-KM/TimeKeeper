@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-03T07:52:02.634Z",
+  "updatedAt": "2026-12-03T07:57:02.609Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,17 +17,31 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T07:52:05.087Z",
+    "observedAt": "2026-12-03T07:57:04.780Z",
     "primary": {
       "usedPercent": 0,
       "remainingPercent": 100,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-10T07:52:04.000Z"
+      "resetsAt": "2026-12-10T07:54:49.000Z"
     },
     "secondary": null
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-12-03T07:57:17.102Z"
+    },
     {
       "key": "github/mathem-agent",
       "displayPath": "GitHub/Mathem-agent",
@@ -69,20 +83,6 @@
       "sessionCount": 3,
       "assistantSessionCount": 3,
       "lastSeenAt": "2026-12-02T14:01:08.016Z"
-    },
-    {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-02T12:34:42.054Z"
     },
     {
       "key": "github/income-agents",
@@ -197,6 +197,20 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 7,
+      "assistantSessionCount": 7,
+      "lastSeenAt": "2026-12-03T07:57:03.387Z"
+    },
+    {
       "key": "github/anders/structured al",
       "displayPath": "GitHub/Anders/Structured AL",
       "projectFolder": "Anders",
@@ -209,20 +223,6 @@
       "sessionCount": 3,
       "assistantSessionCount": 3,
       "lastSeenAt": "2026-12-03T07:11:29.401Z"
-    },
-    {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 7,
-      "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-02T16:09:05.828Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -297,6 +297,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 33119,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T07:57:17.102Z"
+    },
+    {
       "key": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
       "sessionId": "01a0dd2b-2516-7130-a66c-555ca01d1cb1",
       "title": "",
@@ -363,23 +380,6 @@
       "activityCount": 965431,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-02T12:34:42.054Z"
-    },
-    {
-      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 33081,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T08:18:51.354Z"
     },
     {
       "key": "01a1ac62-cc54-7d81-9858-6f337c6122a9",
@@ -620,6 +620,57 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
+      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "title": "Stanford budget",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1360,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T07:57:03.387Z"
+    },
+    {
+      "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "title": "Stanford travel and arrival",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1092,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T07:56:59.390Z"
+    },
+    {
+      "key": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "sessionId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "title": "Stanford insurance",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 476,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T07:56:54.906Z"
+    },
+    {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
       "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
       "title": "",
@@ -654,23 +705,6 @@
       "lastSeenAt": "2026-12-02T16:09:05.828Z"
     },
     {
-      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "title": "Stanford budget",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 1338,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T16:08:51.266Z"
-    },
-    {
       "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
       "sessionId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
       "title": "Stanford IP and legal",
@@ -688,23 +722,6 @@
       "lastSeenAt": "2026-12-02T16:08:40.015Z"
     },
     {
-      "key": "01a23212-e881-7221-b085-e4ba670bf74f",
-      "sessionId": "01a23212-e881-7221-b085-e4ba670bf74f",
-      "title": "Stanford insurance",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 433,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T16:04:37.325Z"
-    },
-    {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
       "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
       "title": "Stanford family visas",
@@ -720,23 +737,6 @@
       "activityCount": 2132,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-02T16:03:34.692Z"
-    },
-    {
-      "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "title": "Stanford travel and arrival",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 991,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-02T15:57:14.864Z"
     },
     {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
@@ -911,8 +911,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 51,
-    "imported": 51,
+    "discovered": 52,
+    "imported": 52,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -7507,6 +7507,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1427,
         "reasoning_output_tokens": 706
+      }
+    },
+    {
+      "id": "codex-981aade24752c85b0d74a035",
+      "threadId": "01a23ae5-f5f1-7261-bd15-23588d801dee",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T07:54:38.175Z",
+      "endTime": "2026-12-03T07:55:11.050Z",
+      "wallSeconds": 32,
+      "focusFactor": 0.25,
+      "effectiveSeconds": 8,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 32,
+          "effectiveSeconds": 8
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 83993,
+        "cached_input_tokens": 51840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 836,
+        "reasoning_output_tokens": 256
       }
     }
   ]
