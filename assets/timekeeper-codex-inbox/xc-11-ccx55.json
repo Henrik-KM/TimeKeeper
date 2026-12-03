@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-03T16:32:09.976Z",
+  "updatedAt": "2026-12-03T16:37:02.371Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T16:32:26.252Z",
+    "observedAt": "2026-12-03T16:37:07.913Z",
     "primary": {
       "usedPercent": 6,
       "remainingPercent": 94,
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-03T16:36:54.709Z"
+    },
     {
       "key": "documents/codex/2026-11-05/hey",
       "displayPath": "Documents/Codex/2026-11-05/hey",
@@ -41,20 +55,6 @@
       "sessionCount": 2,
       "assistantSessionCount": 2,
       "lastSeenAt": "2026-12-03T15:44:59.019Z"
-    },
-    {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-03T08:06:01.169Z"
     },
     {
       "key": "github/mathem-agent",
@@ -208,7 +208,7 @@
       "match": "Anders",
       "sessionCount": 5,
       "assistantSessionCount": 5,
-      "lastSeenAt": "2026-12-03T16:32:28.333Z"
+      "lastSeenAt": "2026-12-03T16:37:07.938Z"
     },
     {
       "key": "github/anders/bao",
@@ -296,6 +296,23 @@
     }
   ],
   "sessionMappingAudit": [
+    {
+      "key": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
+      "sessionId": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
+      "title": "Clean up Scholarships local files",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 61,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T16:36:54.709Z"
+    },
     {
       "key": "01a1acd8-8895-71f0-ad02-b3e6143e2b88",
       "sessionId": "01a1acd8-8895-71f0-ad02-b3e6143e2b88",
@@ -620,23 +637,6 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
-      "key": "01a23c9e-dca7-75a0-94f3-a77b676baf0b",
-      "sessionId": "01a23c9e-dca7-75a0-94f3-a77b676baf0b",
-      "title": "Free up disk space",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 542,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T16:32:28.333Z"
-    },
-    {
       "key": "01a23c99-2e6f-7953-ab1f-b4981212f405",
       "sessionId": "01a23c99-2e6f-7953-ab1f-b4981212f405",
       "title": "Check GPT Rosalind API access",
@@ -649,9 +649,26 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 886,
+      "activityCount": 971,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T16:32:22.479Z"
+      "lastSeenAt": "2026-12-03T16:37:07.938Z"
+    },
+    {
+      "key": "01a23c9e-dca7-75a0-94f3-a77b676baf0b",
+      "sessionId": "01a23c9e-dca7-75a0-94f3-a77b676baf0b",
+      "title": "Free up disk space",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Structured AL",
+      "repoName": "Structured AL",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 570,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T16:33:13.321Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
