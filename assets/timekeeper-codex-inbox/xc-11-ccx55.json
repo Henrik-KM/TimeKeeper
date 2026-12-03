@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-03T16:47:02.611Z",
+  "updatedAt": "2026-12-03T17:02:02.446Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T16:47:03.420Z",
+    "observedAt": "2026-12-03T17:02:06.912Z",
     "primary": {
       "usedPercent": 7,
       "remainingPercent": 93,
@@ -28,20 +28,6 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
-    {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-03T16:47:03.420Z"
-    },
     {
       "key": "github/project ironwright",
       "displayPath": "GitHub/Project Ironwright",
@@ -54,7 +40,21 @@
       "match": "",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-03T16:47:03.403Z"
+      "lastSeenAt": "2026-12-03T17:02:03.330Z"
+    },
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-03T16:59:27.194Z"
     },
     {
       "key": "documents/codex/2026-11-05/hey",
@@ -208,7 +208,7 @@
       "match": "Anders",
       "sessionCount": 5,
       "assistantSessionCount": 5,
-      "lastSeenAt": "2026-12-03T16:37:07.938Z"
+      "lastSeenAt": "2026-12-03T17:02:06.912Z"
     },
     {
       "key": "github/anders/bao",
@@ -297,23 +297,6 @@
   ],
   "sessionMappingAudit": [
     {
-      "key": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
-      "sessionId": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
-      "title": "Clean up Scholarships local files",
-      "threadSource": "user",
-      "displayPath": "GitHub/Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 334,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T16:47:03.420Z"
-    },
-    {
       "key": "01a23ccd-3677-7033-8247-1316a84fd96d",
       "sessionId": "01a23ccd-3677-7033-8247-1316a84fd96d",
       "title": "Clean up Ironwright build bloat",
@@ -326,9 +309,26 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 17,
+      "activityCount": 370,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T16:47:03.403Z"
+      "lastSeenAt": "2026-12-03T17:02:03.330Z"
+    },
+    {
+      "key": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
+      "sessionId": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
+      "title": "Clean up Scholarships local files",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 649,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-03T16:59:27.194Z"
     },
     {
       "key": "01a1acd8-8895-71f0-ad02-b3e6143e2b88",
@@ -666,9 +666,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 971,
+      "activityCount": 1185,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T16:37:07.938Z"
+      "lastSeenAt": "2026-12-03T17:02:06.912Z"
     },
     {
       "key": "01a23c9e-dca7-75a0-94f3-a77b676baf0b",
@@ -8349,6 +8349,66 @@
         }
       ],
       "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-0b77a41d076bcdf2a9905d2d",
+      "threadId": "01a23c9e-dca7-75a0-94f3-a77b676baf0b",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-03T15:56:14.585Z",
+      "endTime": "2026-12-03T16:33:13.321Z",
+      "wallSeconds": 1858,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 929,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1658,
+          "effectiveSeconds": 829
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 200,
+          "effectiveSeconds": 100
+        }
+      ],
+      "description": "Codex: Free up disk space"
     },
     {
       "id": "codex-5ce1170b4a66739f7ebffc40",
