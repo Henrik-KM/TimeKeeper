@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-03T10:52:01.870Z",
+  "updatedAt": "2026-12-03T10:57:01.832Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T10:52:03.888Z",
+    "observedAt": "2026-12-03T10:57:03.999Z",
     "primary": {
       "usedPercent": 2,
       "remainingPercent": 98,
@@ -7833,6 +7833,52 @@
         "output_tokens": 814,
         "reasoning_output_tokens": 247
       }
+    },
+    {
+      "id": "codex-29ca786798b929a3e1a1ef8e",
+      "threadId": "01a23b5c-c23a-7a50-8ed8-478d3f898a7a",
+      "projectKey": "sem-imaging",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T10:04:25.426Z",
+      "endTime": "2026-12-03T10:35:48.652Z",
+      "wallSeconds": 1883,
+      "focusFactor": 0.4997,
+      "effectiveSeconds": 941,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1881,
+          "effectiveSeconds": 940
+        }
+      ],
+      "description": "Codex: sem-imaging"
     },
     {
       "id": "codex-fd183c892f7197d4ce4d18f2",
