@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "hkm-ccx55",
-  "updatedAt": "2026-12-03T13:46:03.420Z",
+  "updatedAt": "2026-12-03T14:01:02.642Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T13:46:12.187Z",
+    "observedAt": "2026-12-03T13:31:49.025Z",
     "primary": {
       "usedPercent": 4,
       "remainingPercent": 96,
@@ -135321,6 +135321,38 @@
         "output_tokens": 1647,
         "reasoning_output_tokens": 1583
       }
+    },
+    {
+      "id": "codex-1f26380a115cbf8d7ecffe12",
+      "threadId": "01a032a0-5879-73a3-b05d-6d03297f9945",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-03T13:31:38.049Z",
+      "endTime": "2026-12-03T13:31:49.164Z",
+      "wallSeconds": 10,
+      "focusFactor": 0.2,
+      "effectiveSeconds": 2,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 10,
+          "effectiveSeconds": 2
+        }
+      ],
+      "description": "Codex: Edit outreach drafts"
     },
     {
       "id": "codex-6e3effeb91ab6a82b42eaff9",
