@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-03T11:27:01.939Z",
+  "updatedAt": "2026-12-03T11:32:01.983Z",
   "dayStart": "2026-12-02T23:00:00.000Z",
   "rangeStart": "2026-09-04T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-03T11:27:03.837Z",
+    "observedAt": "2026-12-03T11:32:10.404Z",
     "primary": {
       "usedPercent": 2,
       "remainingPercent": 98,
@@ -208,7 +208,7 @@
       "match": "IFLAI",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-03T11:26:57.186Z"
+      "lastSeenAt": "2026-12-03T11:31:59.837Z"
     },
     {
       "key": "github/anders/bao",
@@ -632,9 +632,9 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 681,
+      "activityCount": 756,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-03T11:26:57.186Z"
+      "lastSeenAt": "2026-12-03T11:31:59.837Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -7953,6 +7953,38 @@
         }
       ],
       "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-c95cc0c104d9fbca0ca26c34",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-03T11:03:33.122Z",
+      "endTime": "2026-12-03T11:10:02.092Z",
+      "wallSeconds": 388,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 194,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 388,
+          "effectiveSeconds": 194
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
     }
   ]
 }
