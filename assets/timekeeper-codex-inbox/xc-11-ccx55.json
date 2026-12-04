@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-04T11:37:02.318Z",
+  "updatedAt": "2026-12-04T11:42:02.205Z",
   "dayStart": "2026-12-03T23:00:00.000Z",
   "rangeStart": "2026-09-05T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-04T11:37:04.332Z",
+    "observedAt": "2026-12-04T11:42:04.181Z",
     "primary": {
       "usedPercent": 9,
       "remainingPercent": 91,
@@ -222,7 +222,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-04T11:36:56.186Z"
+      "lastSeenAt": "2026-12-04T11:42:08.296Z"
     },
     {
       "key": "github/anders/structured al",
@@ -719,6 +719,23 @@
       "lastSeenAt": "2026-11-20T07:22:55.024Z"
     },
     {
+      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "title": "Stanford housing and payment",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 4773,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-04T11:42:08.296Z"
+    },
+    {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
       "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
       "title": "Stanford budget",
@@ -731,9 +748,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 1674,
+      "activityCount": 1829,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T11:36:56.186Z"
+      "lastSeenAt": "2026-12-04T11:41:44.108Z"
     },
     {
       "key": "01a1db13-50ce-7633-a1d3-3d206094f027",
@@ -785,23 +802,6 @@
       "activityCount": 835,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-04T08:10:27.175Z"
-    },
-    {
-      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "title": "Stanford housing and payment",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 4618,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T08:05:35.222Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
@@ -1078,8 +1078,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 65,
-    "imported": 65,
+    "discovered": 66,
+    "imported": 66,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -9111,6 +9111,38 @@
       }
     },
     {
+      "id": "codex-2340393e1fb3782640c7fc7a",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-04T11:19:20.346Z",
+      "endTime": "2026-12-04T11:22:33.102Z",
+      "wallSeconds": 192,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 96,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 192,
+          "effectiveSeconds": 96
+        }
+      ],
+      "description": "Codex: Stanford budget"
+    },
+    {
       "id": "codex-abffe68df421a8875c781f62",
       "threadId": "01a240d6-e164-7062-98c3-f4abc6062196",
       "projectKey": "email-helper",
@@ -9150,6 +9182,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1159,
         "reasoning_output_tokens": 469
+      }
+    },
+    {
+      "id": "codex-1669b252474798e9b15054c7",
+      "threadId": "01a240db-5c2c-7da2-ba7d-3b34f4966f49",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-04T11:40:46.716Z",
+      "endTime": "2026-12-04T11:42:00.669Z",
+      "wallSeconds": 73,
+      "focusFactor": 0.2466,
+      "effectiveSeconds": 18,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 73,
+          "effectiveSeconds": 18
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 213413,
+        "cached_input_tokens": 161152,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2442,
+        "reasoning_output_tokens": 731
       }
     }
   ]
