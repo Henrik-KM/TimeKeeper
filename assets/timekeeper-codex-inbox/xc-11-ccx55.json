@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-04T10:02:02.014Z",
+  "updatedAt": "2026-12-04T10:07:02.096Z",
   "dayStart": "2026-12-03T23:00:00.000Z",
   "rangeStart": "2026-09-05T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-04T10:02:04.175Z",
+    "observedAt": "2026-12-04T10:07:03.972Z",
     "primary": {
       "usedPercent": 9,
       "remainingPercent": 91,
@@ -197,6 +197,20 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
+      "key": "github/anders/structured al",
+      "displayPath": "GitHub/Anders/Structured AL",
+      "projectFolder": "Anders",
+      "repoName": "Structured AL",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 5,
+      "assistantSessionCount": 5,
+      "lastSeenAt": "2026-12-04T10:05:12.471Z"
+    },
+    {
       "key": "github/iflai/email-helper",
       "displayPath": "GitHub/IFLAI/email-helper",
       "projectFolder": "IFLAI",
@@ -223,20 +237,6 @@
       "sessionCount": 7,
       "assistantSessionCount": 7,
       "lastSeenAt": "2026-12-04T08:05:35.222Z"
-    },
-    {
-      "key": "github/anders/structured al",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "projectFolder": "Anders",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 5,
-      "assistantSessionCount": 5,
-      "lastSeenAt": "2026-12-04T07:06:40.568Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -654,6 +654,23 @@
       "lastSeenAt": "2026-11-29T11:48:30.468Z"
     },
     {
+      "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Structured AL",
+      "repoName": "Structured AL",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 11723,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-04T10:05:12.471Z"
+    },
+    {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
       "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
       "title": "",
@@ -771,23 +788,6 @@
       "activityCount": 2760,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-04T07:58:53.202Z"
-    },
-    {
-      "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Structured AL",
-      "repoName": "Structured AL",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 11702,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T07:06:40.568Z"
     },
     {
       "key": "01a23c99-2e6f-7953-ab1f-b4981212f405",
@@ -997,8 +997,8 @@
   "emailUsageAudit": {
     "source": "henrik-email",
     "discovered": 63,
-    "imported": 62,
-    "invalid": 1,
+    "imported": 63,
+    "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
@@ -8911,6 +8911,48 @@
         }
       ],
       "description": "Codex: email-helper"
+    },
+    {
+      "id": "codex-da368d4ea050ffe871f44dd0",
+      "threadId": "01a2407f-07ad-71d1-b971-c07b033ce56a",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-04T09:59:55.209Z",
+      "endTime": "2026-12-04T10:03:19.803Z",
+      "wallSeconds": 204,
+      "focusFactor": 0.25,
+      "effectiveSeconds": 51,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 204,
+          "effectiveSeconds": 51
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 640124,
+        "cached_input_tokens": 552704,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6857,
+        "reasoning_output_tokens": 2957
+      }
     }
   ]
 }
