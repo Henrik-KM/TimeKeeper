@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-04T08:12:01.849Z",
+  "updatedAt": "2026-12-04T08:17:01.810Z",
   "dayStart": "2026-12-03T23:00:00.000Z",
   "rangeStart": "2026-09-05T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-04T08:12:05.726Z",
+    "observedAt": "2026-12-04T08:17:03.792Z",
     "primary": {
       "usedPercent": 9,
       "remainingPercent": 91,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 3,
       "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-04T08:12:20.515Z"
+      "lastSeenAt": "2026-12-04T08:16:06.467Z"
     },
     {
       "key": "github/project ironwright",
@@ -309,9 +309,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 33296,
+      "activityCount": 33372,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T08:12:20.515Z"
+      "lastSeenAt": "2026-12-04T08:16:06.467Z"
     },
     {
       "key": "01a23cc2-cacf-7840-9bd4-57be53d2047e",
@@ -8687,6 +8687,38 @@
         "output_tokens": 11383,
         "reasoning_output_tokens": 4232
       }
+    },
+    {
+      "id": "codex-ba56433dee6523db6645939e",
+      "threadId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-04T07:56:32.316Z",
+      "endTime": "2026-12-04T07:58:53.202Z",
+      "wallSeconds": 140,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 70,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 140,
+          "effectiveSeconds": 70
+        }
+      ],
+      "description": "Codex: Stanford IP and legal"
     }
   ]
 }
