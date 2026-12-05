@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-05T08:02:02.134Z",
+  "updatedAt": "2026-12-05T08:07:02.393Z",
   "dayStart": "2026-12-04T23:00:00.000Z",
   "rangeStart": "2026-09-06T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-05T08:02:04.360Z",
+    "observedAt": "2026-12-05T08:07:05.617Z",
     "primary": {
       "usedPercent": 16,
       "remainingPercent": 84,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-05T08:02:15.831Z"
+      "lastSeenAt": "2026-12-05T08:07:10.935Z"
     },
     {
       "key": "documents/chatgpt/iflai",
@@ -222,7 +222,21 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-05T08:02:07.957Z"
+      "lastSeenAt": "2026-12-05T08:07:02.019Z"
+    },
+    {
+      "key": "github/iflai/email-helper",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "projectFolder": "IFLAI",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "matchType": "githubParentFolder",
+      "match": "IFLAI",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-05T08:06:14.132Z"
     },
     {
       "key": "github/anders/structured al",
@@ -237,20 +251,6 @@
       "sessionCount": 6,
       "assistantSessionCount": 6,
       "lastSeenAt": "2026-12-05T07:06:28.250Z"
-    },
-    {
-      "key": "github/iflai/email-helper",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "projectFolder": "IFLAI",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "matchType": "githubParentFolder",
-      "match": "IFLAI",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-04T08:10:27.175Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -323,9 +323,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 33511,
+      "activityCount": 33573,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-05T08:02:15.831Z"
+      "lastSeenAt": "2026-12-05T08:07:10.935Z"
     },
     {
       "key": "01a2414d-06e9-7cd1-b447-2de06273ad63",
@@ -736,6 +736,23 @@
       "lastSeenAt": "2026-11-20T07:22:55.024Z"
     },
     {
+      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "title": "Stanford budget",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 2371,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-05T08:07:02.019Z"
+    },
+    {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
       "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
       "title": "Stanford housing and payment",
@@ -748,9 +765,43 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 7243,
+      "activityCount": 7342,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-05T08:02:07.957Z"
+      "lastSeenAt": "2026-12-05T08:06:22.293Z"
+    },
+    {
+      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 875,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-05T08:06:14.132Z"
+    },
+    {
+      "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "title": "Stanford travel and arrival",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1554,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-05T08:04:47.077Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
@@ -765,9 +816,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 2292,
+      "activityCount": 2316,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-05T08:02:06.094Z"
+      "lastSeenAt": "2026-12-05T08:02:40.481Z"
     },
     {
       "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
@@ -821,40 +872,6 @@
       "lastSeenAt": "2026-12-05T07:06:28.250Z"
     },
     {
-      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "title": "Stanford budget",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 2315,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T16:02:06.673Z"
-    },
-    {
-      "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "title": "Stanford travel and arrival",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 1469,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T16:00:25.628Z"
-    },
-    {
       "key": "01a1db13-50ce-7633-a1d3-3d206094f027",
       "sessionId": "01a1db13-50ce-7633-a1d3-3d206094f027",
       "title": "",
@@ -870,23 +887,6 @@
       "activityCount": 236,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-04T11:33:58.085Z"
-    },
-    {
-      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 835,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-04T08:10:27.175Z"
     },
     {
       "key": "01a23c99-2e6f-7953-ab1f-b4981212f405",
