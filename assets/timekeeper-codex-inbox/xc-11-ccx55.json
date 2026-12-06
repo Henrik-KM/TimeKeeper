@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-06T16:12:02.245Z",
+  "updatedAt": "2026-12-06T16:17:02.223Z",
   "dayStart": "2026-12-05T23:00:00.000Z",
   "rangeStart": "2026-09-07T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-06T16:12:04.306Z",
+    "observedAt": "2026-12-06T16:17:04.682Z",
     "primary": {
       "usedPercent": 20,
       "remainingPercent": 80,
@@ -10444,6 +10444,70 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 37,
           "effectiveSeconds": 18
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-3f35b42c2d38e862a0c6314a",
+      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-06T15:56:51.682Z",
+      "endTime": "2026-12-06T15:58:33.362Z",
+      "wallSeconds": 100,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 50,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 100,
+          "effectiveSeconds": 50
+        }
+      ],
+      "description": "Codex: Stanford insurance"
+    },
+    {
+      "id": "codex-7e8e76aefd9b08399290ef70",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-06T15:58:50.826Z",
+      "endTime": "2026-12-06T15:59:29.821Z",
+      "wallSeconds": 38,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 19,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 38,
+          "effectiveSeconds": 19
         }
       ],
       "description": "Codex: Structured AL"
