@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-07T13:17:02.440Z",
+  "updatedAt": "2026-12-07T13:22:02.539Z",
   "dayStart": "2026-12-06T23:00:00.000Z",
   "rangeStart": "2026-09-08T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-07T13:17:07.268Z",
+    "observedAt": "2026-12-07T13:22:05.341Z",
     "primary": {
       "usedPercent": 26,
       "remainingPercent": 74,
@@ -1177,8 +1177,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 85,
-    "imported": 85,
+    "discovered": 86,
+    "imported": 86,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -10823,6 +10823,80 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1329,
         "reasoning_output_tokens": 489
+      }
+    },
+    {
+      "id": "codex-437345f1e2ce024b7fcbda81",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-07T13:01:40.141Z",
+      "endTime": "2026-12-07T13:02:19.604Z",
+      "wallSeconds": 39,
+      "focusFactor": 0.4872,
+      "effectiveSeconds": 19,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 39,
+          "effectiveSeconds": 19
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-274642b2944ed5e187c9353b",
+      "threadId": "01a250a6-188c-7443-b6b7-989f8630dca1",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-07T13:16:31.377Z",
+      "endTime": "2026-12-07T13:21:46.596Z",
+      "wallSeconds": 315,
+      "focusFactor": 0.2476,
+      "effectiveSeconds": 78,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 315,
+          "effectiveSeconds": 78
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 1110283,
+        "cached_input_tokens": 1010944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11838,
+        "reasoning_output_tokens": 5020
       }
     }
   ]
