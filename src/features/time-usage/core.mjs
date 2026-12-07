@@ -1,4 +1,9 @@
 export const ENTRY_GROUP_GAP_SECONDS = 15 * 60;
+export const AGENT_SOURCE_LABELS = Object.freeze({
+  codex: 'Codex',
+  claude: 'Claude',
+  antigravity: 'Antigravity'
+});
 
 function finiteNonNegative(value, fallback = 0) {
   const number = Number(value);
@@ -24,12 +29,16 @@ function focusFactor(entry) {
 
 export function getEntrySource(entry) {
   const savedSource = String(entry?.source || '').toLowerCase();
-  if (savedSource === 'codex') return 'codex';
-  if (savedSource === 'claude') return 'claude';
+  if (Object.hasOwn(AGENT_SOURCE_LABELS, savedSource)) return savedSource;
   if (entry?.manual === true || savedSource === 'manual') {
     return 'manual';
   }
   return 'timer';
+}
+
+export function getActivitySource(entry) {
+  const source = getEntrySource(entry);
+  return Object.hasOwn(AGENT_SOURCE_LABELS, source) ? source : 'you';
 }
 
 export function getEntryTimestampSeconds(entry, now = new Date()) {
@@ -139,7 +148,7 @@ export function groupTimeEntries(
     const source = getEntrySource(entry);
     const dateKey = localDateKey(entry.startTime);
     const projectId = String(entry.projectId || '');
-    if (source === 'codex' || source === 'claude') {
+    if (Object.hasOwn(AGENT_SOURCE_LABELS, source)) {
       const key = `${source}:${dateKey}:${projectId}`;
       let group = agentGroups.get(key);
       if (!group) {
@@ -196,7 +205,7 @@ export function computeRollingSourceTotals(
   entries,
   { start, endExclusive, projectIds = null } = {}
 ) {
-  const totals = { you: 0, codex: 0, claude: 0, total: 0 };
+  const totals = { you: 0, codex: 0, claude: 0, antigravity: 0, total: 0 };
   const from = validDate(start);
   const to = validDate(endExclusive);
   if (!from || !to) return totals;
@@ -214,8 +223,7 @@ export function computeRollingSourceTotals(
       (projectIds && !projectIds.has(String(entry.projectId || '')))
     )
       continue;
-    const source = getEntrySource(entry);
-    const bucket = source === 'codex' || source === 'claude' ? source : 'you';
+    const bucket = getActivitySource(entry);
     totals[bucket] += duration;
     totals.total += duration;
   }
@@ -251,7 +259,6 @@ export function computeRollingPersonalHourlyRate(
     if (!entry || entry.isRunning) continue;
     const time = validDate(entry.startTime)?.getTime();
     const duration = finiteNonNegative(entry.duration);
-    const source = getEntrySource(entry);
     if (time == null || time < fromTime || time >= toTime || duration <= 0)
       continue;
 
@@ -260,7 +267,7 @@ export function computeRollingPersonalHourlyRate(
     if (!project || !Number.isFinite(hourlyRate) || hourlyRate <= 0) continue;
 
     totalPaidValue += (duration / 3600) * hourlyRate;
-    if (source !== 'codex' && source !== 'claude') {
+    if (getActivitySource(entry) === 'you') {
       personalSeconds += duration;
     }
   }

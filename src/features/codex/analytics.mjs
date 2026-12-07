@@ -453,7 +453,10 @@ function sumSourceEffectiveSeconds(entries, startMs, endMs, source) {
     if (
       source === 'codex'
         ? !isCodex
-        : isCodex || String(entry.source || '').toLowerCase() === 'claude'
+        : isCodex ||
+          ['claude', 'antigravity'].includes(
+            String(entry.source || '').toLowerCase()
+          )
     )
       return total;
     return total + positiveNumber(entry.duration, 0);

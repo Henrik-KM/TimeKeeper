@@ -95,7 +95,7 @@ import {
   computeCodexQuotaProgress,
   rankCodexModelPerformance,
   rankCodexRepositoryPerformance
-} from './features/codex/analytics.mjs';
+} from './features/codex/analytics.mjs?v=2';
 import {
   getCodexAnalyticsDataSignature,
   readCodexTopPerformanceCache,
@@ -115,17 +115,25 @@ import {
   CLAUDE_INBOX_PATH,
   importClaudeInboxRecords,
   normalizeClaudeIntegration
-} from './features/claude/inbox.mjs?v=3';
+} from './features/claude/inbox.mjs?v=4';
 import {
+  ANTIGRAVITY_FOCUS_POLICY,
+  ANTIGRAVITY_INBOX_PATH,
+  importAntigravityInboxRecords,
+  normalizeAntigravityIntegration
+} from './features/antigravity/inbox.mjs';
+import {
+  AGENT_SOURCE_LABELS,
   computeRollingPersonalHourlyRate,
   computeRollingSourceTotals,
   computeUnionSeconds,
+  getActivitySource,
   getEntryElapsedSeconds,
   getEntrySource,
   getRecentProjectHours,
   groupTimeEntries,
   normalizeEntryTiming
-} from './features/time-usage/core.mjs';
+} from './features/time-usage/core.mjs?v=2';
 import { createCompanyOperatorController } from './features/company-operator/runtime.mjs';
 import {
   applyFitnessDefaults,
@@ -2665,6 +2673,7 @@ import {
           reminderSettings: normalizeReminderSettings(),
           codexIntegration: makeDefaultCodexIntegration(),
           claudeIntegration: normalizeClaudeIntegration(),
+          antigravityIntegration: normalizeAntigravityIntegration(),
           focusBlockerSites: [...DEFAULT_FOCUS_BLOCKED_WEBSITES],
           fitness: makeDefaultFitness(),
           wealthSchemaVersion: 3,
@@ -2738,6 +2747,9 @@ import {
           claudeIntegration: normalizeClaudeIntegration(
             parsed.claudeIntegration
           ),
+          antigravityIntegration: normalizeAntigravityIntegration(
+            parsed.antigravityIntegration
+          ),
           focusBlockerSites: normalizeFocusBlockedSites(
             parsed.focusBlockerSites,
             DEFAULT_FOCUS_BLOCKED_WEBSITES
@@ -2784,6 +2796,7 @@ import {
           reminderSettings: normalizeReminderSettings(),
           codexIntegration: makeDefaultCodexIntegration(),
           claudeIntegration: normalizeClaudeIntegration(),
+          antigravityIntegration: normalizeAntigravityIntegration(),
           focusBlockerSites: [...DEFAULT_FOCUS_BLOCKED_WEBSITES],
           fitness: makeDefaultFitness(),
           wealthSchemaVersion: 3,
@@ -2864,6 +2877,9 @@ import {
   function refreshAllViews() {
     data.codexIntegration = normalizeCodexIntegration(data.codexIntegration);
     data.claudeIntegration = normalizeClaudeIntegration(data.claudeIntegration);
+    data.antigravityIntegration = normalizeAntigravityIntegration(
+      data.antigravityIntegration
+    );
     ensureFitnessDefaults();
     ensureWorkoutData();
     ensureMonthlyRecurringPayments();
@@ -2907,7 +2923,7 @@ import {
     }
     wealthProjectionNotice = null;
     refreshAllViews();
-    scheduleClaudeAutoImport();
+    scheduleAgentInboxImports();
     return true;
   }
 
@@ -3971,13 +3987,24 @@ import {
   };
   let codexImportPromise = null;
   let codexImportTimer = null;
-  let claudeImportPromise = null;
-  let claudeImportTimer = null;
-  let claudeImportRuntimeStatus = {
-    pending: false,
-    checkedAt: null,
-    error: ''
-  };
+  const agentInboxBridges = [
+    {
+      source: 'claude',
+      label: 'Claude',
+      configKey: 'claudeIntegration',
+      focusPolicy: DEFAULT_CLAUDE_POLICY,
+      normalize: normalizeClaudeIntegration,
+      importRecords: importClaudeInboxRecords
+    },
+    {
+      source: 'antigravity',
+      label: 'Antigravity',
+      configKey: 'antigravityIntegration',
+      focusPolicy: ANTIGRAVITY_FOCUS_POLICY,
+      normalize: normalizeAntigravityIntegration,
+      importRecords: importAntigravityInboxRecords
+    }
+  ].map((bridge) => ({ ...bridge, promise: null, timer: null, error: '' }));
   let codexUsageHistoryAssetPromise = null;
   let codexPageRenderToken = 0;
   let aiActivityFilter = 'all';
@@ -4319,9 +4346,8 @@ import {
     return data.codexIntegration;
   }
 
-  function getClaudeIntegrationConfig() {
-    data.claudeIntegration = normalizeClaudeIntegration(data.claudeIntegration);
-    return data.claudeIntegration;
+  function hasEnabledAgentInbox() {
+    return agentInboxBridges.some((bridge) => data[bridge.configKey]?.enabled);
   }
 
   function getCodexIntegrationToken() {
@@ -4494,9 +4520,14 @@ import {
       focusFactor: CODEX_FOCUS_FACTOR,
       focusPolicy: CODEX_FOCUS_POLICY,
       claude: {
-        enabled: getClaudeIntegrationConfig().enabled,
+        enabled: data.claudeIntegration?.enabled === true,
         inboxPath: CLAUDE_INBOX_PATH,
         focusPolicy: DEFAULT_CLAUDE_POLICY
+      },
+      antigravity: {
+        enabled: data.antigravityIntegration?.enabled === true,
+        inboxPath: ANTIGRAVITY_INBOX_PATH,
+        focusPolicy: ANTIGRAVITY_FOCUS_POLICY
       },
       trackedProjects,
       mappings: getCodexPublishedMappings(trackedProjects),
@@ -4557,10 +4588,6 @@ import {
 
   async function publishCodexIntegrationConfig({ quiet = false } = {}) {
     const config = getCodexIntegrationConfig();
-    if (!config.enabled && !getClaudeIntegrationConfig().enabled) {
-      showToast('Enable Codex or Claude import before publishing config.');
-      return null;
-    }
     const payload = buildCodexPublishedConfig();
     if (!payload.trackedProjects.length) {
       showToast('Add at least one active TimeKeeper project.');
@@ -4700,14 +4727,14 @@ import {
     );
   }
 
-  async function editClaudeIntegrationSettings() {
-    const config = getClaudeIntegrationConfig();
+  async function editAgentInboxSettings(bridge) {
+    const config = data[bridge.configKey];
     const values = await openFormDialog({
-      title: 'Claude Integration',
+      title: `${bridge.label} Integration`,
       fields: [
         {
           name: 'enabled',
-          label: 'Claude import',
+          label: `${bridge.label} import`,
           type: 'select',
           value: config.enabled ? 'on' : 'off',
           options: [
@@ -4716,21 +4743,21 @@ import {
           ]
         }
       ],
-      submitLabel: 'Save Claude'
+      submitLabel: `Save ${bridge.label}`
     });
     if (!values) return;
-    data.claudeIntegration = normalizeClaudeIntegration({
+    data[bridge.configKey] = bridge.normalize({
       ...config,
       enabled: values.enabled === 'on'
     });
     saveData();
-    scheduleClaudeAutoImport();
-    updateClaudeIntegrationPanel();
+    scheduleAgentInboxImports([bridge]);
+    updateCodexIntegrationPanel();
     updateCodexPage();
     showToast(
-      data.claudeIntegration.enabled
-        ? 'Claude import enabled. Publish the AI logging config.'
-        : 'Claude import disabled.'
+      values.enabled === 'on'
+        ? `${bridge.label} import enabled. Publish the AI logging config.`
+        : `${bridge.label} import disabled.`
     );
   }
 
@@ -5232,20 +5259,18 @@ import {
       importCodexUsage({ quiet: true });
     }, CODEX_IMPORT_INTERVAL_MS);
     updateCodexIntegrationPanel();
-    updateClaudeIntegrationPanel();
   }
 
-  function importClaudeInboxPayloads(payloads = []) {
+  function applyAgentInboxPayloads(bridge, config, payloads) {
     const now = new Date();
-    const config = getClaudeIntegrationConfig();
     const activeProjectIds = new Set(
       getCodexTrackedProjects().map((project) => project.projectId)
     );
-    const result = importClaudeInboxRecords({
+    const result = bridge.importRecords({
       entries: data.entries,
       payloads,
       retractedExternalIds: config.retractedRecordIds,
-      minimumPolicyVersion: DEFAULT_CLAUDE_POLICY.version,
+      minimumPolicyVersion: bridge.focusPolicy.version,
       activeProjectIds,
       windowStart: getRollingWindowBounds(now).start,
       now,
@@ -5254,10 +5279,9 @@ import {
     data.entries = result.entries;
     config.retractedRecordIds = result.retractedExternalIds;
     if (result.removed.length) {
-      data.claudeReconciliationHistory = [
-        ...(Array.isArray(data.claudeReconciliationHistory)
-          ? data.claudeReconciliationHistory
-          : []),
+      const historyKey = bridge.source + 'ReconciliationHistory';
+      data[historyKey] = [
+        ...(Array.isArray(data[historyKey]) ? data[historyKey] : []),
         { appliedAt: now.toISOString(), removed: result.removed }
       ];
     }
@@ -5269,36 +5293,35 @@ import {
       unchanged: result.unchanged,
       skipped: result.skipped
     };
-    claudeImportRuntimeStatus = {
-      pending: false,
-      checkedAt: config.lastImportAt,
-      error: ''
-    };
     if (result.imported || result.updated || result.reconciled) {
       saveData();
       refreshAllViews();
     } else {
       persistDataToLocalStorage();
-      updateClaudeIntegrationPanel();
-      updateCodexPage();
     }
     return result;
   }
 
-  async function importClaudeUsage({ quiet = false } = {}) {
-    const config = getClaudeIntegrationConfig();
-    if (!config.enabled)
-      return { imported: 0, updated: 0, unchanged: 0, skipped: 0 };
-    if (claudeImportPromise) return claudeImportPromise;
-    claudeImportRuntimeStatus = {
-      pending: true,
-      checkedAt: new Date().toISOString(),
-      error: ''
-    };
-    updateClaudeIntegrationPanel();
-    claudeImportPromise = fetchCodexInboxPayloads(CLAUDE_INBOX_PATH)
+  async function importAgentInbox(bridge, { quiet = false } = {}) {
+    const profile = data;
+    const config = profile[bridge.configKey];
+    if (!config?.enabled) return;
+    if (bridge.promise) return bridge.promise;
+    const { repository, branch } = getCodexIntegrationConfig();
+    const isCurrentTarget = () =>
+      data === profile &&
+      data[bridge.configKey]?.enabled &&
+      data.codexIntegration.repository === repository &&
+      data.codexIntegration.branch === branch;
+    bridge.error = '';
+    bridge.promise = fetchCodexInboxPayloads(config.inboxPath)
       .then(({ payloads, errors }) => {
-        const result = importClaudeInboxPayloads(payloads);
+        if (!isCurrentTarget()) return;
+        const result = applyAgentInboxPayloads(
+          bridge,
+          data[bridge.configKey],
+          payloads
+        );
         if (!quiet) {
           const summary = [
             result.imported && `${result.imported} new`,
@@ -5309,60 +5332,66 @@ import {
           ]
             .filter(Boolean)
             .join(', ');
-          showToast(`Claude import: ${summary || 'no records found'}.`);
+          showToast(
+            `${bridge.label} import: ${summary || 'no records found'}.`
+          );
           if (errors.length)
-            showToast(`Skipped ${errors.length} Claude inbox file(s).`);
+            showToast(
+              `Skipped ${errors.length} ${bridge.label} inbox file(s).`
+            );
         }
         return result;
       })
       .catch((error) => {
-        claudeImportRuntimeStatus = {
-          pending: false,
-          checkedAt: new Date().toISOString(),
-          error: error?.message || String(error)
-        };
-        if (!quiet)
-          showToast(`Claude import failed: ${claudeImportRuntimeStatus.error}`);
-        return { imported: 0, updated: 0, unchanged: 0, skipped: 0 };
+        if (!isCurrentTarget()) return;
+        bridge.error = error?.message || String(error);
+        if (!quiet) showToast(`${bridge.label} import failed: ${bridge.error}`);
       })
       .finally(() => {
-        claudeImportPromise = null;
-        updateClaudeIntegrationPanel();
+        bridge.promise = null;
+        updateCodexIntegrationPanel();
         updateCodexPage();
       });
-    return claudeImportPromise;
+    updateAgentInboxPanels();
+    return bridge.promise;
   }
 
-  function scheduleClaudeAutoImport() {
-    if (claudeImportTimer) clearInterval(claudeImportTimer);
-    claudeImportTimer = null;
-    if (!getClaudeIntegrationConfig().enabled) return;
-    importClaudeUsage({ quiet: true });
-    claudeImportTimer = setInterval(
-      () => importClaudeUsage({ quiet: true }),
-      CODEX_IMPORT_INTERVAL_MS
-    );
+  function scheduleAgentInboxImports(bridges = agentInboxBridges) {
+    for (const bridge of bridges) {
+      clearInterval(bridge.timer);
+      bridge.timer = null;
+      if (!data[bridge.configKey]?.enabled) continue;
+      importAgentInbox(bridge, { quiet: true });
+      bridge.timer = setInterval(
+        () => importAgentInbox(bridge, { quiet: true }),
+        CODEX_IMPORT_INTERVAL_MS
+      );
+    }
+    updateAgentInboxPanels();
   }
 
-  function updateClaudeIntegrationPanel() {
-    const status = document.getElementById('claudeIntegrationStatus');
-    const importBtn = document.getElementById('claudeImportNowBtn');
-    const config = getClaudeIntegrationConfig();
-    if (importBtn)
-      importBtn.disabled = !config.enabled || claudeImportRuntimeStatus.pending;
-    if (!status) return;
-    status.textContent = !config.enabled
-      ? 'Claude import is OFF.'
-      : claudeImportRuntimeStatus.pending
-        ? 'Claude import is checking GitHub...'
-        : claudeImportRuntimeStatus.error
-          ? `Claude import error: ${claudeImportRuntimeStatus.error}`
-          : config.lastImportAt
-            ? `Claude import ON - last checked ${formatRelativeTime(config.lastImportAt)}.`
-            : 'Claude import ON - waiting for desktop inbox data.';
+  function updateAgentInboxPanels() {
+    for (const bridge of agentInboxBridges) {
+      const { source, label, promise, error } = bridge;
+      const config = data[bridge.configKey] ?? bridge.normalize();
+      const status = document.getElementById(source + 'IntegrationStatus');
+      const importBtn = document.getElementById(source + 'ImportNowBtn');
+      if (importBtn) importBtn.disabled = !config.enabled || Boolean(promise);
+      if (!status) continue;
+      status.textContent = !config.enabled
+        ? `${label} import is OFF.`
+        : promise
+          ? `${label} import is checking GitHub...`
+          : error
+            ? `${label} import error: ${error}`
+            : config.lastImportAt
+              ? `${label} import ON - last checked ${formatRelativeTime(config.lastImportAt)}.`
+              : `${label} import ON - waiting for desktop inbox data.`;
+    }
   }
 
   function updateCodexIntegrationPanel() {
+    updateAgentInboxPanels();
     const status = document.getElementById('codexIntegrationStatus');
     const summary = document.getElementById('codexIntegrationSummary');
     const publishBtn = document.getElementById('codexPublishConfigBtn');
@@ -5370,7 +5399,9 @@ import {
     const config = getCodexIntegrationConfig();
     if (publishBtn)
       publishBtn.disabled =
-        !config.enabled && !getClaudeIntegrationConfig().enabled;
+        !config.enabled &&
+        !hasEnabledAgentInbox() &&
+        !getCodexIntegrationToken();
     if (importBtn)
       importBtn.disabled = !config.enabled || codexImportRuntimeStatus.pending;
     if (status) {
@@ -12369,11 +12400,10 @@ import {
     const source = String(entry?.source || '')
       .trim()
       .toLowerCase();
-    if (source === 'claude') return true;
-    return String(entry?.externalId || '')
-      .trim()
-      .toLowerCase()
-      .startsWith('claude:');
+    if (Object.hasOwn(AGENT_SOURCE_LABELS, source)) return true;
+    return /^(claude|antigravity):/i.test(
+      String(entry?.externalId || '').trim()
+    );
   }
 
   function getCompletedProjectEntries(projectId, options = {}) {
@@ -12676,6 +12706,7 @@ import {
     const rolling30YouHours = rollingSources.you / 3600;
     const rolling30CodexHours = rollingSources.codex / 3600;
     const rolling30ClaudeHours = rollingSources.claude / 3600;
+    const rolling30AntigravityHours = rollingSources.antigravity / 3600;
     const rolling90Bounds = getRollingWindowBounds(now, 90);
     const rolling90Hours = sumHours(
       rolling90Bounds.start,
@@ -12688,6 +12719,7 @@ import {
     const rolling90YouHours = rolling90Sources.you / 3600;
     const rolling90CodexHours = rolling90Sources.codex / 3600;
     const rolling90ClaudeHours = rolling90Sources.claude / 3600;
+    const rolling90AntigravityHours = rolling90Sources.antigravity / 3600;
     const rolling90TargetStart = maxDate(rolling90Bounds.start, created);
     const rolling90TargetConst = rolling90TargetStart
       ? getProjectPlannedHoursForPeriod(
@@ -12759,11 +12791,13 @@ import {
         rolling30YouHours,
         rolling30CodexHours,
         rolling30ClaudeHours,
+        rolling30AntigravityHours,
         rolling30TargetConst,
         rolling90Hours,
         rolling90YouHours,
         rolling90CodexHours,
         rolling90ClaudeHours,
+        rolling90AntigravityHours,
         rolling90TargetConst,
         revenue,
         weeklyRevenue,
@@ -12845,11 +12879,13 @@ import {
         rolling30YouHours: 0,
         rolling30CodexHours: 0,
         rolling30ClaudeHours: 0,
+        rolling30AntigravityHours: 0,
         rolling30TargetConst: 0,
         rolling90Hours: 0,
         rolling90YouHours: 0,
         rolling90CodexHours: 0,
         rolling90ClaudeHours: 0,
+        rolling90AntigravityHours: 0,
         rolling90TargetConst: 0,
         revenue,
         weeklyRevenue,
@@ -12891,11 +12927,13 @@ import {
       rolling30YouHours,
       rolling30CodexHours,
       rolling30ClaudeHours,
+      rolling30AntigravityHours,
       rolling30TargetConst,
       rolling90Hours,
       rolling90YouHours,
       rolling90CodexHours,
       rolling90ClaudeHours,
+      rolling90AntigravityHours,
       rolling90TargetConst,
       revenue,
       weeklyRevenue,
@@ -13325,6 +13363,7 @@ import {
       rollingYouHours: rollingSources.you / 3600,
       rollingCodexHours: rollingSources.codex / 3600,
       rollingClaudeHours: rollingSources.claude / 3600,
+      rollingAntigravityHours: rollingSources.antigravity / 3600,
       rollingPersonalRate: rollingPersonalRate.hourlyRate,
       rollingTarget,
       rollingProgress,
@@ -13333,6 +13372,7 @@ import {
       rolling90YouHours: rolling90Sources.you / 3600,
       rolling90CodexHours: rolling90Sources.codex / 3600,
       rolling90ClaudeHours: rolling90Sources.claude / 3600,
+      rolling90AntigravityHours: rolling90Sources.antigravity / 3600,
       rolling90PersonalRate: rolling90PersonalRate.hourlyRate,
       rolling90Target,
       rolling90Progress,
@@ -14698,18 +14738,14 @@ import {
       formatDuration(sourceTotals.you),
       'Timer and manual entries'
     );
-    appendCodexMetric(
-      sourceGrid,
-      'Codex',
-      formatDuration(sourceTotals.codex),
-      'Imported Codex sessions'
-    );
-    appendCodexMetric(
-      sourceGrid,
-      'Claude',
-      formatDuration(sourceTotals.claude),
-      'Imported Claude sessions'
-    );
+    for (const [source, label] of Object.entries(AGENT_SOURCE_LABELS)) {
+      appendCodexMetric(
+        sourceGrid,
+        label,
+        formatDuration(sourceTotals[source]),
+        `Imported ${label} sessions`
+      );
+    }
     overview.appendChild(sourceGrid);
 
     const recentActivity = appendCodexPageSection(content, 'Recent Activity');
@@ -14721,8 +14757,7 @@ import {
     [
       ['all', 'All'],
       ['you', 'You'],
-      ['codex', 'Codex'],
-      ['claude', 'Claude']
+      ...Object.entries(AGENT_SOURCE_LABELS)
     ].forEach(([value, label]) => {
       const option = document.createElement('option');
       option.value = value;
@@ -14741,9 +14776,7 @@ import {
     data.entries
       .filter((entry) => {
         const start = new Date(entry.startTime);
-        const source = getEntrySource(entry);
-        const bucket =
-          source === 'codex' || source === 'claude' ? source : 'you';
+        const bucket = getActivitySource(entry);
         return (
           !entry.isRunning &&
           Number(entry.duration) > 0 &&
@@ -14758,9 +14791,8 @@ import {
       )
       .slice(0, 15)
       .forEach((entry) => {
-        const source = getEntrySource(entry);
-        const provider =
-          source === 'codex' ? 'Codex' : source === 'claude' ? 'Claude' : 'You';
+        const source = getActivitySource(entry);
+        const provider = source === 'you' ? 'You' : AGENT_SOURCE_LABELS[source];
         const row = document.createElement('div');
         row.className = 'codex-session-row';
         const main = document.createElement('div');
@@ -14803,8 +14835,7 @@ import {
 
     const codexDetails = document.createElement('div');
     codexDetails.className = 'codex-page-content';
-    codexDetails.hidden =
-      aiActivityFilter === 'you' || aiActivityFilter === 'claude';
+    codexDetails.hidden = !['all', 'codex'].includes(aiActivityFilter);
     content.appendChild(codexDetails);
 
     const limits = appendCodexPageSection(codexDetails, 'Codex Usage Limits');
@@ -15058,14 +15089,12 @@ import {
 
     const refreshButton = document.getElementById('codexPageRefreshBtn');
     if (refreshButton) {
-      refreshButton.disabled =
-        (!config.enabled && !getClaudeIntegrationConfig().enabled) ||
+      const pending =
         codexImportRuntimeStatus.pending ||
-        claudeImportRuntimeStatus.pending;
-      refreshButton.textContent =
-        codexImportRuntimeStatus.pending || claudeImportRuntimeStatus.pending
-          ? 'Refreshing...'
-          : 'Refresh';
+        agentInboxBridges.some((bridge) => bridge.promise);
+      refreshButton.disabled =
+        (!config.enabled && !hasEnabledAgentInbox()) || pending;
+      refreshButton.textContent = pending ? 'Refreshing...' : 'Refresh';
     }
   }
 
@@ -15222,7 +15251,8 @@ import {
         {
           you: stats.rollingYouHours,
           codex: stats.rollingCodexHours,
-          claude: stats.rollingClaudeHours
+          claude: stats.rollingClaudeHours,
+          antigravity: stats.rollingAntigravityHours
         },
         stats.rollingPersonalRate,
         stats.rollingRevenue
@@ -15235,7 +15265,8 @@ import {
         {
           you: stats.rolling90YouHours,
           codex: stats.rolling90CodexHours,
-          claude: stats.rolling90ClaudeHours
+          claude: stats.rolling90ClaudeHours,
+          antigravity: stats.rolling90AntigravityHours
         },
         stats.rolling90PersonalRate,
         stats.rolling90Revenue
@@ -15354,7 +15385,8 @@ import {
           [
             ['You', card.sourceBreakdown.you],
             ['Codex', card.sourceBreakdown.codex],
-            ['Claude', card.sourceBreakdown.claude]
+            ['Claude', card.sourceBreakdown.claude],
+            ['Antigravity', card.sourceBreakdown.antigravity]
           ].forEach(([name, hours]) => {
             const item = document.createElement('span');
             const label = document.createElement('span');
@@ -15396,7 +15428,7 @@ import {
         rateDiv.className = 'stat-change';
         rateDiv.textContent = `Avg. paid rate: ${Number.isFinite(card.averagePaidRate) ? `${formatCurrency(card.averagePaidRate, -1)}/h` : '—'}`;
         rateDiv.title =
-          'Value of your hours plus Codex and Claude on positive-rate projects, divided by your hours on those projects.';
+          'Value of your hours and AI activity on positive-rate projects, divided by your hours on those projects.';
         rateDiv.style.color = '#475569';
         div.appendChild(rateDiv);
       }
@@ -15444,10 +15476,11 @@ import {
             const sourceHours =
               item.stats[`${rollingPrefix}YouHours`] +
               item.stats[`${rollingPrefix}CodexHours`] +
-              item.stats[`${rollingPrefix}ClaudeHours`];
+              item.stats[`${rollingPrefix}ClaudeHours`] +
+              item.stats[`${rollingPrefix}AntigravityHours`];
             const sourcePercent = (hours) =>
               sourceHours > 0 ? Math.round((hours / sourceHours) * 100) : 0;
-            sourceBreakdown.textContent = `You: ${sourcePercent(item.stats[`${rollingPrefix}YouHours`])}% · Codex: ${sourcePercent(item.stats[`${rollingPrefix}CodexHours`])}% · Claude: ${sourcePercent(item.stats[`${rollingPrefix}ClaudeHours`])}%`;
+            sourceBreakdown.textContent = `You: ${sourcePercent(item.stats[`${rollingPrefix}YouHours`])}% · Codex: ${sourcePercent(item.stats[`${rollingPrefix}CodexHours`])}% · Claude: ${sourcePercent(item.stats[`${rollingPrefix}ClaudeHours`])}% · Antigravity: ${sourcePercent(item.stats[`${rollingPrefix}AntigravityHours`])}%`;
             sourceBreakdown.title = `Share of this project’s rolling ${card.rollingWindowDays}-day hours.`;
             row.appendChild(sourceBreakdown);
           }
@@ -20641,7 +20674,7 @@ import {
       `${formatDuration(totalEffectiveSeconds)} effective`,
       `${formatDuration(totalElapsedSeconds)} active`,
       `${formatDuration(unionSeconds)} unique`,
-      `${sourceCounts.timer || 0} timer / ${sourceCounts.manual || 0} manual / ${sourceCounts.codex || 0} Codex / ${sourceCounts.claude || 0} Claude`,
+      `${sourceCounts.timer || 0} timer / ${sourceCounts.manual || 0} manual / ${sourceCounts.codex || 0} Codex / ${sourceCounts.claude || 0} Claude / ${sourceCounts.antigravity || 0} Antigravity`,
       `${formatCurrency(totalEarned)} billable`,
       scopeText
     ].filter(Boolean);
@@ -21007,13 +21040,11 @@ import {
         button.className = 'entry-group-toggle';
         const project = getEntryProject(group.entries[0]);
         const sourceLabel =
-          group.source === 'codex'
-            ? 'Codex activity'
-            : group.source === 'claude'
-              ? 'Claude activity'
-              : group.source === 'manual'
-                ? 'Manual entries'
-                : 'Timer episode';
+          group.source === 'manual'
+            ? 'Manual entries'
+            : group.source === 'timer'
+              ? 'Timer episode'
+              : `${AGENT_SOURCE_LABELS[group.source]} activity`;
         const label = document.createElement('strong');
         label.textContent = `${project?.name || 'Unknown project'} - ${sourceLabel}`;
         const detail = document.createElement('span');
@@ -21064,13 +21095,11 @@ import {
             tr,
             'Description',
             String(entry.description || '').trim() ||
-              (entrySource === 'codex'
-                ? 'Codex activity'
-                : entrySource === 'claude'
-                  ? 'Claude activity'
-                  : entrySource === 'manual'
-                    ? 'Manual time'
-                    : 'Project time')
+              (entrySource === 'manual'
+                ? 'Manual time'
+                : entrySource === 'timer'
+                  ? 'Project time'
+                  : `${AGENT_SOURCE_LABELS[entrySource]} activity`)
           );
           appendEntryCell(tr, 'Start', formatDateTime(entry.startTime));
           appendEntryCell(
@@ -21301,6 +21330,9 @@ import {
     data.reminderSettings = normalizeReminderSettings(data.reminderSettings);
     data.codexIntegration = normalizeCodexIntegration(data.codexIntegration);
     data.claudeIntegration = normalizeClaudeIntegration(data.claudeIntegration);
+    data.antigravityIntegration = normalizeAntigravityIntegration(
+      data.antigravityIntegration
+    );
     // Unfinished timers need their accumulated credit and last accrual time.
     data.entries = data.entries.map((entry) => normalizeEntryTiming(entry));
     data.entries.forEach((entry) => {
@@ -21322,7 +21354,7 @@ import {
       persistDataToLocalStorage();
     }
     refreshAllViews();
-    scheduleClaudeAutoImport();
+    scheduleAgentInboxImports();
   }
 
   async function restoreLatestBackupFromDir() {
@@ -21726,8 +21758,6 @@ import {
     });
   }
   const codexConfigBtn = document.getElementById('codexConfigBtn');
-  const claudeConfigBtn = document.getElementById('claudeConfigBtn');
-  const claudeImportNowBtn = document.getElementById('claudeImportNowBtn');
   const codexPublishConfigBtn = document.getElementById(
     'codexPublishConfigBtn'
   );
@@ -21748,15 +21778,13 @@ import {
       editCodexIntegrationSettings();
     });
   }
-  if (claudeConfigBtn) {
-    claudeConfigBtn.addEventListener('click', () => {
-      editClaudeIntegrationSettings();
-    });
-  }
-  if (claudeImportNowBtn) {
-    claudeImportNowBtn.addEventListener('click', () => {
-      importClaudeUsage();
-    });
+  for (const bridge of agentInboxBridges) {
+    document
+      .getElementById(bridge.source + 'ConfigBtn')
+      ?.addEventListener('click', () => editAgentInboxSettings(bridge));
+    document
+      .getElementById(bridge.source + 'ImportNowBtn')
+      ?.addEventListener('click', () => importAgentInbox(bridge));
   }
   if (codexPublishConfigBtn) {
     codexPublishConfigBtn.addEventListener('click', () => {
@@ -21771,7 +21799,7 @@ import {
   if (codexPageRefreshBtn) {
     codexPageRefreshBtn.addEventListener('click', () => {
       importCodexUsage();
-      importClaudeUsage();
+      for (const bridge of agentInboxBridges) importAgentInbox(bridge);
     });
   }
   if (codexMappingAuditBtn) {
@@ -21803,9 +21831,8 @@ import {
   updateProjectSelects();
   updateTimerSection({ quick: true });
   updateCodexIntegrationPanel();
-  updateClaudeIntegrationPanel();
   scheduleCodexAutoImport();
-  scheduleClaudeAutoImport();
+  scheduleAgentInboxImports();
   scheduleCodexRemoteContextPublish({ delay: 0, force: true });
   setInterval(() => {
     scheduleCodexRemoteContextPublish({ delay: 0 });
@@ -21834,7 +21861,7 @@ import {
       updatePwaStatusPanel();
     });
     navigator.serviceWorker
-      .register('./service-worker.js?v=73')
+      .register('./service-worker.js?v=74')
       .then((registration) => {
         pendingServiceWorkerRegistration = registration;
         if (registration.waiting) updatePwaStatusPanel();

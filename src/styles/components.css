@@ -51,7 +51,7 @@
 
 .rolling-source-breakdown {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
   gap: 0.35rem;
   font-size: 0.72rem;
 }

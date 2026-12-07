@@ -3,21 +3,23 @@
 const sw = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE_NAME = 'timekeeper-app-v73';
+const CACHE_NAME = 'timekeeper-app-v74';
 const APP_SHELL = [
   './',
   './index.html',
   './codex-analysis.html',
-  './style.css?v=51',
-  './src/main.mjs?v=68',
+  './style.css?v=52',
+  './src/main.mjs?v=69',
   './src/shared/vendor/chart.umd.js?v=4.6.1',
   './src/features/agents/activity.mjs?v=1',
   './src/features/claude/policy.mjs?v=3',
-  './src/features/claude/inbox.mjs?v=3',
+  './src/features/claude/inbox.mjs?v=4',
+  './src/features/agents/inbox.mjs',
+  './src/features/antigravity/inbox.mjs',
   './src/features/codex/performance-worker.mjs',
   './src/features/codex/top-performance-cache.mjs',
   './src/features/codex/analysis-page.mjs?v=2',
-  './src/features/codex/analytics.mjs',
+  './src/features/codex/analytics.mjs?v=2',
   './src/features/codex/reconciliation.mjs?v=2',
   './src/features/codex/policy.mjs',
   './src/features/codex/revaluation.mjs?v=2',
@@ -31,7 +33,7 @@ const APP_SHELL = [
   './src/shared/ui.mjs',
   './src/features/codex/context.mjs?v=14',
   './src/features/codex/encryption.mjs?v=13',
-  './src/features/time-usage/core.mjs',
+  './src/features/time-usage/core.mjs?v=2',
   './src/features/strava/core.mjs',
   './src/features/strava/import.mjs',
   './src/features/strava/score-model.mjs',
@@ -45,8 +47,8 @@ const APP_SHELL = [
   './src/features/outreach/runtime.mjs',
   './src/styles/outreach.css?v=1',
   './src/styles/base.css',
-  './src/styles/components.css?v=49',
-  './src/styles/features.css?v=49',
+  './src/styles/components.css?v=50',
+  './src/styles/features.css?v=50',
   './src/styles/layout.css',
   './src/styles/interface.css?v=49',
   './assets/icons/house.svg',
@@ -102,8 +104,8 @@ sw.addEventListener('activate', (event) => {
         if (!refreshExistingClients) return;
         clients.forEach((client) => {
           const url = new URL(client.url);
-          if (url.searchParams.get('timekeeper-update') === '73') return;
-          url.searchParams.set('timekeeper-update', '73');
+          if (url.searchParams.get('timekeeper-update') === '74') return;
+          url.searchParams.set('timekeeper-update', '74');
           client.navigate(url.href).catch(() => undefined);
         });
       })

@@ -10,7 +10,7 @@
     <title>TimeKeeper Pro - Offline</title>
     <!-- Chart.js for graphs -->
     <script defer src="src/shared/vendor/chart.umd.js?v=4.6.1"></script>
-    <link rel="stylesheet" href="style.css?v=51">
+    <link rel="stylesheet" href="style.css?v=52">
   </head>
   <body>
     <div class="sidebar" role="navigation" aria-label="Main navigation">
@@ -287,11 +287,18 @@
             <button id="codexPublishConfigBtn" class="btn secondary" type="button">Publish Config</button>
             <button id="codexImportNowBtn" class="btn secondary" type="button">Import Codex</button>
           </div>
-          <div class="claude-integration-controls">
+          <div class="agent-integration-controls">
             <p id="claudeIntegrationStatus" class="status-muted">Claude import is OFF.</p>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
               <button id="claudeConfigBtn" class="btn secondary" type="button">Configure Claude</button>
               <button id="claudeImportNowBtn" class="btn secondary" type="button">Import Claude</button>
+            </div>
+          </div>
+          <div class="agent-integration-controls">
+            <p id="antigravityIntegrationStatus" class="status-muted">Antigravity import is OFF.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <button id="antigravityConfigBtn" class="btn secondary" type="button">Configure Antigravity</button>
+              <button id="antigravityImportNowBtn" class="btn secondary" type="button">Import Antigravity</button>
             </div>
           </div>
           <div class="codex-context-controls">
@@ -783,6 +790,6 @@
       </section>
     </div>
     <div id="mobileNowBar" class="mobile-now-bar hidden" aria-live="polite"></div>
-    <script type="module" src="src/main.mjs?v=68"></script>
+    <script type="module" src="src/main.mjs?v=69"></script>
   </body>
 </html>

@@ -625,6 +625,7 @@ test('older profiles keep Claude off and source totals sum to completed rolling 
     you: 4200,
     codex: 1200,
     claude: 900,
+    antigravity: 0,
     total: 6300
   });
   assert.equal(totals.you + totals.codex + totals.claude, totals.total);
@@ -635,12 +636,17 @@ test('older profiles keep Claude off and source totals sum to completed rolling 
   );
 });
 
-test('Codex source averages exclude Claude time', () => {
+test('Codex source averages exclude Claude and Antigravity time', () => {
   const now = new Date('2026-09-23T12:00:00.000Z');
   const entries = [
     { source: 'timer', startTime: '2026-09-23T07:00:00.000Z', duration: 3600 },
     { source: 'codex', startTime: '2026-09-23T08:00:00.000Z', duration: 1800 },
-    { source: 'claude', startTime: '2026-09-23T09:00:00.000Z', duration: 2400 }
+    { source: 'claude', startTime: '2026-09-23T09:00:00.000Z', duration: 2400 },
+    {
+      source: 'antigravity',
+      startTime: '2026-09-23T10:00:00.000Z',
+      duration: 1440
+    }
   ];
   const result = buildCodexSourceAverages(entries, now);
   assert.equal(result.week.meEffectiveSeconds, 3600);

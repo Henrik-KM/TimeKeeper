@@ -212,6 +212,22 @@ Codex activity policy v1 also excludes explicit sleeps, question tools, worker w
 
 To preview sanitized records without publishing, run `npm.cmd run claude:bridge -- --dry-run`. To publish immediately, run `npm.cmd run claude:bridge`. To remove only the Claude task, run `npm.cmd run claude:bridge:uninstall`.
 
+## Antigravity Usage Bridge
+
+In **Backup / Sync → AI Logging**, choose **Configure Antigravity**, turn import on, and select **Publish Config**. Antigravity uses the same TimeKeeper project list, repository mappings, and GitHub connection as Codex and Claude.
+
+On the Windows PC running Antigravity, use Node.js 22.13 or later and the shared `TIMEKEEPER_CODEX_TOKEN`. Install the five-minute desktop bridge from this checkout.
+
+```powershell
+npm.cmd run antigravity:bridge:install
+```
+
+The bridge reads Antigravity desktop, IDE, and CLI conversation databases under `%USERPROFILE%\.gemini`. It can also use JSONL transcripts when a conversation has workspace metadata in the local summary database. For another data directory, set `TIMEKEEPER_ANTIGRAVITY_DATA_DIR`. The bridge matches workspaces to active TimeKeeper projects and scans today and the previous 29 local calendar days. [Antigravity release notes](https://antigravity.google/docs/changelog)
+
+TimeKeeper credits 40% of active time as effective hours. The bridge excludes gaps longer than 15 minutes between activity events, pauses for recognized review or wait tools, and counts delegated work through its parent conversation. It publishes only identifiers, timestamps, project and repository references, and measured seconds to `assets/timekeeper-antigravity-inbox/`. Prompts, tool output, and full workspace paths stay on the PC.
+
+Use `npm.cmd run antigravity:bridge -- --dry-run` to preview the sanitized payload. Use **Import Antigravity** in TimeKeeper to check for new entries immediately. Use `npm.cmd run antigravity:bridge:uninstall` to remove the scheduled task. You can also stop collection by turning Antigravity import off and publishing the config.
+
 ## Backup And Sync
 
 Auto sync is designed for a cloud-synced folder such as Google Drive, OneDrive, or Dropbox. Choose that folder from Import / Export -> Auto Data Sync.

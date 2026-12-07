@@ -1784,15 +1784,17 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain(
     'if (requestUrl.origin !== sw.location.origin) return;'
   );
-  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v73';");
-  expect(serviceWorker).toContain("'./src/main.mjs?v=68'");
+  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v74';");
+  expect(serviceWorker).toContain("'./src/main.mjs?v=69'");
   expect(serviceWorker).toContain("'./src/shared/vendor/chart.umd.js?v=4.6.1'");
   expect(serviceWorker).toContain("'./src/shared/profile-storage.mjs'");
   expect(serviceWorker).toContain(
     "'./src/shared/profile-compression-worker.mjs'"
   );
   expect(serviceWorker).toContain("'./src/shared/vendor/lz-string.mjs'");
-  expect(serviceWorker).toContain("'./src/features/claude/inbox.mjs?v=3'");
+  expect(serviceWorker).toContain("'./src/features/claude/inbox.mjs?v=4'");
+  expect(serviceWorker).toContain("'./src/features/agents/inbox.mjs'");
+  expect(serviceWorker).toContain("'./src/features/antigravity/inbox.mjs'");
   expect(serviceWorker).toContain(
     "'./src/features/codex/top-performance-cache.mjs'"
   );
@@ -1802,7 +1804,7 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain("'./src/features/codex/policy.mjs'");
   expect(serviceWorker).toContain("'./src/features/codex/revaluation.mjs?v=2'");
   expect(serviceWorker).toContain(
-    "url.searchParams.set('timekeeper-update', '73')"
+    "url.searchParams.set('timekeeper-update', '74')"
   );
   expect(serviceWorker).toContain("'./codex-analysis.html'");
   expect(serviceWorker).toContain(
@@ -1812,7 +1814,7 @@ test('service worker never caches private cross-origin API responses', async () 
     "'./assets/timekeeper-codex-usage-history.json'"
   );
   const mainSource = await readFile('src/main.mjs', 'utf8');
-  expect(mainSource).toContain(".register('./service-worker.js?v=73')");
+  expect(mainSource).toContain(".register('./service-worker.js?v=74')");
 });
 
 test('Codex deep analysis renders windows, filters, charts, and CSV export', async ({
@@ -4169,7 +4171,7 @@ test('rolling card credits all paid-project hours to your hourly rate', async ({
   await expect(rollingCard).toContainText('Avg. paid rate: 370 kr/h');
 });
 
-test('Claude inbox imports into AI Activity once and remains readable on a phone', async ({
+test('Claude and Antigravity inboxes import together and remain readable on a phone', async ({
   page
 }) => {
   await freezeTime(page, '2026-09-23T12:00:00.000Z');
@@ -4192,7 +4194,8 @@ test('Claude inbox imports into AI Activity once and remains readable on a phone
       })
     ],
     codexIntegration: { enabled: false },
-    claudeIntegration: { enabled: true }
+    claudeIntegration: { enabled: true },
+    antigravityIntegration: { enabled: true }
   });
   const record = {
     id: 'claude:11111111111111111111111111111111',
@@ -4218,44 +4221,42 @@ test('Claude inbox imports into AI Activity once and remains readable on a phone
       }
     ]
   };
+  const antigravityRecord = {
+    ...record,
+    id: 'antigravity:22222222222222222222222222222222',
+    effectiveSeconds: 1440,
+    focusPolicyVersion: 1
+  };
   await page.addInitScript(
-    ({ inbox }) => {
-      window.fetch = (url) => {
+    (payloads) => {
+      const repo = 'https://api.github.com/repos/Henrik-KM/TimeKeeper';
+      window.fetch = async (url) => {
         const value = String(url);
-        if (
-          value.includes(
-            'api.github.com/repos/Henrik-KM/TimeKeeper/contents/assets/timekeeper-claude-inbox?ref=main'
-          )
-        ) {
-          return Promise.resolve(
-            new Response(
-              JSON.stringify([
-                {
-                  type: 'file',
-                  name: 'desktop.json',
-                  url: 'https://api.github.com/repos/Henrik-KM/TimeKeeper/contents/assets/timekeeper-claude-inbox/desktop.json'
-                }
-              ]),
-              { status: 200, headers: { 'Content-Type': 'application/json' } }
-            )
-          );
+        for (const [source, payload] of Object.entries(payloads)) {
+          const inbox =
+            repo + '/contents/assets/timekeeper-' + source + '-inbox';
+          const file = inbox + '/desktop.json';
+          if (value === inbox + '?ref=main') {
+            return Response.json([
+              { type: 'file', name: 'desktop.json', url: file }
+            ]);
+          }
+          if (value === file) {
+            if (source === 'antigravity')
+              await new Promise((resolve) => setTimeout(resolve, 50));
+            return Response.json(payload);
+          }
         }
-        if (
-          value.includes(
-            'api.github.com/repos/Henrik-KM/TimeKeeper/contents/assets/timekeeper-claude-inbox/desktop.json'
-          )
-        ) {
-          return Promise.resolve(
-            new Response(JSON.stringify(inbox), {
-              status: 200,
-              headers: { 'Content-Type': 'application/json' }
-            })
-          );
-        }
-        return Promise.resolve(new Response('{}', { status: 404 }));
+        return new Response('{}', { status: 404 });
       };
     },
-    { inbox: { source: 'timekeeper-claude-bridge', records: [record] } }
+    {
+      claude: { source: 'timekeeper-claude-bridge', records: [record] },
+      antigravity: {
+        source: 'timekeeper-antigravity-bridge',
+        records: [antigravityRecord]
+      }
+    }
   );
 
   await page.goto('/');
@@ -4269,6 +4270,16 @@ test('Claude inbox imports into AI Activity once and remains readable on a phone
       )
     )
     .toBe(1);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem('timekeeperDataPro')).entries.filter(
+            (entry) => entry.source === 'antigravity'
+          ).length
+      )
+    )
+    .toBe(1);
   await gotoSection(page, 'importExport', 'Import / Export');
   await page.getByRole('button', { name: 'Import Claude' }).click();
   await expect(page.locator('.app-toast')).toContainText(
@@ -4278,7 +4289,7 @@ test('Claude inbox imports into AI Activity once and remains readable on a phone
   const rollingCard = page
     .locator('#statsGrid .stat-card')
     .filter({ hasText: 'Rolling 30 Days' });
-  await expect(rollingCard).toContainText('1.5 /');
+  await expect(rollingCard).toContainText('1.9 /');
   await expect(rollingCard).toContainText('You1.0h');
   await expect(rollingCard).toContainText('Codex0.0h');
   await expect(rollingCard).toContainText('Claude0.5h');
@@ -4317,6 +4328,160 @@ test('Claude inbox imports into AI Activity once and remains readable on a phone
       (card) => card.scrollWidth <= card.clientWidth + 1
     )
   ).toBe(true);
+});
+
+test('Antigravity can be enabled, published, and imported once from a phone', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await freezeTime(page, '2026-09-23T12:00:00.000Z');
+  await seedLocalStorage(page, {
+    projects: [
+      projectFixture({
+        id: 'andes',
+        name: 'Andes',
+        startDate: '2026-09-01',
+        deadline: '2026-10-31'
+      })
+    ],
+    entries: [],
+    codexIntegration: { enabled: false }
+  });
+  const inbox = {
+    source: 'timekeeper-antigravity-bridge',
+    updatedAt: '2026-09-23T11:00:00.000Z',
+    records: [
+      {
+        id: 'antigravity:11111111111111111111111111111111',
+        sessionId: '11111111-2222-4333-8444-555555555555',
+        timekeeperProjectId: 'andes',
+        repoName: 'example',
+        startTime: '2026-09-23T07:00:00.000Z',
+        endTime: '2026-09-23T08:00:00.000Z',
+        wallSeconds: 3600,
+        effectiveSeconds: 1440,
+        focusPolicyVersion: 1
+      }
+    ]
+  };
+  await page.addInitScript(
+    ({ payload }) => {
+      localStorage.setItem('timekeeperCodexIntegrationToken', 'test-token');
+      const originalFetch = window.fetch.bind(window);
+      const inboxPath = '/contents/assets/timekeeper-antigravity-inbox';
+      const repo = 'https://api.github.com/repos/Henrik-KM/TimeKeeper';
+      window['__antigravityRequests'] = [];
+      window.fetch = async (url, options = {}) => {
+        const value = String(url);
+        if (!value.startsWith('https://api.github.com/'))
+          return originalFetch(url, options);
+        if (
+          value.includes('/contents/assets/timekeeper-codex-config.json') &&
+          options.method === 'PUT'
+        ) {
+          const body = JSON.parse(String(options.body || '{}'));
+          const config = JSON.parse(atob(body.content));
+          window['__antigravityRequests'].push(config);
+          return Response.json({ content: { sha: 'config-sha' } });
+        }
+        if (value === repo + inboxPath + '?ref=main') {
+          return Response.json([
+            {
+              type: 'file',
+              name: 'desktop.json',
+              url: repo + inboxPath + '/desktop.json'
+            }
+          ]);
+        }
+        if (value === repo + inboxPath + '/desktop.json')
+          return Response.json(payload);
+        return new Response('{}', { status: 404 });
+      };
+    },
+    { payload: inbox }
+  );
+  await page.goto('/');
+  await gotoSection(page, 'importExport', 'Import / Export');
+  const importButton = page.getByRole('button', { name: 'Import Antigravity' });
+  const publishButton = page.getByRole('button', { name: 'Publish Config' });
+  await expect(importButton).toBeDisabled();
+
+  await page.getByRole('button', { name: 'Configure Antigravity' }).click();
+  await page
+    .getByRole('combobox', { name: 'Antigravity import' })
+    .selectOption('on');
+  await page.getByRole('button', { name: 'Save Antigravity' }).click();
+  await expect(importButton).toBeEnabled();
+  await publishButton.click();
+  await expect
+    .poll(() => page.evaluate(() => window['__antigravityRequests'][0]))
+    .toMatchObject({
+      enabled: false,
+      claude: { enabled: false },
+      antigravity: {
+        enabled: true,
+        inboxPath: 'assets/timekeeper-antigravity-inbox'
+      }
+    });
+  await importButton.click();
+  await expect(
+    page.getByText('Antigravity import: 1 already imported.', { exact: true })
+  ).toBeVisible();
+
+  await gotoSection(page, 'dashboard', 'Dashboard');
+  for (const days of [30, 90]) {
+    const card = page
+      .locator('#statsGrid .stat-card')
+      .filter({ hasText: 'Rolling ' + days + ' Days' });
+    await expect(card).toContainText('Antigravity0.4h');
+    await expect(card).toContainText('Antigravity: 100%');
+    expect(
+      await card.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth + 1
+      )
+    ).toBe(true);
+  }
+
+  await gotoSection(page, 'codex', 'AI Activity');
+  await page
+    .getByRole('combobox', { name: 'Activity source' })
+    .selectOption('antigravity');
+  await expect(
+    page.getByText('Antigravity · Andes', { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.locator('#codexPageContent > .codex-page-content')
+  ).toBeHidden();
+  await page.getByRole('button', { name: 'Refresh' }).click();
+  await expect(page.getByRole('button', { name: 'Refresh' })).toBeEnabled();
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('timekeeperDataPro'))
+  );
+  expect(saved.entries).toEqual([
+    expect.objectContaining({
+      source: 'antigravity',
+      projectId: 'andes',
+      duration: 1440,
+      elapsedSeconds: 3600
+    })
+  ]);
+  expect(JSON.stringify(saved)).not.toContain('test-token');
+
+  await gotoSection(page, 'importExport', 'Import / Export');
+  await page.getByRole('button', { name: 'Configure Antigravity' }).click();
+  await page
+    .getByRole('combobox', { name: 'Antigravity import' })
+    .selectOption('off');
+  await page.getByRole('button', { name: 'Save Antigravity' }).click();
+  await expect(importButton).toBeDisabled();
+  await publishButton.click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => window['__antigravityRequests'][1]?.antigravity.enabled
+      )
+    )
+    .toBe(false);
 });
 
 test('missed Monday hours are spread over the remaining week', async ({
