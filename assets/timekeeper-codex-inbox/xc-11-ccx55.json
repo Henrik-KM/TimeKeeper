@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-07T16:27:02.706Z",
+  "updatedAt": "2026-12-07T16:32:02.757Z",
   "dayStart": "2026-12-06T23:00:00.000Z",
   "rangeStart": "2026-09-08T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-07T16:27:06.919Z",
+    "observedAt": "2026-12-07T16:32:06.792Z",
     "primary": {
       "usedPercent": 28,
       "remainingPercent": 72,
@@ -11312,6 +11312,38 @@
       "description": "Codex: Stanford budget"
     },
     {
+      "id": "codex-963edd7986c04ea0c19f8954",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-07T16:04:42.055Z",
+      "endTime": "2026-12-07T16:13:48.707Z",
+      "wallSeconds": 546,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 273,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 546,
+          "effectiveSeconds": 273
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
       "id": "codex-086895fdc38bef2fea8fd5ae",
       "threadId": "01a25142-d216-70c0-bc74-2671f917057a",
       "projectKey": "email-helper",
@@ -11352,6 +11384,38 @@
         "output_tokens": 5115,
         "reasoning_output_tokens": 2316
       }
+    },
+    {
+      "id": "codex-66d7b2002cf88d5e072dc58a",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-07T16:10:12.808Z",
+      "endTime": "2026-12-07T16:10:51.949Z",
+      "wallSeconds": 39,
+      "focusFactor": 0.4872,
+      "effectiveSeconds": 19,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 39,
+          "effectiveSeconds": 19
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
