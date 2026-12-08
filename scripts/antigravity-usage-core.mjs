@@ -5,7 +5,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 import { isPassiveAgentTool } from '../src/features/agents/activity.mjs';
-import { ANTIGRAVITY_FOCUS_POLICY } from '../src/features/antigravity/inbox.mjs';
+import {
+  ANTIGRAVITY_FOCUS_POLICY,
+  normalizeAntigravityModel,
+  summarizeAntigravityFocus
+} from '../src/features/antigravity/policy.mjs';
 import {
   DEFAULT_IDLE_GAP_MS,
   DEFAULT_MATURE_MS,
@@ -17,37 +21,39 @@ import {
 
 const CONVERSATION_ID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 
+function readVarint(bytes, cursor) {
+  let value = 0;
+  for (let shift = 0; shift < 70 && cursor.offset < bytes.length; shift += 7) {
+    const byte = bytes[cursor.offset++];
+    value += (byte & 127) * 2 ** shift;
+    if (byte < 128) return value;
+  }
+  throw new RangeError('Invalid Antigravity metadata varint');
+}
+
 function readFields(bytes) {
   /** @type {Array<[number, number | Buffer]>} */
   const fields = [];
   if (!(bytes instanceof Uint8Array)) return fields;
   const buffer = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  let offset = 0;
-  function readVarint() {
-    let value = 0;
-    for (let shift = 0; shift < 70 && offset < buffer.length; shift += 7) {
-      const byte = buffer[offset++];
-      value += (byte & 127) * 2 ** shift;
-      if (byte < 128) return value;
-    }
-    throw new RangeError('Invalid Antigravity metadata varint');
-  }
+  const cursor = { offset: 0 };
   try {
-    while (offset < buffer.length) {
-      const tag = readVarint();
+    while (cursor.offset < buffer.length) {
+      const tag = readVarint(buffer, cursor);
       const field = tag >>> 3;
       const wireType = tag & 7;
       if (!field) return [];
       if (wireType === 0) {
-        fields.push([field, readVarint()]);
+        fields.push([field, readVarint(buffer, cursor)]);
       } else if (wireType === 2) {
-        const length = readVarint();
-        if (length > buffer.length - offset) return [];
-        fields.push([field, buffer.subarray(offset, offset + length)]);
-        offset += length;
+        const length = readVarint(buffer, cursor);
+        if (length > buffer.length - cursor.offset) return [];
+        const end = cursor.offset + length;
+        fields.push([field, buffer.subarray(cursor.offset, end)]);
+        cursor.offset = end;
       } else if (wireType === 1 || wireType === 5) {
-        offset += wireType === 1 ? 8 : 4;
-        if (offset > buffer.length) return [];
+        cursor.offset += wireType === 1 ? 8 : 4;
+        if (cursor.offset > buffer.length) return [];
       } else {
         return [];
       }
@@ -61,6 +67,70 @@ function readFields(bytes) {
 
 function fieldValue(fields, tag) {
   return fields.find(([field]) => field === tag)?.[1];
+}
+
+function generationStepIndices(value) {
+  if (typeof value === 'number') return [value];
+  const indices = [];
+  const cursor = { offset: 0 };
+  try {
+    while (cursor.offset < value.length) {
+      indices.push(readVarint(value, cursor));
+    }
+  } catch (error) {
+    if (error instanceof RangeError) return [];
+    throw error;
+  }
+  return indices;
+}
+
+function readGenerationModels(db) {
+  const modelsByStep = new Map();
+  const columns = db.prepare('PRAGMA table_info(gen_metadata)').all();
+  if (
+    !['idx', 'data'].every((name) =>
+      columns.some((column) => column.name === name)
+    )
+  ) {
+    return modelsByStep;
+  }
+  const generations = [];
+  const modelsByEnum = new Map();
+  // Generator metadata names the model and links it to the planner and tools
+  // through repeated step indices. The display name disambiguates generic aliases.
+  for (const { data } of db
+    .prepare('SELECT data FROM gen_metadata ORDER BY idx')
+    .iterate()) {
+    const occurrence = readFields(data);
+    const metadata = readFields(fieldValue(occurrence, 1));
+    const model =
+      normalizeAntigravityModel(fieldValue(metadata, 21)?.toString()) ||
+      normalizeAntigravityModel(fieldValue(metadata, 19)?.toString());
+    const attributes = metadata
+      .filter(([tag]) => tag === 20)
+      .map(([, value]) => readFields(value));
+    const enumAttribute = attributes.find(
+      (fields) => fieldValue(fields, 1)?.toString() === 'model_enum'
+    );
+    const modelEnum = enumAttribute && fieldValue(enumAttribute, 2)?.toString();
+    if (model && modelEnum) {
+      const previous = modelsByEnum.get(modelEnum);
+      modelsByEnum.set(
+        modelEnum,
+        previous === undefined || previous === model ? model : ''
+      );
+    }
+    const indices = occurrence
+      .filter(([tag]) => tag === 2)
+      .flatMap(([, value]) => generationStepIndices(value));
+    generations.push({ model, modelEnum, indices });
+  }
+  for (const { model, modelEnum, indices } of generations) {
+    const known = model || modelsByEnum.get(modelEnum);
+    if (!known) continue;
+    for (const index of indices) modelsByStep.set(index, known);
+  }
+  return modelsByStep;
 }
 
 function timestamp(bytes) {
@@ -116,7 +186,7 @@ function isPassiveToolCall(value) {
   );
 }
 
-function fromDatabaseRow(row) {
+function fromDatabaseRow(row, model) {
   // CortexStepMetadata stores start, source, tool call, and completion fields.
   const fields = readFields(row.metadata);
   const created = timestamp(fieldValue(fields, 1));
@@ -138,6 +208,9 @@ function fromDatabaseRow(row) {
       kind: 'planner',
       start,
       end,
+      model,
+      index: row.idx,
+      recordedAt: created ?? start,
       stop:
         [6, 7, 12].includes(row.status) ||
         (planner.length > 0 && calls.length === 0),
@@ -147,7 +220,14 @@ function fromDatabaseRow(row) {
   }
   const call = fieldValue(fields, 4);
   return call
-    ? { kind: 'tool', start, end, created, passive: isPassiveToolCall(call) }
+    ? {
+        kind: 'tool',
+        start,
+        end,
+        created,
+        model,
+        passive: isPassiveToolCall(call)
+      }
     : null;
 }
 
@@ -179,14 +259,15 @@ function readConversation(file) {
       .map(([, value]) => fieldValue(readFields(value), 1)?.toString());
     const workspaces = workspaceList(uris.length ? uris : nestedUris);
     const parentId = fieldValue(fields, 5)?.toString().toLowerCase();
+    const models = readGenerationModels(db);
     const rows = db
       .prepare(
-        'SELECT step_type, status, metadata, CASE WHEN step_type = 15 THEN step_payload END AS planner FROM steps ORDER BY idx'
+        'SELECT idx, step_type, status, metadata, CASE WHEN step_type = 15 THEN step_payload END AS planner FROM steps ORDER BY idx'
       )
       .iterate();
     const steps = [];
     for (const row of rows) {
-      const step = fromDatabaseRow(row);
+      const step = fromDatabaseRow(row, models.get(row.idx));
       if (step) steps.push(step);
     }
     return { workspaces, parentId, steps, native: true };
@@ -254,6 +335,8 @@ function fromTranscript(text) {
       steps.push({
         kind: 'planner',
         start,
+        model: normalizeAntigravityModel(row.model),
+        index: row.step_index,
         stop:
           !calls.length ||
           ['CANCELED', 'ERROR', 'INTERRUPTED'].includes(row.status),
@@ -264,7 +347,11 @@ function fromTranscript(text) {
           )
       });
     } else if (row.source === 'MODEL') {
-      steps.push({ kind: 'tool', start });
+      steps.push({
+        kind: 'tool',
+        start,
+        model: normalizeAntigravityModel(row.model)
+      });
     }
   }
   return steps;
@@ -309,7 +396,13 @@ export async function readAntigravityConversations(roots) {
           )
         : null;
       let steps = database?.steps;
-      if (!steps?.length && transcriptFolders.has(sessionId)) {
+      const missingModels = steps?.some(
+        (step) => step.kind === 'planner' && !step.model
+      );
+      if (
+        (!steps?.length || missingModels) &&
+        transcriptFolders.has(sessionId)
+      ) {
         const transcript = path.join(
           root,
           'brain',
@@ -322,7 +415,26 @@ export async function readAntigravityConversations(roots) {
           if (['ENOENT', 'EBUSY', 'EACCES'].includes(error.code)) return '';
           throw error;
         });
-        steps = fromTranscript(text);
+        const transcriptSteps = fromTranscript(text);
+        if (!steps?.length) {
+          steps = transcriptSteps;
+        } else {
+          const modelSteps = new Map(
+            transcriptSteps
+              .filter((step) => step.kind === 'planner' && step.model)
+              .map((step) => [step.index, step])
+          );
+          for (const step of steps) {
+            if (step.kind !== 'planner' || step.model) continue;
+            const candidate = modelSteps.get(step.index);
+            if (
+              candidate &&
+              Math.abs(candidate.start - step.recordedAt) < 1000
+            ) {
+              step.model = candidate.model;
+            }
+          }
+        }
       }
       if (!steps?.length) continue;
       const previous = conversations.get(sessionId);
@@ -360,12 +472,14 @@ function collectSpans(steps, now) {
   let turnOpen = false;
   let paused = false;
   let last = null;
-  for (const { kind, start, end, created, stop, passive } of steps) {
+  let activeModel = 'unknown';
+  for (const { kind, start, end, created, stop, passive, model } of steps) {
     if (start > now) continue;
     if (kind === 'input') {
       turnOpen = true;
       paused = false;
       last = start;
+      activeModel = 'unknown';
       continue;
     }
     if (!turnOpen) continue;
@@ -375,16 +489,17 @@ function collectSpans(steps, now) {
         last = Math.max(last ?? start, completed);
       continue;
     }
+    if (kind === 'planner' || model) activeModel = model || 'unknown';
     const queued = created && created < start ? created : start;
     if (
       last !== null &&
       queued > last &&
       queued - last <= DEFAULT_IDLE_GAP_MS
     ) {
-      intervals.push({ start: last, end: queued });
+      intervals.push({ start: last, end: queued, model: activeModel });
     }
     if ((kind !== 'tool' || !passive) && completed > start) {
-      intervals.push({ start, end: completed });
+      intervals.push({ start, end: completed, model: activeModel });
     }
     if (kind === 'planner') paused = Boolean(passive);
     if (kind === 'stop' || stop) turnOpen = false;
@@ -396,14 +511,19 @@ function collectSpans(steps, now) {
 
   intervals.sort((a, b) => a.start - b.start);
   const spans = [];
-  for (const { start, end } of intervals) {
-    const span = spans.at(-1);
+  for (const { start, end, model } of intervals) {
+    let span = spans.at(-1);
     if (!span || start - span.end > DEFAULT_IDLE_GAP_MS) {
-      spans.push({ start, end, activeMs: end - start });
-    } else if (end > span.end) {
-      span.activeMs += end - Math.max(start, span.end);
-      span.end = end;
+      span = { start, end: start, modelMilliseconds: new Map() };
+      spans.push(span);
     }
+    if (end <= span.end) continue;
+    const added = end - Math.max(start, span.end);
+    span.modelMilliseconds.set(
+      model,
+      (span.modelMilliseconds.get(model) || 0) + added
+    );
+    span.end = end;
   }
   return spans.filter((span) => now - span.end >= DEFAULT_MATURE_MS);
 }
@@ -438,10 +558,11 @@ export function buildAntigravityRecords({
     const repoName = /^[\p{L}\p{N}_. -]{1,80}$/u.test(repo) ? repo : '';
     for (const span of collectSpans(conversation.steps, now.getTime())) {
       if (span.start < rangeStart.getTime()) continue;
-      const wallSeconds = Math.floor(span.activeMs / 1000);
-      const effectiveSeconds = Math.floor(
-        wallSeconds * ANTIGRAVITY_FOCUS_POLICY.focusFactor
-      );
+      const modelBreakdown = [...span.modelMilliseconds.entries()]
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([model, wallMs]) => ({ model, wallMs }));
+      const { wallSeconds, effectiveSeconds } =
+        summarizeAntigravityFocus(modelBreakdown);
       if (!effectiveSeconds) continue;
       const startTime = new Date(span.start).toISOString();
       const hash = crypto
@@ -458,6 +579,7 @@ export function buildAntigravityRecords({
         endTime: new Date(span.end).toISOString(),
         wallSeconds,
         effectiveSeconds,
+        modelBreakdown,
         focusPolicyVersion: ANTIGRAVITY_FOCUS_POLICY.version
       });
     }

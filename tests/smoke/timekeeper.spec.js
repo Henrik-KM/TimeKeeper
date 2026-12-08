@@ -1784,8 +1784,8 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain(
     'if (requestUrl.origin !== sw.location.origin) return;'
   );
-  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v74';");
-  expect(serviceWorker).toContain("'./src/main.mjs?v=69'");
+  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v75';");
+  expect(serviceWorker).toContain("'./src/main.mjs?v=70'");
   expect(serviceWorker).toContain("'./src/shared/vendor/chart.umd.js?v=4.6.1'");
   expect(serviceWorker).toContain("'./src/shared/profile-storage.mjs'");
   expect(serviceWorker).toContain(
@@ -1794,7 +1794,8 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain("'./src/shared/vendor/lz-string.mjs'");
   expect(serviceWorker).toContain("'./src/features/claude/inbox.mjs?v=4'");
   expect(serviceWorker).toContain("'./src/features/agents/inbox.mjs'");
-  expect(serviceWorker).toContain("'./src/features/antigravity/inbox.mjs'");
+  expect(serviceWorker).toContain("'./src/features/antigravity/inbox.mjs?v=2'");
+  expect(serviceWorker).toContain("'./src/features/antigravity/policy.mjs'");
   expect(serviceWorker).toContain(
     "'./src/features/codex/top-performance-cache.mjs'"
   );
@@ -1804,7 +1805,7 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain("'./src/features/codex/policy.mjs'");
   expect(serviceWorker).toContain("'./src/features/codex/revaluation.mjs?v=2'");
   expect(serviceWorker).toContain(
-    "url.searchParams.set('timekeeper-update', '74')"
+    "url.searchParams.set('timekeeper-update', '75')"
   );
   expect(serviceWorker).toContain("'./codex-analysis.html'");
   expect(serviceWorker).toContain(
@@ -1814,7 +1815,7 @@ test('service worker never caches private cross-origin API responses', async () 
     "'./assets/timekeeper-codex-usage-history.json'"
   );
   const mainSource = await readFile('src/main.mjs', 'utf8');
-  expect(mainSource).toContain(".register('./service-worker.js?v=74')");
+  expect(mainSource).toContain(".register('./service-worker.js?v=75')");
 });
 
 test('Codex deep analysis renders windows, filters, charts, and CSV export', async ({
@@ -4224,8 +4225,9 @@ test('Claude and Antigravity inboxes import together and remain readable on a ph
   const antigravityRecord = {
     ...record,
     id: 'antigravity:22222222222222222222222222222222',
-    effectiveSeconds: 1440,
-    focusPolicyVersion: 1
+    effectiveSeconds: 1800,
+    focusPolicyVersion: 2,
+    modelBreakdown: [{ model: 'gemini-4-neon', wallMs: 3600000 }]
   };
   await page.addInitScript(
     (payloads) => {
@@ -4289,7 +4291,7 @@ test('Claude and Antigravity inboxes import together and remain readable on a ph
   const rollingCard = page
     .locator('#statsGrid .stat-card')
     .filter({ hasText: 'Rolling 30 Days' });
-  await expect(rollingCard).toContainText('1.9 /');
+  await expect(rollingCard).toContainText('2.0 /');
   await expect(rollingCard).toContainText('You1.0h');
   await expect(rollingCard).toContainText('Codex0.0h');
   await expect(rollingCard).toContainText('Claude0.5h');
@@ -4359,8 +4361,9 @@ test('Antigravity can be enabled, published, and imported once from a phone', as
         startTime: '2026-09-23T07:00:00.000Z',
         endTime: '2026-09-23T08:00:00.000Z',
         wallSeconds: 3600,
-        effectiveSeconds: 1440,
-        focusPolicyVersion: 1
+        effectiveSeconds: 1800,
+        focusPolicyVersion: 2,
+        modelBreakdown: [{ model: 'gemini-4-neon', wallMs: 3600000 }]
       }
     ]
   };
@@ -4433,7 +4436,7 @@ test('Antigravity can be enabled, published, and imported once from a phone', as
     const card = page
       .locator('#statsGrid .stat-card')
       .filter({ hasText: 'Rolling ' + days + ' Days' });
-    await expect(card).toContainText('Antigravity0.4h');
+    await expect(card).toContainText('Antigravity0.5h');
     await expect(card).toContainText('Antigravity: 100%');
     expect(
       await card.evaluate(
@@ -4449,6 +4452,7 @@ test('Antigravity can be enabled, published, and imported once from a phone', as
   await expect(
     page.getByText('Antigravity · Andes', { exact: true })
   ).toBeVisible();
+  await expect(page.getByText(/Gemini 4 Neon 50%/)).toBeVisible();
   await expect(
     page.locator('#codexPageContent > .codex-page-content')
   ).toBeHidden();
@@ -4461,8 +4465,9 @@ test('Antigravity can be enabled, published, and imported once from a phone', as
     expect.objectContaining({
       source: 'antigravity',
       projectId: 'andes',
-      duration: 1440,
-      elapsedSeconds: 3600
+      duration: 1800,
+      elapsedSeconds: 3600,
+      antigravityFocusPolicyVersion: 2
     })
   ]);
   expect(JSON.stringify(saved)).not.toContain('test-token');

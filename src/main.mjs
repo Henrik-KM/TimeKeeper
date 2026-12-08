@@ -117,11 +117,14 @@ import {
   normalizeClaudeIntegration
 } from './features/claude/inbox.mjs?v=4';
 import {
-  ANTIGRAVITY_FOCUS_POLICY,
   ANTIGRAVITY_INBOX_PATH,
   importAntigravityInboxRecords,
   normalizeAntigravityIntegration
-} from './features/antigravity/inbox.mjs';
+} from './features/antigravity/inbox.mjs?v=2';
+import {
+  ANTIGRAVITY_FOCUS_POLICY,
+  getAntigravityModelLabel
+} from './features/antigravity/policy.mjs';
 import {
   AGENT_SOURCE_LABELS,
   computeRollingPersonalHourlyRate,
@@ -14808,7 +14811,16 @@ import {
                     .filter(Boolean)
                 )
               ].join(', ')
-            : '';
+            : source === 'antigravity' &&
+                Array.isArray(entry.antigravityModelBreakdown)
+              ? entry.antigravityModelBreakdown
+                  .filter((row) => row && Number.isFinite(row.factor))
+                  .map(
+                    (row) =>
+                      `${getAntigravityModelLabel(row.model)} ${Math.round(row.factor * 100)}%`
+                  )
+                  .join(', ')
+              : '';
         const delegates =
           source === 'claude' && Number(entry.claudeDelegatedSessionCount) > 0
             ? ` · ${entry.claudeDelegatedSessionCount} delegated`
@@ -21861,7 +21873,7 @@ import {
       updatePwaStatusPanel();
     });
     navigator.serviceWorker
-      .register('./service-worker.js?v=74')
+      .register('./service-worker.js?v=75')
       .then((registration) => {
         pendingServiceWorkerRegistration = registration;
         if (registration.waiting) updatePwaStatusPanel();

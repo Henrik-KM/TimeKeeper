@@ -224,7 +224,18 @@ npm.cmd run antigravity:bridge:install
 
 The bridge reads Antigravity desktop, IDE, and CLI conversation databases under `%USERPROFILE%\.gemini`. It can also use JSONL transcripts when a conversation has workspace metadata in the local summary database. For another data directory, set `TIMEKEEPER_ANTIGRAVITY_DATA_DIR`. The bridge matches workspaces to active TimeKeeper projects and scans today and the previous 29 local calendar days. [Antigravity release notes](https://antigravity.google/docs/changelog)
 
-TimeKeeper credits 40% of active time as effective hours. The bridge excludes gaps longer than 15 minutes between activity events, pauses for recognized review or wait tools, and counts delegated work through its parent conversation. It publishes only identifiers, timestamps, project and repository references, and measured seconds to `assets/timekeeper-antigravity-inbox/`. Prompts, tool output, and full workspace paths stay on the PC.
+TimeKeeper weights active time by the model that did the work. Gemini uses the same focus tiers as Codex and Claude.
+
+| Focus factor | Gemini                               | Claude | Codex |
+| ------------ | ------------------------------------ | ------ | ----- |
+| 75%          | Gemini 4 Carbon                      | Fable  | Astra |
+| 50%          | Gemini 4 Neon, Gemini Pro            | Opus   | Sol   |
+| 40%          | Gemini 4 Argon, Gemini Flash         | Sonnet | Terra |
+| 30%          | Gemini 4 Hydrogen, Gemini Flash-Lite | Haiku  | Luna  |
+
+Reasoning levels within a model family use the same factor. Unidentified models use the shared 40% fallback. Mixed sessions weight each model's active time separately. When the bridge republishes a session, TimeKeeper updates its existing entry in place. [Antigravity model lineup](https://antigravity.google/docs/models/)
+
+The bridge excludes gaps longer than 15 minutes between activity events, pauses for recognized review or wait tools, and counts delegated work through its parent conversation. It publishes only identifiers, timestamps, project and repository references, and measured seconds to `assets/timekeeper-antigravity-inbox/`. Prompts, tool output, and full workspace paths stay on the PC.
 
 Use `npm.cmd run antigravity:bridge -- --dry-run` to preview the sanitized payload. Use **Import Antigravity** in TimeKeeper to check for new entries immediately. Use `npm.cmd run antigravity:bridge:uninstall` to remove the scheduled task. You can also stop collection by turning Antigravity import off and publishing the config.
 

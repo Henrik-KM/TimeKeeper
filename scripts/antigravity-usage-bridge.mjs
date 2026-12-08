@@ -3,10 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import {
-  ANTIGRAVITY_FOCUS_POLICY,
-  ANTIGRAVITY_INBOX_PATH
-} from '../src/features/antigravity/inbox.mjs';
+import { ANTIGRAVITY_INBOX_PATH } from '../src/features/antigravity/inbox.mjs';
+import { ANTIGRAVITY_FOCUS_POLICY } from '../src/features/antigravity/policy.mjs';
 import {
   buildAntigravityRecords,
   readAntigravityConversations
@@ -58,7 +56,7 @@ export async function buildAntigravityInboxPayload(options, now = new Date()) {
     now
   });
   return {
-    version: 1,
+    version: 2,
     focusPolicyVersion: ANTIGRAVITY_FOCUS_POLICY.version,
     source: 'timekeeper-antigravity-bridge',
     machineId: options.machineId,

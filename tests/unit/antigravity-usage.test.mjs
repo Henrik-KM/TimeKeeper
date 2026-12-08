@@ -5,6 +5,10 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 
+import {
+  ANTIGRAVITY_FOCUS_POLICY,
+  normalizeAntigravityModel
+} from '../../src/features/antigravity/policy.mjs';
 import { runAntigravityUsageBridge } from '../../scripts/antigravity-usage-bridge.mjs';
 import {
   buildAntigravityRecords,
@@ -70,11 +74,31 @@ function planner(tool) {
   );
 }
 
+function generation(
+  indices,
+  { alias = '', display = '', modelEnum = '' } = {}
+) {
+  const identity = [];
+  if (alias) identity.push(field(19, alias));
+  if (display) identity.push(field(21, display));
+  if (modelEnum)
+    identity.push(
+      field(20, Buffer.concat([field(1, 'model_enum'), field(2, modelEnum)]))
+    );
+  return Buffer.concat([
+    field(1, Buffer.concat(identity)),
+    field(
+      2,
+      Array.isArray(indices) ? Buffer.concat(indices.map(varint)) : indices
+    )
+  ]);
+}
+
 async function makeDatabase(root, id, parent = '') {
   await fs.mkdir(path.join(root, 'conversations'), { recursive: true });
   const db = new DatabaseSync(path.join(root, 'conversations', id + '.db'));
   db.exec(
-    'CREATE TABLE trajectory_metadata_blob (id TEXT, data BLOB); CREATE TABLE steps (idx INTEGER PRIMARY KEY, step_type INTEGER, status INTEGER, metadata BLOB, step_payload BLOB)'
+    'CREATE TABLE trajectory_metadata_blob (id TEXT, data BLOB); CREATE TABLE steps (idx INTEGER PRIMARY KEY, step_type INTEGER, status INTEGER, metadata BLOB, step_payload BLOB); CREATE TABLE gen_metadata (idx INTEGER PRIMARY KEY, data BLOB)'
   );
   db.prepare("INSERT INTO trajectory_metadata_blob VALUES ('main', ?)").run(
     Buffer.concat([
@@ -98,6 +122,24 @@ async function makeDatabase(root, id, parent = '') {
   add.run(7, 15, metadata({ start: 403, end: 414 }), planner());
   add.run(8, 14, metadata({ start: 2000, source: 4 }), null);
   add.run(9, 15, metadata({ start: 2003, end: 2010 }), planner());
+  const model = db.prepare('INSERT INTO gen_metadata VALUES (?, ?)');
+  model.run(
+    0,
+    generation([1, 2], {
+      alias: 'gemini-pro-default',
+      display: 'Gemini 4 Carbon (High)'
+    })
+  );
+  model.run(
+    1,
+    generation([3, 4], {
+      alias: 'gemini-4-neon-xhigh',
+      modelEnum: 'MODEL_PLACEHOLDER_M535'
+    })
+  );
+  model.run(2, generation([5], { modelEnum: 'MODEL_PLACEHOLDER_M535' }));
+  model.run(3, generation(7, { alias: 'gemini-4-hydrogen-tiered-high' }));
+  model.run(4, generation([9], { alias: 'claude-opus-5-5-thinking' }));
   db.close();
 }
 
@@ -127,6 +169,7 @@ async function makeTranscript(root) {
         type: 'PLANNER_RESPONSE',
         source: 'MODEL',
         created_at: time(38),
+        model: 'Gemini 3.1 Pro (High)',
         tool_calls: [
           {
             name: 'run_command',
@@ -150,6 +193,34 @@ async function makeTranscript(root) {
     ].join('\n')
   );
 }
+
+test('uses the shared focus tiers for equivalent model families and ignores thinking level', () => {
+  const factors = ANTIGRAVITY_FOCUS_POLICY.modelFactors;
+  const resolve = (model) =>
+    factors[normalizeAntigravityModel(model) || 'unknown'];
+  for (const [model, factor] of [
+    ['Gemini 4 Carbon (Medium)', 0.75],
+    ['gemini-4-neon-xhigh', 0.5],
+    ['gemini-4-neon-low', 0.5],
+    ['Gemini 3.1 Pro (High)', 0.5],
+    ['gemini-4-argon-high', 0.4],
+    ['gemini-3-flash-b', 0.4],
+    ['Gemini 4 Hydrogen (High)', 0.3],
+    ['gemini-3.1-flash-lite', 0.3],
+    ['claude-fable', 0.75],
+    ['Claude Opus 5.5 (Thinking)', 0.5],
+    ['claude-sonnet-5-5', 0.4],
+    ['claude-haiku-4-5', 0.3],
+    ['gpt-6.2-astra', 0.75],
+    ['GPT 6.2 Sol', 0.5],
+    ['gpt-6.1-terra', 0.4],
+    ['gpt-luna', 0.3],
+    ['gemini-pro-orchestrator', 0.4],
+    ['unavailable', 0.4]
+  ]) {
+    assert.equal(resolve(model), factor, String(model));
+  }
+});
 
 test('reads native Antigravity timing and legacy summaries without double-counting copies or subagents', async (t) => {
   const root = await fs.mkdtemp(
@@ -178,12 +249,21 @@ test('reads native Antigravity timing and legacy summaries without double-counti
       record.sessionId === SESSION && record.startTime === time(0).toISOString()
   );
   assert.equal(first.wallSeconds, 59);
-  assert.equal(first.effectiveSeconds, 23);
+  assert.equal(first.effectiveSeconds, 34);
+  assert.deepEqual(first.modelBreakdown, [
+    { model: 'gemini-4-carbon', wallMs: 32000 },
+    { model: 'gemini-4-hydrogen', wallMs: 14000 },
+    { model: 'gemini-4-neon', wallMs: 13000 }
+  ]);
   assert.equal(first.endTime, time(414).toISOString());
-  assert.equal(
-    records.find((record) => record.sessionId === MIRROR).wallSeconds,
-    38
+  const transcriptRecord = records.find(
+    (record) => record.sessionId === MIRROR
   );
+  assert.equal(transcriptRecord.wallSeconds, 38);
+  assert.equal(transcriptRecord.effectiveSeconds, 19);
+  assert.deepEqual(transcriptRecord.modelBreakdown, [
+    { model: 'gemini-pro', wallMs: 38000 }
+  ]);
   assert.equal(
     records.some(({ sessionId }) => sessionId === CHILD),
     false
@@ -273,7 +353,7 @@ test('publishes the matched Antigravity inbox once and imports from multiple mac
   assert.equal(result.entries[0].antigravitySessionId, SESSION);
   assert.equal(result.entries[0].description, 'Antigravity: workspace');
   assert.equal(result.entries[0].elapsedSeconds, 59);
-  assert.equal(result.entries[0].duration, 23);
+  assert.equal(result.entries[0].duration, 34);
   const subsequent = importAntigravityInboxRecords({
     ...importOptions,
     payloads,
@@ -282,11 +362,63 @@ test('publishes the matched Antigravity inbox once and imports from multiple mac
   assert.equal(subsequent.entries.length, 2);
   assert.equal(subsequent.imported, 0);
   assert.equal(normalizeAntigravityIntegration().enabled, false);
+  const old = {
+    ...result.entries[0],
+    id: 'existing-id',
+    duration: 23,
+    manualFactor: 0.4,
+    focusFactor: 0.4,
+    antigravityFocusPolicyVersion: 1,
+    description: 'Custom entry description',
+    notes: 'Keep my note'
+  };
+  delete old.antigravityModelBreakdown;
+  const repair = importAntigravityInboxRecords({
+    ...importOptions,
+    entries: [old, result.entries[1]],
+    payloads
+  });
+  assert.equal(repair.updated, 1);
+  assert.equal(repair.imported, 0);
+  assert.equal(repair.entries[0].id, 'existing-id');
+  assert.equal(repair.entries[0].duration, 34);
+  assert.equal(repair.entries[0].description, 'Custom entry description');
+  assert.equal(repair.entries[0].notes, 'Keep my note');
+  assert.equal(repair.entries[0].antigravityFocusPolicyVersion, 2);
+  assert.equal(repair.entries[0].antigravityModelBreakdown[0].factor, 0.75);
+  const stale = importAntigravityInboxRecords({
+    ...importOptions,
+    entries: repair.entries,
+    payloads: [
+      {
+        source: writes[0].source,
+        updatedAt: NOW,
+        records: writes[0].records.map((record) => ({
+          ...record,
+          effectiveSeconds: 23,
+          focusPolicyVersion: 1
+        }))
+      }
+    ]
+  });
+  assert.equal(stale.skipped, 2);
+  assert.equal(stale.entries[0].duration, 34);
+  const invalid = importAntigravityInboxRecords({
+    ...importOptions,
+    payloads: [
+      {
+        source: writes[0].source,
+        records: [{ ...writes[0].records[0], effectiveSeconds: 59 }]
+      }
+    ]
+  });
+  assert.equal(invalid.imported, 0);
+  assert.equal(invalid.skipped, 1);
   const breakdown = computeRollingSourceTotals(result.entries, {
     start: time(-60),
     endExclusive: NOW
   });
-  assert.equal(breakdown.antigravity, 27);
+  assert.equal(breakdown.antigravity, 39);
   assert.equal(breakdown.you, 0);
   assert.equal(groupTimeEntries(result.entries)[0].source, 'antigravity');
   const rate = computeRollingPersonalHourlyRate(

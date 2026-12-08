@@ -3,19 +3,20 @@
 const sw = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE_NAME = 'timekeeper-app-v74';
+const CACHE_NAME = 'timekeeper-app-v75';
 const APP_SHELL = [
   './',
   './index.html',
   './codex-analysis.html',
   './style.css?v=52',
-  './src/main.mjs?v=69',
+  './src/main.mjs?v=70',
   './src/shared/vendor/chart.umd.js?v=4.6.1',
   './src/features/agents/activity.mjs?v=1',
   './src/features/claude/policy.mjs?v=3',
   './src/features/claude/inbox.mjs?v=4',
   './src/features/agents/inbox.mjs',
-  './src/features/antigravity/inbox.mjs',
+  './src/features/antigravity/inbox.mjs?v=2',
+  './src/features/antigravity/policy.mjs',
   './src/features/codex/performance-worker.mjs',
   './src/features/codex/top-performance-cache.mjs',
   './src/features/codex/analysis-page.mjs?v=2',
@@ -104,8 +105,8 @@ sw.addEventListener('activate', (event) => {
         if (!refreshExistingClients) return;
         clients.forEach((client) => {
           const url = new URL(client.url);
-          if (url.searchParams.get('timekeeper-update') === '74') return;
-          url.searchParams.set('timekeeper-update', '74');
+          if (url.searchParams.get('timekeeper-update') === '75') return;
+          url.searchParams.set('timekeeper-update', '75');
           client.navigate(url.href).catch(() => undefined);
         });
       })
