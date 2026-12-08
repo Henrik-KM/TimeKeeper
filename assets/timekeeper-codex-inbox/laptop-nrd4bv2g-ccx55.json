@@ -4,9 +4,9 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "laptop-nrd4bv2g-ccx55",
-  "updatedAt": "2026-12-07T10:37:02.542Z",
-  "dayStart": "2026-12-06T23:00:00.000Z",
-  "rangeStart": "2026-09-08T22:00:00.000Z",
+  "updatedAt": "2026-12-08T07:52:06.096Z",
+  "dayStart": "2026-12-07T23:00:00.000Z",
+  "rangeStart": "2026-09-09T22:00:00.000Z",
   "lookbackDays": 90,
   "recentLookbackDays": 7,
   "policyBackfillRepositories": [
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-07T10:37:03.388Z",
+    "observedAt": "2026-12-08T07:52:20.304Z",
     "primary": {
-      "usedPercent": 23,
-      "remainingPercent": 77,
+      "usedPercent": 30,
+      "remainingPercent": 70,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-10T07:54:49.000Z"
     },
@@ -199,162 +199,5 @@
     "estimatedSessions": 0,
     "blocker": ""
   },
-  "records": [
-    {
-      "id": "codex-29fd19735107dbbebee8981e",
-      "threadId": "01a22c9a-be66-7ec2-88af-6031bf16dcec",
-      "projectKey": "IFLAI",
-      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "timekeeperProjectName": "IFLAI",
-      "startTime": "2026-12-01T08:43:08.028Z",
-      "endTime": "2026-12-01T08:50:20.108Z",
-      "wallSeconds": 417,
-      "focusFactor": 0.4988,
-      "effectiveSeconds": 208,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 417,
-          "effectiveSeconds": 208
-        }
-      ],
-      "description": "Codex: Draft Jonna meeting invite"
-    },
-    {
-      "id": "codex-e6fc4d4563de0dd6a488ca7f",
-      "threadId": "01a2313a-2a4b-7da2-b875-ee67f5c40def",
-      "projectKey": "IFLAI",
-      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "timekeeperProjectName": "IFLAI",
-      "startTime": "2026-12-01T10:50:25.820Z",
-      "endTime": "2026-12-01T10:59:41.697Z",
-      "wallSeconds": 555,
-      "focusFactor": 0.4991,
-      "effectiveSeconds": 277,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "unknown",
-          "effort": "unknown",
-          "baseFactor": 0.4,
-          "factor": 0.4,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.4,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 1,
-          "effectiveSeconds": 0
-        },
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 554,
-          "effectiveSeconds": 277
-        }
-      ],
-      "description": "Codex: Set up the Zeiss repo"
-    },
-    {
-      "id": "codex-3cb4b148dc918e395e6a9ec9",
-      "threadId": "01a2313c-161b-7863-8ab5-776e66d3b81b",
-      "projectKey": "IFLAI",
-      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "timekeeperProjectName": "IFLAI",
-      "startTime": "2026-12-01T10:52:32.352Z",
-      "endTime": "2026-12-01T11:07:44.857Z",
-      "wallSeconds": 280,
-      "focusFactor": 0.5,
-      "effectiveSeconds": 140,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "unknown",
-          "effort": "unknown",
-          "baseFactor": 0.4,
-          "factor": 0.4,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.4,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 1,
-          "effectiveSeconds": 0
-        },
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 279,
-          "effectiveSeconds": 139
-        }
-      ],
-      "description": "Codex: Polish Zeiss email draft"
-    },
-    {
-      "id": "codex-032b053722d250094266da33",
-      "threadId": "01a2313c-161b-7863-8ab5-776e66d3b81b",
-      "projectKey": "IFLAI",
-      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "timekeeperProjectName": "IFLAI",
-      "startTime": "2026-12-01T12:24:57.891Z",
-      "endTime": "2026-12-01T12:25:34.026Z",
-      "wallSeconds": 36,
-      "focusFactor": 0.5,
-      "effectiveSeconds": 18,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 36,
-          "effectiveSeconds": 18
-        }
-      ],
-      "description": "Codex: Polish Zeiss email draft"
-    }
-  ]
+  "records": []
 }
