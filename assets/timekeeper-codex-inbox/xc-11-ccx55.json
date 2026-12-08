@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-08T01:12:02.361Z",
+  "updatedAt": "2026-12-08T02:57:02.872Z",
   "dayStart": "2026-12-07T23:00:00.000Z",
   "rangeStart": "2026-09-09T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-08T01:12:05.885Z",
+    "observedAt": "2026-12-08T02:57:16.010Z",
     "primary": {
       "usedPercent": 30,
       "remainingPercent": 70,
@@ -236,7 +236,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-08T01:12:15.415Z"
+      "lastSeenAt": "2026-12-08T01:13:31.986Z"
     },
     {
       "key": "github/anders/bao",
@@ -813,9 +813,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 12355,
+      "activityCount": 12406,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-08T01:12:15.415Z"
+      "lastSeenAt": "2026-12-08T01:13:31.986Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -10283,6 +10283,38 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 36,
           "effectiveSeconds": 18
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-6fd111000ecdc21da2733c30",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-08T01:11:52.976Z",
+      "endTime": "2026-12-08T01:13:31.986Z",
+      "wallSeconds": 98,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 49,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 98,
+          "effectiveSeconds": 49
         }
       ],
       "description": "Codex: Structured AL"
