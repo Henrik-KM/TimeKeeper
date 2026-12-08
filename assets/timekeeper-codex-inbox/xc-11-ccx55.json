@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-08T19:37:02.189Z",
+  "updatedAt": "2026-12-08T19:42:02.175Z",
   "dayStart": "2026-12-07T23:00:00.000Z",
   "rangeStart": "2026-09-09T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-08T19:37:06.814Z",
+    "observedAt": "2026-12-08T19:42:06.174Z",
     "primary": {
       "usedPercent": 49,
       "remainingPercent": 51,
@@ -11640,6 +11640,38 @@
         "output_tokens": 7232,
         "reasoning_output_tokens": 2856
       }
+    },
+    {
+      "id": "codex-845dbada4a7d11217ad4bfd6",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-08T19:21:07.463Z",
+      "endTime": "2026-12-08T19:21:50.480Z",
+      "wallSeconds": 42,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 21,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 42,
+          "effectiveSeconds": 21
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
