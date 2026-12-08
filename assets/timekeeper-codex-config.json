@@ -180,8 +180,27 @@
     "enabled": true,
     "inboxPath": "assets/timekeeper-antigravity-inbox",
     "focusPolicy": {
-      "version": 1,
-      "focusFactor": 0.4
+      "version": 2,
+      "modelFactors": {
+        "gemini-4-carbon": 0.75,
+        "gemini-4-neon": 0.5,
+        "gemini-4-argon": 0.4,
+        "gemini-4-hydrogen": 0.3,
+        "gemini-pro": 0.5,
+        "gemini-flash": 0.4,
+        "gemini-flash-lite": 0.3,
+        "claude-fable": 0.75,
+        "claude-opus": 0.5,
+        "claude-sonnet": 0.4,
+        "claude-haiku": 0.3,
+        "claude": 0.4,
+        "gpt-astra": 0.75,
+        "gpt-sol": 0.5,
+        "gpt-terra": 0.4,
+        "gpt-luna": 0.3,
+        "gpt": 0.4,
+        "unknown": 0.4
+      }
     }
   }
 }
