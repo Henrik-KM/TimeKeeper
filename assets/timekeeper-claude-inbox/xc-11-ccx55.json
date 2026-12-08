@@ -3,7 +3,7 @@
   "focusPolicyVersion": 3,
   "source": "timekeeper-claude-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-08T01:26:01.682Z",
+  "updatedAt": "2026-12-08T08:21:02.667Z",
   "rangeStart": "2026-11-08T23:00:00.000Z",
   "lookbackDays": 30,
   "retractedExternalIds": [
@@ -60,7 +60,8 @@
     "claude:92ec2ef0428bcdffa2e92a4df21270d8",
     "claude:05b43b99fd615023ddcc648805d9f0f9",
     "claude:334224700111686e7e6dcf0c76b34f9d",
-    "claude:1b357cec627fd8e94290950ebc094e64"
+    "claude:1b357cec627fd8e94290950ebc094e64",
+    "claude:9f9d66b9bcb9b9a6477e3d16bfcb178d"
   ],
   "records": [
     {
@@ -7422,6 +7423,33 @@
         }
       ],
       "focusFactor": 0.4762,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:e382ee864749e413b4c714d85c907893",
+      "sessionId": "da3d1bad-8498-4eca-adb4-839feddc30ef",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "Structured AL",
+      "description": "Claude: Structured AL",
+      "startTime": "2026-12-08T07:41:00.164Z",
+      "endTime": "2026-12-08T07:41:41.625Z",
+      "wallSeconds": 41,
+      "effectiveSeconds": 20,
+      "delegatedSessionCount": 0,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 41,
+          "effectiveSeconds": 20
+        }
+      ],
+      "focusFactor": 0.4878,
       "focusPolicyVersion": 3,
       "delegationCredit": 0.35
     }
