@@ -1,4 +1,4 @@
-const { expect, test } = require('./fixtures');
+const { expect, test, failProfileWrites } = require('./fixtures');
 
 async function seedHistory(page, count, compressed = false) {
   const now = Date.now();
@@ -42,9 +42,7 @@ async function seedHistory(page, count, compressed = false) {
 
 async function savedSummary(page) {
   return page.evaluate(async () => {
-    const modulePath = '/src/shared/profile-storage.mjs';
-    const { loadStoredProfile } = await import(modulePath);
-    const saved = loadStoredProfile(localStorage, 'timekeeperDataPro');
+    const saved = await Reflect.get(window, 'readTestProfile')();
     const history = saved.entries.filter((entry) =>
       entry.id.startsWith('history-')
     );
@@ -169,25 +167,10 @@ test('mobile failed timer start preserves the running timer and its elapsed time
   await page.locator('#startTimerBtnPro').click();
   await page.clock.runFor(5000);
   await page.locator('#timerProjectPro').selectOption('p1');
-  await page.evaluate(() => {
-    const original = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (key, value) {
-      if (key.startsWith('timekeeperDataPro')) {
-        throw new DOMException('Full', 'QuotaExceededError');
-      }
-      return original.call(this, key, value);
-    };
-    document.getElementById('startTimerBtnPro').addEventListener(
-      'click',
-      () => {
-        Storage.prototype.setItem = original;
-      },
-      { once: true }
-    );
-  });
+  await failProfileWrites(page, true);
   await page.locator('#startTimerBtnPro').click();
   await expect(page.locator('.app-toast').last()).toContainText(
-    'browser storage is full'
+    'Device storage is full'
   );
   await expect(page.locator('[id^="runningElapsed-"]')).toHaveCount(1);
   await page.clock.runFor(5000);

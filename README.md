@@ -7,7 +7,7 @@ The deployed entrypoints remain:
 - `index.html`
 - `style.css`
 
-Saved browser data stays compatible with the existing `localStorage` schema. No bundler or framework is required.
+TimeKeeper saves its profile in IndexedDB and migrates older browser profiles on startup. The import and export JSON format is unchanged. No bundler or framework is required.
 
 The Dashboard includes an App Health panel that summarizes local data, backup/snapshot state, Strava feed freshness, desktop blocker status, and offline app cache status. It can also repair common local-data integrity problems such as duplicate IDs, orphaned entries, invalid focus values, and broken stopped-entry durations.
 

@@ -1,4 +1,4 @@
-const { test, expect } = require('./fixtures');
+const { test, expect, readProfile: profile } = require('./fixtures');
 const { createServer } = require('node:http');
 const { once } = require('node:events');
 
@@ -26,14 +26,6 @@ async function seed(page, entries = []) {
     },
     { projects: [project], entries }
   );
-}
-
-function profile(page) {
-  return page.evaluate(async () => {
-    const path = '/src/shared/profile-storage.mjs';
-    const { loadStoredProfile } = await import(path);
-    return loadStoredProfile(localStorage, 'timekeeperDataPro');
-  });
 }
 
 async function preparePurchase(page) {
@@ -82,7 +74,7 @@ for (const useWebLocks of [true, false]) {
   });
 }
 
-test('mobile concurrent edits survive both tabs closing before a compressed profile can be written', async ({
+test('mobile concurrent edits survive closing both tabs while the legacy writer is locked', async ({
   page,
   context
 }) => {
@@ -97,8 +89,7 @@ test('mobile concurrent edits survive both tabs closing before a compressed prof
         retained: { flag: true }
       })
     );
-  // Hold the real writer lock to force both forms to submit before either edit
-  // can reach the canonical profile, then discard both documents.
+  // A stale tab can still hold the lock used by the legacy storage code.
   await page.route('**/writer-guard.html', (route) =>
     route.fulfill({
       contentType: 'text/html',
@@ -125,7 +116,6 @@ test('mobile concurrent edits survive both tabs closing before a compressed prof
   ]);
   await expect(timer.locator('#runningTimerPro')).toBeVisible();
   await expect(sheet).toBeHidden();
-  expect((await profile(page)).entries).toHaveLength(0);
   await Promise.all([timer.close(), purchases.close()]);
   await page.close();
   const reopened = await context.newPage();

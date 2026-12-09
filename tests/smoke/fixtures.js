@@ -12,8 +12,38 @@ const test = base.extend({
         body: JSON.stringify({ ok: true, active: false, blockedSites: [] })
       })
     );
+    await context.addInitScript(() => {
+      const modulePath = '/src/shared/profile-database.mjs';
+      Reflect.set(window, 'readTestProfile', async () => {
+        const { readSavedProfile } = await import(modulePath);
+        return readSavedProfile();
+      });
+    });
     await use(context);
   }
 });
 
-module.exports = { test, expect };
+/** @param {import("@playwright/test").Page} page */
+function readProfile(page) {
+  return page.evaluate(async () => {
+    const path = '/src/shared/profile-database.mjs';
+    const { readSavedProfile } = await import(path);
+    return readSavedProfile();
+  });
+}
+
+/** @param {import("@playwright/test").Page} page */
+function failProfileWrites(page, once = false) {
+  return page.evaluate((restoreAfterFailure) => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (profile, key) {
+      if (key === 'timekeeperDataPro') {
+        if (restoreAfterFailure) IDBObjectStore.prototype.put = put;
+        throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
+      }
+      return put.call(this, profile, key);
+    };
+  }, once);
+}
+
+module.exports = { test, expect, readProfile, failProfileWrites };

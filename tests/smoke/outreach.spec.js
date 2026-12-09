@@ -1,4 +1,4 @@
-const { test, expect } = require('./fixtures');
+const { test, expect, readProfile } = require('./fixtures');
 
 function snapshot() {
   return {
@@ -196,9 +196,9 @@ test('outreach renders source text inertly and keeps tokens out of saved app dat
   expect(
     await page.evaluate(() => Reflect.get(window, 'outreachXss'))
   ).toBeUndefined();
-  expect(
-    await page.evaluate(() => localStorage.getItem('timekeeperDataPro') || '')
-  ).not.toContain('test_private_token');
+  expect(JSON.stringify(await readProfile(page))).not.toContain(
+    'test_private_token'
+  );
 });
 test('outreach keeps a cached update when private sync is unavailable', async ({
   page

@@ -28,8 +28,8 @@ import {
 } from './shared/runtime-helpers.mjs';
 import { uuid } from './shared/id.mjs';
 import { acceptsCodexActivityRecord } from './features/agents/activity.mjs?v=1';
-import { loadStoredProfile } from './shared/profile-storage.mjs';
-import { openProfileSession } from './shared/profile-session.mjs';
+import { openProfileSession } from './shared/profile-session.mjs?v=2';
+import { readSavedProfile } from './shared/profile-database.mjs';
 import { openFormDialog, requestConfirm, showToast } from './shared/ui.mjs';
 import { encryptCodexContext } from './features/codex/encryption.mjs?v=13';
 import {
@@ -2642,9 +2642,8 @@ import {
     };
   }
 
-  function loadData() {
-    const raw = localStorage.getItem('timekeeperDataPro');
-    if (!raw) {
+  function normalizeProfile(parsed) {
+    if (!parsed) {
       return normalizeFinanceData(
         {
           projects: [],
@@ -2688,161 +2687,100 @@ import {
         { now: new Date() }
       );
     }
-    try {
-      const parsed = loadStoredProfile(localStorage, 'timekeeperDataPro');
-      return normalizeFinanceData(
-        {
-          ...parsed,
-          projects: Array.isArray(parsed.projects)
-            ? parsed.projects.map(normalizeProjectData)
-            : [],
-          entries: Array.isArray(parsed.entries)
-            ? parsed.entries.map((entry) => normalizeEntryTiming(entry))
-            : [],
-          todos: Array.isArray(parsed.todos) ? parsed.todos : [],
-          workouts: applyWorkoutDefaults(
-            parsed.workouts || migrateLegacyTodosToWorkouts(parsed.todos)
-          ),
-          monthlyRecurringPayments: Array.isArray(
-            parsed.monthlyRecurringPayments
-          )
-            ? parsed.monthlyRecurringPayments
-            : [],
-          groceries: Array.isArray(parsed.groceries) ? parsed.groceries : [],
-          // Single-item purchase quotas have been removed. Now, budgets control overall spending rather than item counts.
-          // As a result, carry-over counts for purchases are no longer tracked or persisted in the data structure.
-          groceryBudgetWeekly: parsed.groceryBudgetWeekly ?? 1000,
-          groceryBudgetMonthly: parsed.groceryBudgetMonthly ?? 4000,
-          groceryBudgetBiYearly: parsed.groceryBudgetBiYearly ?? 20000,
-          groceryBudgetWeeklyCarry: parsed.groceryBudgetWeeklyCarry ?? 0,
-          groceryBudgetMonthlyCarry: parsed.groceryBudgetMonthlyCarry ?? 0,
-          groceryBudgetBiYearlyCarry: parsed.groceryBudgetBiYearlyCarry ?? 0,
-          groceryBudgetWeeklyCarryBaseline:
-            parsed.groceryBudgetWeeklyCarryBaseline ??
-            parsed.groceryBudgetWeeklyCarry ??
-            0,
-          groceryBudgetMonthlyCarryBaseline:
-            parsed.groceryBudgetMonthlyCarryBaseline ??
-            parsed.groceryBudgetMonthlyCarry ??
-            0,
-          groceryBudgetBiYearlyCarryBaseline:
-            parsed.groceryBudgetBiYearlyCarryBaseline ??
-            parsed.groceryBudgetBiYearlyCarry ??
-            0,
-          // Start date for budgeting periods (YYYY-MM-DD); defaults to null to use current date on first run
-          groceryBudgetStartDate: parsed.groceryBudgetStartDate || null,
-          // Preserve additional persisted properties like backupDirName if present in saved data
-          backupDirName: parsed.backupDirName || null,
-          lastBackupAt: parsed.lastBackupAt || null,
-          lastBackupFile: parsed.lastBackupFile || null,
-          lastBackupSnapshotAt: parsed.lastBackupSnapshotAt || null,
-          lastBackupVerifiedAt: parsed.lastBackupVerifiedAt || null,
-          backupRevision:
-            typeof parsed.backupRevision === 'number'
-              ? parsed.backupRevision
-              : 0,
-          updatedAt: parsed.updatedAt || null,
-          timerPresets: normalizeTimerPresets(parsed.timerPresets),
-          entryBillingViews: normalizeBillingViews(parsed.entryBillingViews),
-          usagePreferences: normalizeUsagePreferences(parsed.usagePreferences),
-          reminderSettings: normalizeReminderSettings(parsed.reminderSettings),
-          codexIntegration: normalizeCodexIntegration(parsed.codexIntegration),
-          claudeIntegration: normalizeClaudeIntegration(
-            parsed.claudeIntegration
-          ),
-          antigravityIntegration: normalizeAntigravityIntegration(
-            parsed.antigravityIntegration
-          ),
-          focusBlockerSites: normalizeFocusBlockedSites(
-            parsed.focusBlockerSites,
-            DEFAULT_FOCUS_BLOCKED_WEBSITES
-          ),
-          fitness: applyFitnessDefaults(parsed.fitness),
-          wealthSchemaVersion: parsed.wealthSchemaVersion,
-          wealthAccounts: parsed.wealthAccounts,
-          wealthHistory: parsed.wealthHistory,
-          wealthGoal: parsed.wealthGoal,
-          wealthSettings: parsed.wealthSettings
-        },
-        { now: new Date() }
-      );
-    } catch (err) {
-      if (raw.startsWith('timekeeper-lz1:')) throw err;
-      return normalizeFinanceData(
-        {
-          projects: [],
-          entries: [],
-          todos: [],
-          workouts: makeDefaultWorkouts(),
-          monthlyRecurringPayments: [],
-          groceries: [],
-          groceryBudgetWeekly: 1000,
-          groceryBudgetMonthly: 4000,
-          groceryBudgetBiYearly: 20000,
-          groceryBudgetWeeklyCarry: 0,
-          groceryBudgetMonthlyCarry: 0,
-          groceryBudgetBiYearlyCarry: 0,
-          groceryBudgetWeeklyCarryBaseline: 0,
-          groceryBudgetMonthlyCarryBaseline: 0,
-          groceryBudgetBiYearlyCarryBaseline: 0,
-          groceryBudgetStartDate: null,
-          backupDirName: null,
-          lastBackupAt: null,
-          lastBackupFile: null,
-          lastBackupSnapshotAt: null,
-          lastBackupVerifiedAt: null,
-          backupRevision: 0,
-          updatedAt: null,
-          timerPresets: [],
-          entryBillingViews: [],
-          usagePreferences: normalizeUsagePreferences(),
-          reminderSettings: normalizeReminderSettings(),
-          codexIntegration: makeDefaultCodexIntegration(),
-          claudeIntegration: normalizeClaudeIntegration(),
-          antigravityIntegration: normalizeAntigravityIntegration(),
-          focusBlockerSites: [...DEFAULT_FOCUS_BLOCKED_WEBSITES],
-          fitness: makeDefaultFitness(),
-          wealthSchemaVersion: 3,
-          wealthAccounts: [],
-          wealthHistory: [],
-          wealthGoal: makeDefaultWealthGoal(),
-          wealthSettings: { staleAfterDays: 45, remindersEnabled: true }
-        },
-        { now: new Date() }
-      );
-    }
+    return normalizeFinanceData(
+      {
+        ...parsed,
+        projects: Array.isArray(parsed.projects)
+          ? parsed.projects.map(normalizeProjectData)
+          : [],
+        entries: Array.isArray(parsed.entries)
+          ? parsed.entries.map((entry) => normalizeEntryTiming(entry))
+          : [],
+        todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+        workouts: applyWorkoutDefaults(
+          parsed.workouts || migrateLegacyTodosToWorkouts(parsed.todos)
+        ),
+        monthlyRecurringPayments: Array.isArray(parsed.monthlyRecurringPayments)
+          ? parsed.monthlyRecurringPayments
+          : [],
+        groceries: Array.isArray(parsed.groceries) ? parsed.groceries : [],
+        // Single-item purchase quotas have been removed. Now, budgets control overall spending rather than item counts.
+        // As a result, carry-over counts for purchases are no longer tracked or persisted in the data structure.
+        groceryBudgetWeekly: parsed.groceryBudgetWeekly ?? 1000,
+        groceryBudgetMonthly: parsed.groceryBudgetMonthly ?? 4000,
+        groceryBudgetBiYearly: parsed.groceryBudgetBiYearly ?? 20000,
+        groceryBudgetWeeklyCarry: parsed.groceryBudgetWeeklyCarry ?? 0,
+        groceryBudgetMonthlyCarry: parsed.groceryBudgetMonthlyCarry ?? 0,
+        groceryBudgetBiYearlyCarry: parsed.groceryBudgetBiYearlyCarry ?? 0,
+        groceryBudgetWeeklyCarryBaseline:
+          parsed.groceryBudgetWeeklyCarryBaseline ??
+          parsed.groceryBudgetWeeklyCarry ??
+          0,
+        groceryBudgetMonthlyCarryBaseline:
+          parsed.groceryBudgetMonthlyCarryBaseline ??
+          parsed.groceryBudgetMonthlyCarry ??
+          0,
+        groceryBudgetBiYearlyCarryBaseline:
+          parsed.groceryBudgetBiYearlyCarryBaseline ??
+          parsed.groceryBudgetBiYearlyCarry ??
+          0,
+        // Start date for budgeting periods (YYYY-MM-DD); defaults to null to use current date on first run
+        groceryBudgetStartDate: parsed.groceryBudgetStartDate || null,
+        // Preserve additional persisted properties like backupDirName if present in saved data
+        backupDirName: parsed.backupDirName || null,
+        lastBackupAt: parsed.lastBackupAt || null,
+        lastBackupFile: parsed.lastBackupFile || null,
+        lastBackupSnapshotAt: parsed.lastBackupSnapshotAt || null,
+        lastBackupVerifiedAt: parsed.lastBackupVerifiedAt || null,
+        backupRevision:
+          typeof parsed.backupRevision === 'number' ? parsed.backupRevision : 0,
+        updatedAt: parsed.updatedAt || null,
+        timerPresets: normalizeTimerPresets(parsed.timerPresets),
+        entryBillingViews: normalizeBillingViews(parsed.entryBillingViews),
+        usagePreferences: normalizeUsagePreferences(parsed.usagePreferences),
+        reminderSettings: normalizeReminderSettings(parsed.reminderSettings),
+        codexIntegration: normalizeCodexIntegration(parsed.codexIntegration),
+        claudeIntegration: normalizeClaudeIntegration(parsed.claudeIntegration),
+        antigravityIntegration: normalizeAntigravityIntegration(
+          parsed.antigravityIntegration
+        ),
+        focusBlockerSites: normalizeFocusBlockedSites(
+          parsed.focusBlockerSites,
+          DEFAULT_FOCUS_BLOCKED_WEBSITES
+        ),
+        fitness: applyFitnessDefaults(parsed.fitness),
+        wealthSchemaVersion: parsed.wealthSchemaVersion,
+        wealthAccounts: parsed.wealthAccounts,
+        wealthHistory: parsed.wealthHistory,
+        wealthGoal: parsed.wealthGoal,
+        wealthSettings: parsed.wealthSettings
+      },
+      { now: new Date() }
+    );
   }
-  function persistDataToLocalStorage() {
-    renderStatsCache = null;
-    localAuditCache = null;
-    timerShortcutGroupsCache = null;
-    try {
-      data = profileSession.save(data);
-    } catch (error) {
-      if (error.name === 'ProfileConflictError') {
-        showToast(error.message);
-        queueMicrotask(() => reloadSharedProfile(true));
-      }
-      throw error;
-    }
+  async function persistProfileData(options) {
+    renderStatsCache = localAuditCache = timerShortcutGroupsCache = null;
+    const merged = await profileSession.save(data, options);
+    if (merged) replaceSharedProfile(merged);
   }
-  function saveData() {
-    const previousUpdatedAt = data.updatedAt;
-    const previousBackupRevision = data.backupRevision;
+
+  function saveData({ wait = false, requireCurrent = false } = {}) {
     data.updatedAt = new Date().toISOString();
     data.backupRevision = (Number(data.backupRevision) || 0) + 1;
-    try {
-      persistDataToLocalStorage();
-    } catch (error) {
-      data.updatedAt = previousUpdatedAt;
-      data.backupRevision = previousBackupRevision;
-      throw error;
-    }
-    // Mark data as needing backup
-    needsBackup = true;
-    scheduleBackupSoon();
-    scheduleCodexRemoteContextPublish();
-    renderMobileSyncStatus();
+    const commit = persistProfileData({ requireCurrent }).then(() => {
+      needsBackup = true;
+      scheduleBackupSoon();
+      scheduleCodexRemoteContextPublish();
+      renderMobileSyncStatus();
+    });
+    return wait ? commit : commit.catch(reportProfileSaveFailure);
+  }
+
+  async function reportProfileSaveFailure(error) {
+    await reloadSharedProfile(true);
+    showToast(
+      error?.message || 'Changes could not be saved. Please try again.'
+    );
   }
 
   function runCodexPolicyMigration({ persist = true } = {}) {
@@ -2907,21 +2845,23 @@ import {
     renderMobileUndoTray();
   }
 
-  function restoreDataSnapshot(snapshot) {
-    if (profileSession.changed()) reloadSharedProfile(true);
+  async function restoreDataSnapshot(snapshot) {
     if (undoGenerations.get(snapshot) !== profileSession.generation) {
       showToast('Another tab changed this profile. This undo has expired.');
       return false;
     }
-    const previous = data;
+    const revision = data.backupRevision;
     data = cloneData(snapshot);
-    data.backupRevision = previous.backupRevision;
+    data.backupRevision = revision;
     try {
-      saveData();
+      await saveData({ wait: true, requireCurrent: true });
     } catch (error) {
-      data = previous;
-      if (error.name !== 'ProfileConflictError')
-        showToast('Undo could not be saved. Please try again.');
+      await reloadSharedProfile(true);
+      showToast(
+        error.name === 'ProfileConflictError'
+          ? error.message
+          : 'Undo could not be saved. Please try again.'
+      );
       return false;
     }
     wealthProjectionNotice = null;
@@ -3000,9 +2940,9 @@ import {
     undoBtn.type = 'button';
     undoBtn.className = 'btn secondary';
     undoBtn.textContent = 'Undo';
-    undoBtn.addEventListener('click', () => {
+    undoBtn.addEventListener('click', async () => {
       clearMobileUndoTrayTimer();
-      if (!restoreDataSnapshot(latest.snapshot)) return;
+      if (!(await restoreDataSnapshot(latest.snapshot))) return;
       mobileActionHistory.shift();
       renderMobileUndoTray();
       if (!isMobileViewport()) showToast('Undo applied.');
@@ -3038,9 +2978,9 @@ import {
         undo.type = 'button';
         undo.className = 'btn secondary';
         undo.textContent = 'Undo';
-        undo.addEventListener('click', () => {
+        undo.addEventListener('click', async () => {
           sheet.close();
-          if (!restoreDataSnapshot(item.snapshot)) return;
+          if (!(await restoreDataSnapshot(item.snapshot))) return;
           const index = mobileActionHistory.findIndex(
             (candidate) => candidate.id === item.id
           );
@@ -3065,8 +3005,8 @@ import {
     if (isMobileViewport()) return;
     showToast(message, {
       actionLabel: 'Undo',
-      onAction: () => {
-        if (!restoreDataSnapshot(snapshot)) return;
+      onAction: async () => {
+        if (!(await restoreDataSnapshot(snapshot))) return;
         renderMobileUndoTray();
         showToast('Undo applied.');
       }
@@ -3571,8 +3511,7 @@ import {
     apiUrl: ''
   };
   let { initial: data, session: profileSession } = await openProfileSession(
-    'timekeeperDataPro',
-    loadData,
+    normalizeProfile,
     showToast,
     (edits, clear) =>
       showToast(
@@ -3586,7 +3525,7 @@ import {
         }
       )
   );
-  function reloadSharedProfile(force = false) {
+  async function reloadSharedProfile(force = false) {
     // Dialogs may hold a reference to the record being edited. Rebase those
     // changes at save time, allowing the user to finish the open form.
     if (
@@ -3595,8 +3534,17 @@ import {
         document.activeElement?.matches('input, select, textarea'))
     )
       return;
-    const current = profileSession.refresh(force);
-    if (!current) return;
+    try {
+      const current = await profileSession.refresh(force);
+      if (current) replaceSharedProfile(current);
+    } catch (error) {
+      showToast(
+        error?.message || 'TimeKeeper could not read the saved profile.'
+      );
+    }
+  }
+
+  function replaceSharedProfile(current) {
     data = current;
     renderStatsCache = localAuditCache = timerShortcutGroupsCache = null;
     mobileActionHistory.length = 0;
@@ -3919,7 +3867,7 @@ import {
         if (handle.name && data.backupDirName !== handle.name) {
           data.backupDirName = handle.name;
           try {
-            persistDataToLocalStorage();
+            await persistProfileData();
           } catch (err) {
             // Ignore storage write errors; UI will still reflect the folder name.
           }
@@ -4838,7 +4786,7 @@ import {
     return result.removed.length;
   }
 
-  function importCodexInboxPayloads(payloads = []) {
+  async function importCodexInboxPayloads(payloads = []) {
     const config = getCodexIntegrationConfig();
     const importedIds = getCodexExistingExternalIds(config);
     const windowStart = getCodexImportWindowStart();
@@ -5113,10 +5061,10 @@ import {
       updated
     };
     if (imported > 0 || reconciled > 0 || updated > 0) {
-      saveData();
+      await saveData({ wait: true });
       refreshAllViews();
     } else {
-      persistDataToLocalStorage();
+      await persistProfileData();
       updateDashboard();
       updateCodexIntegrationPanel();
       updateCodexPage();
@@ -5204,8 +5152,8 @@ import {
     updateCodexIntegrationPanel();
     updateCodexPage();
     codexImportPromise = fetchCodexInboxPayloads()
-      .then(({ payloads, errors }) => {
-        const result = importCodexInboxPayloads(payloads);
+      .then(async ({ payloads, errors }) => {
+        const result = await importCodexInboxPayloads(payloads);
         if (errors.length) {
           codexImportRuntimeStatus.warning = `Skipped ${errors.length} inbox file${errors.length === 1 ? '' : 's'}: ${errors.join('; ')}`;
         }
@@ -5264,7 +5212,7 @@ import {
     updateCodexIntegrationPanel();
   }
 
-  function applyAgentInboxPayloads(bridge, config, payloads) {
+  async function applyAgentInboxPayloads(bridge, config, payloads) {
     const now = new Date();
     const activeProjectIds = new Set(
       getCodexTrackedProjects().map((project) => project.projectId)
@@ -5297,10 +5245,10 @@ import {
       skipped: result.skipped
     };
     if (result.imported || result.updated || result.reconciled) {
-      saveData();
+      await saveData({ wait: true });
       refreshAllViews();
     } else {
-      persistDataToLocalStorage();
+      await persistProfileData();
     }
     return result;
   }
@@ -5318,9 +5266,9 @@ import {
       data.codexIntegration.branch === branch;
     bridge.error = '';
     bridge.promise = fetchCodexInboxPayloads(config.inboxPath)
-      .then(({ payloads, errors }) => {
+      .then(async ({ payloads, errors }) => {
         if (!isCurrentTarget()) return;
-        const result = applyAgentInboxPayloads(
+        const result = await applyAgentInboxPayloads(
           bridge,
           data[bridge.configKey],
           payloads
@@ -5844,17 +5792,16 @@ import {
     return badge;
   }
 
+  let storedDataSizeCache;
   function getStoredDataSizeLabel() {
-    try {
-      const raw = localStorage.getItem('timekeeperDataPro') || '';
-      if (!raw) return 'empty';
-      const journal = localStorage.getItem('timekeeperDataPro:journal') || '';
-      const bytes = new Blob([raw, journal]).size;
-      if (bytes < 1024) return `${bytes} B`;
-      return `${(bytes / 1024).toFixed(1)} KB`;
-    } catch {
-      return 'unknown size';
+    const raw = profileSession.savedRaw;
+    if (storedDataSizeCache?.raw !== raw) {
+      storedDataSizeCache = { raw, bytes: new Blob([raw]).size };
     }
+    const { bytes } = storedDataSizeCache;
+    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return bytes + ' B';
   }
 
   function getAppHealthItems() {
@@ -10086,9 +10033,12 @@ import {
     };
   }
 
-  async function detectBackupConflict(directoryHandle = backupDirHandle) {
+  async function detectBackupConflict(
+    directoryHandle = backupDirHandle,
+    profile = data
+  ) {
     const summary = await readLatestBackupSummary(directoryHandle);
-    return getNewerBackupConflict(summary);
+    return getNewerBackupConflict(summary, profile);
   }
 
   const BACKUP_CONFLICT_WARNING_PREFIX = 'Backup folder has newer data';
@@ -10299,7 +10249,7 @@ import {
     );
   }
 
-  function buildBackupManifest(snapshotFileName, timestampIso) {
+  function buildBackupManifest(snapshotFileName, timestampIso, profile) {
     return {
       app: 'TimeKeeper',
       schemaVersion: 2,
@@ -10307,10 +10257,10 @@ import {
       snapshotDirectory: BACKUP_SNAPSHOT_DIR,
       latestSnapshotFile: snapshotFileName,
       writtenAt: timestampIso,
-      dataUpdatedAt: data.updatedAt || null,
-      backupRevision: Number(data.backupRevision) || 0,
-      projects: Array.isArray(data.projects) ? data.projects.length : 0,
-      entries: Array.isArray(data.entries) ? data.entries.length : 0
+      dataUpdatedAt: profile.updatedAt || null,
+      backupRevision: Number(profile.backupRevision) || 0,
+      projects: profile.projects.length,
+      entries: profile.entries.length
     };
   }
 
@@ -10408,7 +10358,7 @@ import {
       assertBackupPayloadMatchesCurrent(snapshot, manifest.latestSnapshotFile);
 
       data.lastBackupVerifiedAt = new Date().toISOString();
-      persistDataToLocalStorage();
+      await persistProfileData();
       backupWarningMessage = '';
       updateAutoSyncStatus();
       showToast('Backup verified successfully.');
@@ -10475,7 +10425,10 @@ import {
           disableAutoSyncWithWarning(message);
           return false;
         }
-        const conflict = force ? null : await detectBackupConflict();
+        const savedProfile = await readSavedProfile();
+        const conflict = force
+          ? null
+          : await detectBackupConflict(backupDirHandle, savedProfile);
         if (conflict) {
           if (promptOnConflict) {
             const ok = await requestConfirm({
@@ -10503,14 +10456,17 @@ import {
         const backupTime = new Date();
         const backupTimeIso = backupTime.toISOString();
         const snapshotFileName = makeBackupSnapshotName(backupTime);
-        data.lastBackupAt = backupTimeIso;
-        data.lastBackupFile = BACKUP_LATEST_FILENAME;
-        data.lastBackupSnapshotAt = backupTimeIso;
+        const backupFields = {
+          lastBackupAt: backupTimeIso,
+          lastBackupFile: BACKUP_LATEST_FILENAME,
+          lastBackupSnapshotAt: backupTimeIso
+        };
+        Object.assign(savedProfile, backupFields);
         const snapshotDirHandle = await backupDirHandle.getDirectoryHandle(
           BACKUP_SNAPSHOT_DIR,
           { create: true }
         );
-        const backupJson = JSON.stringify(data, null, 2);
+        const backupJson = JSON.stringify(savedProfile, null, 2);
         await writeTextFile(
           backupDirHandle,
           BACKUP_LATEST_FILENAME,
@@ -10521,14 +10477,16 @@ import {
           backupDirHandle,
           BACKUP_MANIFEST_FILENAME,
           JSON.stringify(
-            buildBackupManifest(snapshotFileName, backupTimeIso),
+            buildBackupManifest(snapshotFileName, backupTimeIso, savedProfile),
             null,
             2
           )
         );
         await pruneBackupSnapshots(snapshotDirHandle);
-        persistDataToLocalStorage();
-        needsBackup = false;
+        Object.assign(data, backupFields);
+        await persistProfileData();
+        needsBackup = data.backupRevision !== savedProfile.backupRevision;
+        if (needsBackup) scheduleBackupSoon();
         setBackupConflict(null);
         backupWarningMessage = '';
         updateAutoSyncStatus();
@@ -10575,7 +10533,7 @@ import {
       data.backupDirName = dirHandle.name || null;
       const conflict = await detectBackupConflict(dirHandle);
       if (conflict) {
-        persistDataToLocalStorage();
+        await persistProfileData();
         setBackupConflict(conflict);
         if (activateSync) {
           autoSyncEnabled = false;
@@ -10588,7 +10546,7 @@ import {
         return false;
       }
       setBackupConflict(null);
-      saveData();
+      await saveData({ wait: true });
       if (activateSync) {
         autoSyncEnabled = true;
         localStorage.setItem('autoSyncEnabledPro', 'true');
@@ -11678,7 +11636,7 @@ import {
     });
     sheet.body.appendChild(quickGrid);
 
-    sheet.addAction('Save changes', 'primary', () => {
+    sheet.addAction('Save changes', 'primary', async () => {
       const parsedStart = parseDateTimeInput(startInput.value);
       if (!parsedStart) {
         showToast('Enter a valid start time.');
@@ -11712,7 +11670,7 @@ import {
       entry.focusFactor = selectedFactor;
       entry.manualFactor = selectedFactor;
       rebalanceActiveRunningFactors(now);
-      saveData();
+      if (!(await saveTimerChange())) return;
       refreshAllViews();
       offerUndo('Timer updated.', snapshot);
       sheet.close();
@@ -16710,7 +16668,7 @@ import {
     return select;
   }
 
-  function adjustRunningTimerElapsed(entryId, actualSeconds) {
+  async function adjustRunningTimerElapsed(entryId, actualSeconds) {
     const entry = data.entries.find((e) => e.id === entryId && e.isRunning);
     if (!entry || !Number.isFinite(actualSeconds) || actualSeconds === 0) {
       return;
@@ -16727,7 +16685,7 @@ import {
       0,
       (Number(entry.elapsedSeconds) || 0) + actualSeconds
     );
-    saveData();
+    if (!(await saveTimerChange())) return;
     updateTimerSection();
     provideHaptic('beep');
   }
@@ -17218,31 +17176,31 @@ import {
     card.classList.toggle('warm', Boolean(running));
   }
 
-  function pauseTimer(entryId) {
+  async function pauseTimer(entryId) {
     const entry = data.entries.find((e) => e.id === entryId && e.isRunning);
     if (!entry || isTimerPaused(entry)) return;
     const now = new Date();
     accumulateRunningEntry(entry, now, getRunningEntries().length);
     entry.pausedAt = now.toISOString();
     rebalanceActiveRunningFactors(now);
-    saveData();
+    if (!(await saveTimerChange())) return;
     updateTimerSection();
     updateFocusBlocker();
   }
 
-  function resumeTimer(entryId) {
+  async function resumeTimer(entryId) {
     const entry = data.entries.find((e) => e.id === entryId && e.isRunning);
     if (!entry || !isTimerPaused(entry)) return;
     const now = new Date();
     delete entry.pausedAt;
     entry.lastUpdateTime = now.toISOString();
     rebalanceActiveRunningFactors(now);
-    saveData();
+    if (!(await saveTimerChange())) return;
     updateTimerSection();
     updateFocusBlocker();
   }
 
-  function switchRunningTimerProject(entryId, projectId) {
+  async function switchRunningTimerProject(entryId, projectId) {
     const entry = data.entries.find((e) => e.id === entryId && e.isRunning);
     if (!entry || !projectId) return;
     if (
@@ -17260,7 +17218,7 @@ import {
     accumulateRunningEntry(entry, now, getRunningEntries().length);
     entry.projectId = projectId;
     entry.lastUpdateTime = now.toISOString();
-    saveData();
+    if (!(await saveTimerChange())) return;
     refreshAllViews();
     offerUndo('Timer moved to another project.', snapshot);
   }
@@ -17352,13 +17310,13 @@ import {
           ? savedElapsedSeconds
           : Math.max(0, (now - parsedStart) / 1000);
     }
-    saveData();
+    if (!(await saveTimerChange())) return;
     refreshAllViews();
     offerUndo('Timer updated.', snapshot);
   }
 
   // Stop a single running timer by id
-  function stopSingleTimer(entryId) {
+  async function stopSingleTimer(entryId) {
     const toStop = data.entries.find((e) => e.id === entryId && e.isRunning);
     // Provide tactile feedback when stopping a timer
     provideHaptic('long');
@@ -17393,13 +17351,7 @@ import {
       e.lastUpdateTime = now.toISOString();
     });
     // Persist and refresh
-    try {
-      saveData();
-    } catch (error) {
-      data = snapshot;
-      showTimerSaveError(error);
-      return;
-    }
+    if (!(await saveTimerChange())) return;
     updateTimerSection({ quick: true });
     updateTodayTimerCardFast();
     scheduleTimerActionRefresh();
@@ -17417,15 +17369,23 @@ import {
   // Chart instances for weekly and monthly scatter plots
   let weeklyScatterChart = null;
   let monthlyScatterChart = null;
-  function showTimerSaveError(error) {
-    if (error?.name === 'ProfileConflictError') return;
-    showToast(
-      error?.name === 'QuotaExceededError'
-        ? 'Timer could not be saved: browser storage is full. Your previous data is safe.'
-        : 'Timer could not be saved. Please try again.'
-    );
+  async function saveTimerChange() {
+    try {
+      await saveData({ wait: true });
+      return true;
+    } catch (error) {
+      await reloadSharedProfile(true);
+      showToast(
+        error?.name === 'ProfileConflictError'
+          ? error.message
+          : error?.name === 'QuotaExceededError'
+            ? 'Timer could not be saved. Device storage is full. Your previous data is safe.'
+            : 'Timer could not be saved. Please try again.'
+      );
+      return false;
+    }
   }
-  function startProjectTimer(
+  async function startProjectTimer(
     projectId,
     {
       description = '',
@@ -17456,9 +17416,6 @@ import {
 
     // Provide tactile feedback when starting a timer
     provideHaptic('long');
-    // Only running entries can change before this action's durable save.
-    const previousEntryCount = data.entries.length;
-    const runningSnapshots = runningEntries.map((entry) => ({ ...entry }));
     const now = new Date();
     const newEntryFactor = normalizeFocusFactor(overrideFactor);
     // Update all existing running entries without mutating their explicit focus.
@@ -17484,20 +17441,7 @@ import {
       manualFactor: newEntryFactor
     };
     data.entries.push(newEntry);
-    try {
-      saveData();
-    } catch (error) {
-      data.entries.length = previousEntryCount;
-      runningEntries.forEach((entry, index) => {
-        const previous = runningSnapshots[index];
-        Object.keys(entry).forEach((key) => {
-          if (!Object.hasOwn(previous, key)) delete entry[key];
-        });
-        Object.assign(entry, previous);
-      });
-      showTimerSaveError(error);
-      return false;
-    }
+    if (!(await saveTimerChange())) return false;
     if (resetStartControls) {
       // Reset initial input and focus factor selection
       document.getElementById('timerDescriptionPro').value = '';
@@ -17539,7 +17483,7 @@ import {
   });
 
   // Stop all running timers at once, updating their weighted durations consistently
-  function stopAllTimers() {
+  async function stopAllTimers() {
     const runningList = getRunningEntries();
     if (runningList.length === 0) return;
     const snapshot = cloneData();
@@ -17573,13 +17517,7 @@ import {
       delete e.factor;
       delete e.pausedAt;
     });
-    try {
-      saveData();
-    } catch (error) {
-      data = snapshot;
-      showTimerSaveError(error);
-      return;
-    }
+    if (!(await saveTimerChange())) return;
     updateTimerSection({ quick: true });
     updateTodayTimerCardFast();
     scheduleTimerActionRefresh();
@@ -21308,7 +21246,7 @@ import {
   }
 
   // Export / Import
-  function applyImportedData(imported) {
+  async function applyImportedData(imported) {
     if (
       !imported ||
       !Array.isArray(imported.projects) ||
@@ -21354,16 +21292,14 @@ import {
       delete entry.factor;
     });
     updateEntryGroupingToggleLabel();
-    let colorChanged = false;
-    data.projects.forEach((p) => {
-      if (!p.color) {
-        p.color = getUniqueColor();
-        colorChanged = true;
-      }
+    data.projects.forEach((project) => {
+      if (!project.color) project.color = getUniqueColor();
     });
-    saveData();
-    if (colorChanged) {
-      persistDataToLocalStorage();
+    try {
+      await saveData({ wait: true });
+    } catch (error) {
+      await reloadSharedProfile(true);
+      throw error;
     }
     refreshAllViews();
     scheduleAgentInboxImports();
@@ -21397,7 +21333,7 @@ import {
       if (!ok) return false;
       const snapshot = cloneData();
       setBackupConflict(null);
-      applyImportedData(imported);
+      await applyImportedData(imported);
       offerUndo('Latest backup restored.', snapshot);
       await refreshBackupSnapshots({ quiet: true });
       return true;
@@ -21445,7 +21381,7 @@ import {
       if (!ok) return false;
       const snapshot = cloneData();
       setBackupConflict(null);
-      applyImportedData(imported);
+      await applyImportedData(imported);
       offerUndo('Backup snapshot restored.', snapshot);
       await refreshBackupSnapshots({ quiet: true });
       return true;
@@ -21712,7 +21648,7 @@ import {
       try {
         const imported = JSON.parse(text);
         const snapshot = cloneData();
-        applyImportedData(imported);
+        await applyImportedData(imported);
         offerUndo('Data imported successfully.', snapshot);
       } catch (err) {
         showToast('Failed to import: ' + err.message);
@@ -21873,7 +21809,7 @@ import {
       updatePwaStatusPanel();
     });
     navigator.serviceWorker
-      .register('./service-worker.js?v=75')
+      .register('./service-worker.js?v=76')
       .then((registration) => {
         pendingServiceWorkerRegistration = registration;
         if (registration.waiting) updatePwaStatusPanel();

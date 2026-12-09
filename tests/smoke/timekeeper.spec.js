@@ -1,4 +1,4 @@
-const { expect, test } = require('./fixtures');
+const { expect, test, readProfile, failProfileWrites } = require('./fixtures');
 const { readFile } = require('node:fs/promises');
 
 /** @typedef {Window & { __timekeeperFinanceXssFired?: boolean }} FinanceSmokeWindow */
@@ -349,8 +349,8 @@ test('dashboard app health can repair local data integrity issues', async ({
     .getByRole('button', { name: 'Repair Data' })
     .click();
 
-  const repaired = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const repaired = await page.evaluate(async () => {
+    const saved = await Reflect.get(window, 'readTestProfile')();
     const entryIds = saved.entries.map((entry) => entry.id);
     const projectIds = saved.projects.map((project) => project.id);
     return {
@@ -555,8 +555,8 @@ test('timer descriptions pause resume and edit controls are usable', async ({
   );
   await expect
     .poll(() =>
-      page.evaluate(() => {
-        const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      page.evaluate(async () => {
+        const saved = await Reflect.get(window, 'readTestProfile')();
         const entry = saved.entries.find(
           (candidate) => candidate.description === 'Planning work'
         );
@@ -657,8 +657,8 @@ test('manual entries can use start end times and focus factor', async ({
   await expect(row).toContainText('50%');
   await expect(row).toContainText('100.0 kr');
 
-  const saved = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const saved = await page.evaluate(async () => {
+    const data = await Reflect.get(window, 'readTestProfile')();
     return data.entries.find(
       (entry) => entry.description === 'Ranged agent work'
     );
@@ -724,8 +724,8 @@ test('entries preserve active elapsed time and group Codex records by project-da
     .filter({ hasText: 'First Codex record' });
   await expect(firstRow).toContainText('24m 0s eff / 1h 0m 0s active');
 
-  const saved = await page.evaluate(() => {
-    const stored = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const saved = await page.evaluate(async () => {
+    const stored = await Reflect.get(window, 'readTestProfile')();
     return stored.entries.find((entry) => entry.id === 'codex-one');
   });
   expect(saved.duration).toBe(1440);
@@ -813,8 +813,8 @@ test('stopped entries can be fully edited after they are saved', async ({
   await expect(editedRow).toContainText('50%');
   await expect(editedRow).toContainText('200.0 kr');
 
-  const saved = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const saved = await page.evaluate(async () => {
+    const data = await Reflect.get(window, 'readTestProfile')();
     return data.entries.find((entry) => entry.id === 'entry-to-edit');
   });
   expect(saved.projectId).toBe('beta');
@@ -841,8 +841,8 @@ test('stopped entries can be fully edited after they are saved', async ({
       .locator('#entriesTableBodyPro tr')
       .filter({ hasText: 'Edited agent work B' })
   ).toContainText('30m 0s');
-  const splitEntries = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const splitEntries = await page.evaluate(async () => {
+    const data = await Reflect.get(window, 'readTestProfile')();
     return data.entries
       .filter((entry) => entry.description.startsWith('Edited agent work '))
       .map((entry) => ({
@@ -887,8 +887,8 @@ test('stopped entries can be fully edited after they are saved', async ({
       .locator('#entriesTableBodyPro tr')
       .filter({ hasText: 'Edited agent work B' })
   ).toHaveCount(2);
-  const duplicatedEntries = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const duplicatedEntries = await page.evaluate(async () => {
+    const data = await Reflect.get(window, 'readTestProfile')();
     return data.entries
       .filter((entry) => entry.description === 'Edited agent work B')
       .map((entry) => ({
@@ -1314,8 +1314,8 @@ test('QoL quick log saved billing views and reminder controls work', async ({
   await page.locator('#quickLogForm button[type="submit"]').click();
   await expect(page.locator('#entriesTableBodyPro')).toContainText('planning');
 
-  const quickEntry = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const quickEntry = await page.evaluate(async () => {
+    const saved = await Reflect.get(window, 'readTestProfile')();
     return saved.entries.find((entry) => entry.description === 'planning');
   });
   expect(quickEntry.projectId).toBe('alpha');
@@ -1353,8 +1353,8 @@ test('QoL quick log saved billing views and reminder controls work', async ({
   );
   await page.locator('#reminderTimerMinutes').fill('180');
   await page.locator('#reminderTimerMinutes').dispatchEvent('change');
-  const reminderSettings = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const reminderSettings = await page.evaluate(async () => {
+    const saved = await Reflect.get(window, 'readTestProfile')();
     return saved.reminderSettings;
   });
   expect(reminderSettings.staleTimerMinutes).toBe(180);
@@ -1452,8 +1452,8 @@ test('mobile entries use bottom navigation and card rows', async ({ page }) => {
   await mobileRow.getByLabel('Move Project').selectOption('beta');
   await expect
     .poll(() =>
-      page.evaluate(() => {
-        const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      page.evaluate(async () => {
+        const saved = await Reflect.get(window, 'readTestProfile')();
         return saved.entries.find((entry) => entry.id === 'alpha-entry')
           ?.projectId;
       })
@@ -1564,60 +1564,161 @@ test('storage failure during legacy token writes cannot stop app startup', async
     page.getByRole('heading', { name: 'Dashboard', exact: true })
   ).toBeVisible();
   const savedProject = await page.evaluate(
-    () =>
-      JSON.parse(localStorage.getItem('timekeeperDataPro') || '{}')
-        .projects?.[0]
+    async () => (await Reflect.get(window, 'readTestProfile')()).projects?.[0]
   );
   expect(savedProject.name).toBe('Startup Project');
   expect(pageErrors).toEqual([]);
 });
 
-test('mobile timer survives a full profile store by compressing it', async ({
-  page
+test('mobile timer saves with a full legacy store and preserves compressed history', async ({
+  page,
+  context
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await seedLocalStorage(page, {
-    projects: [projectFixture({ id: 'iflai', name: 'IFLAI' })],
-    entries: []
-  });
-  await page.goto('/');
-  await gotoSection(page, 'timer', 'Timer');
-  await page.evaluate(() => {
-    const originalSetItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (key, value) {
-      if (
-        key === 'timekeeperDataPro' &&
-        !String(value).startsWith('timekeeper-lz1:')
-      ) {
-        throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
+  const { persistProfile } =
+    await import('../../src/shared/profile-storage.mjs');
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    removeItem: (key) => values.delete(key),
+    setItem(key, value) {
+      if (key === 'timekeeperDataPro' && !value.startsWith('timekeeper-lz1:')) {
+        throw new DOMException('Full', 'QuotaExceededError');
       }
-      return originalSetItem.call(this, key, value);
-    };
+      values.set(key, value);
+    }
+  };
+  const original = {
+    projects: [projectFixture({ id: 'iflai', name: 'IFLAI' })],
+    entries: [],
+    marker: { retained: true }
+  };
+  persistProfile(storage, 'timekeeperDataPro', original);
+  const historical = entryFixture({
+    id: 'historical',
+    projectId: 'iflai',
+    description: 'From the old journal'
   });
+  persistProfile(storage, 'timekeeperDataPro', {
+    ...original,
+    entries: [historical]
+  });
+  const queuedDescription = 'From a queued legacy edit';
+  values.set(
+    'timekeeperDataPro:pending:prior-edit',
+    JSON.stringify({
+      changes: [
+        {
+          path: ['entries', { id: historical.id }, 'description'],
+          before: historical.description,
+          after: queuedDescription
+        }
+      ],
+      baseRevision: 0,
+      revision: 1,
+      updatedAt: '2026-04-02T10:00:00Z',
+      bump: true
+    })
+  );
+
+  await page.addInitScript(
+    (legacy) => {
+      if (localStorage.getItem('timekeeperDataPro')) return;
+      for (const [key, value] of legacy) localStorage.setItem(key, value);
+      let length = 0;
+      for (let step = 4 * 1024 * 1024; step >= 1; step /= 2) {
+        try {
+          localStorage.setItem('test-padding', 'x'.repeat(length + step));
+          length += step;
+        } catch (error) {
+          if (error.name !== 'QuotaExceededError') throw error;
+        }
+      }
+    },
+    [...values]
+  );
+  await page.goto('/#timer');
+  expect(
+    await page.evaluate(() => {
+      try {
+        localStorage.setItem('test-overflow', 'x');
+        return 'unexpectedly saved';
+      } catch (error) {
+        return error.name;
+      }
+    })
+  ).toBe('QuotaExceededError');
+
   await page.locator('#startTimerBtnPro').click();
   await expect(page.locator('#runningTimerPro')).toContainText('IFLAI');
-  const compressedBase = await page.evaluate(() =>
-    localStorage.getItem('timekeeperDataPro')
-  );
-  expect(compressedBase).toMatch(/^timekeeper-lz1:/);
-  const resumedPage = await page.context().newPage();
-  await resumedPage.goto('/');
-  await gotoSection(resumedPage, 'timer', 'Timer');
-  await expect(resumedPage.locator('#runningTimerPro')).toContainText('IFLAI');
-  await resumedPage
+  const reopened = await context.newPage();
+  await reopened.setViewportSize({ width: 390, height: 844 });
+  await reopened.goto('/#timer');
+  await expect(reopened.locator('#runningTimerPro')).toContainText('IFLAI');
+  await reopened
     .locator('#runningTimerPro')
     .getByRole('button', { name: 'Stop', exact: true })
     .click();
-  await expect(resumedPage.locator('#runningTimerPro')).toBeHidden();
-  const storedAfterStop = await resumedPage.evaluate(() => ({
-    base: localStorage.getItem('timekeeperDataPro'),
-    journal: localStorage.getItem('timekeeperDataPro:journal')
-  }));
-  expect(storedAfterStop.base).toBe(compressedBase);
-  expect(storedAfterStop.journal.length).toBeLessThan(2000);
-  await resumedPage.reload();
-  await gotoSection(resumedPage, 'timer', 'Timer');
-  await expect(resumedPage.locator('#runningTimerPro')).toBeHidden();
+  await expect(reopened.locator('#runningTimerPro')).toBeHidden();
+  await reopened.reload();
+  const saved = await readProfile(reopened);
+  expect(saved).toMatchObject({
+    marker: original.marker,
+    entries: [
+      { id: 'historical', description: queuedDescription },
+      { projectId: 'iflai', isRunning: false }
+    ]
+  });
+  expect(
+    await reopened.evaluate(
+      (keys) => keys.map((key) => [key, localStorage.getItem(key)]),
+      [...values.keys()]
+    )
+  ).toEqual([...values]);
+});
+
+test('mobile timer saves after importing a history larger than Web Storage', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const project = projectFixture({
+    id: 'large-history',
+    name: 'Large history'
+  });
+  const entries = Array.from({ length: 4600 }, (_, index) =>
+    entryFixture({
+      id: 'saved-' + index,
+      projectId: project.id,
+      description:
+        'History record ' + index + ' ' + 'historical note '.repeat(64),
+      startTime: '2021-08-03T09:00:00',
+      endTime: '2021-08-03T10:00:00'
+    })
+  );
+  const buffer = Buffer.from(JSON.stringify({ projects: [project], entries }));
+  expect(buffer.length).toBeGreaterThan(5 * 1024 * 1024);
+  await page.goto('/#importExport');
+  await page.locator('#importInputPro').setInputFiles({
+    name: 'history.json',
+    mimeType: 'application/json',
+    buffer
+  });
+  await expect(page.getByText('Data imported successfully.')).toBeVisible();
+  await gotoSection(page, 'timer', 'Timer');
+  await page.locator('#startTimerBtnPro').click();
+  await expect(page.locator('#runningTimerPro')).toContainText('Large history');
+  await page.reload();
+  await expect(page.locator('#runningTimerPro')).toContainText('Large history');
+  const saved = await readProfile(page);
+  expect(saved.entries).toHaveLength(entries.length + 1);
+  expect(saved.entries.at(-1)).toMatchObject({
+    projectId: project.id,
+    isRunning: true
+  });
+  expect(saved.entries[0]).toMatchObject({
+    id: entries[0].id,
+    description: entries[0].description
+  });
 });
 
 test('mobile timer rolls back when all profile writes fail', async ({
@@ -1630,21 +1731,15 @@ test('mobile timer rolls back when all profile writes fail', async ({
   });
   await page.goto('/');
   await gotoSection(page, 'timer', 'Timer');
-  await page.evaluate(() => {
-    Storage.prototype.setItem = function (key) {
-      if (key === 'timekeeperDataPro') {
-        throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
-      }
-    };
-  });
+  await failProfileWrites(page);
   await page.locator('#startTimerBtnPro').click();
   await expect(page.locator('#runningTimerPro')).toBeHidden();
   await expect(page.locator('.app-toast').last()).toContainText(
-    'browser storage is full'
+    'Device storage is full'
   );
   await page.locator('#startTimerBtnPro').click();
   await expect(page.locator('.app-toast').last()).toContainText(
-    'browser storage is full'
+    'Device storage is full'
   );
   await expect(page.locator('#runningTimerPro')).toBeHidden();
 });
@@ -1672,20 +1767,14 @@ test('mobile Stop keeps a running timer when its save fails', async ({
   await page.goto('/');
   await gotoSection(page, 'timer', 'Timer');
   await expect(page.locator('#runningTimerPro')).toContainText('IFLAI');
-  await page.evaluate(() => {
-    Storage.prototype.setItem = function (key) {
-      if (key === 'timekeeperDataPro') {
-        throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
-      }
-    };
-  });
+  await failProfileWrites(page);
   await page
     .locator('#runningTimerPro')
     .getByRole('button', { name: 'Stop', exact: true })
     .click();
   await expect(page.locator('#runningTimerPro')).toContainText('IFLAI');
   await expect(page.locator('.app-toast').last()).toContainText(
-    'browser storage is full'
+    'Device storage is full'
   );
 });
 
@@ -1715,16 +1804,10 @@ test('mobile Stop All keeps both timers when its save fails', async ({
   await gotoSection(page, 'timer', 'Timer');
   await expect(page.locator('#runningTimerPro')).toContainText('First');
   await expect(page.locator('#runningTimerPro')).toContainText('Second');
-  await page.evaluate(() => {
-    Storage.prototype.setItem = function (key) {
-      if (key === 'timekeeperDataPro') {
-        throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
-      }
-    };
-  });
+  await failProfileWrites(page);
   await page.getByRole('button', { name: 'Stop All Timers' }).click();
   await expect(page.locator('.app-toast').last()).toContainText(
-    'browser storage is full'
+    'Device storage is full'
   );
   await expect(page.locator('#runningTimerPro')).toContainText('First');
   await expect(page.locator('#runningTimerPro')).toContainText('Second');
@@ -1784,10 +1867,12 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain(
     'if (requestUrl.origin !== sw.location.origin) return;'
   );
-  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v75';");
-  expect(serviceWorker).toContain("'./src/main.mjs?v=70'");
+  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v76';");
+  expect(serviceWorker).toContain("'./src/main.mjs?v=71'");
   expect(serviceWorker).toContain("'./src/shared/vendor/chart.umd.js?v=4.6.1'");
   expect(serviceWorker).toContain("'./src/shared/profile-storage.mjs'");
+  expect(serviceWorker).toContain("'./src/shared/profile-database.mjs'");
+  expect(serviceWorker).toContain("'./src/shared/profile-session.mjs?v=2'");
   expect(serviceWorker).toContain(
     "'./src/shared/profile-compression-worker.mjs'"
   );
@@ -1805,17 +1890,17 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain("'./src/features/codex/policy.mjs'");
   expect(serviceWorker).toContain("'./src/features/codex/revaluation.mjs?v=2'");
   expect(serviceWorker).toContain(
-    "url.searchParams.set('timekeeper-update', '75')"
+    "url.searchParams.set('timekeeper-update', '76')"
   );
   expect(serviceWorker).toContain("'./codex-analysis.html'");
   expect(serviceWorker).toContain(
-    "'./src/features/codex/analysis-page.mjs?v=2'"
+    "'./src/features/codex/analysis-page.mjs?v=3'"
   );
   expect(serviceWorker).toContain(
     "'./assets/timekeeper-codex-usage-history.json'"
   );
   const mainSource = await readFile('src/main.mjs', 'utf8');
-  expect(mainSource).toContain(".register('./service-worker.js?v=75')");
+  expect(mainSource).toContain(".register('./service-worker.js?v=76')");
 });
 
 test('Codex deep analysis renders windows, filters, charts, and CSV export', async ({
@@ -2123,9 +2208,9 @@ test('Codex mapping audit exposes unknown paths and saves a repository rule', as
   await page.locator('#match').fill('RiskNav');
   await page.getByRole('button', { name: 'Save Mapping' }).click();
   const mappings = await page.evaluate(
-    () =>
-      JSON.parse(localStorage.getItem('timekeeperDataPro') || '{}')
-        .codexIntegration?.mappings
+    async () =>
+      (await Reflect.get(window, 'readTestProfile')()).codexIntegration
+        ?.mappings
   );
   expect(mappings).toContainEqual({
     matchType: 'repoName',
@@ -2177,9 +2262,9 @@ test('Codex mapping audit saves a stable session rule', async ({ page }) => {
   await page.locator('#backfillDays').fill('90');
   await page.getByRole('button', { name: 'Save Session Mapping' }).click();
   const mappings = await page.evaluate(
-    () =>
-      JSON.parse(localStorage.getItem('timekeeperDataPro') || '{}')
-        .codexIntegration?.sessionMappings
+    async () =>
+      (await Reflect.get(window, 'readTestProfile')()).codexIntegration
+        ?.sessionMappings
   );
   expect(mappings).toContainEqual({
     sessionId: 'scratch-thread',
@@ -2345,8 +2430,8 @@ test('mobile shell exposes Now bar More menu sync status charts and richer quick
   await expect(nowBar).toContainText('200%');
   await expect
     .poll(() =>
-      page.evaluate(() => {
-        const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      page.evaluate(async () => {
+        const saved = await Reflect.get(window, 'readTestProfile')();
         const entry = saved.entries.find(
           (candidate) => candidate.id === 'running-entry'
         );
@@ -2360,16 +2445,16 @@ test('mobile shell exposes Now bar More menu sync status charts and richer quick
       })
     )
     .toEqual({ factor: 2, focusFactor: 2, manualFactor: 2 });
-  const effectiveSecondsAfterFocus = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const effectiveSecondsAfterFocus = await page.evaluate(async () => {
+    const saved = await Reflect.get(window, 'readTestProfile')();
     return saved.entries.find((candidate) => candidate.id === 'running-entry')
       .effectiveSeconds;
   });
   await nowBar.getByRole('button', { name: '+5m' }).click();
   await expect
     .poll(() =>
-      page.evaluate(() => {
-        const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      page.evaluate(async () => {
+        const saved = await Reflect.get(window, 'readTestProfile')();
         return saved.entries.find(
           (candidate) => candidate.id === 'running-entry'
         ).effectiveSeconds;
@@ -2379,8 +2464,8 @@ test('mobile shell exposes Now bar More menu sync status charts and richer quick
   await nowBar.getByRole('button', { name: '-5m' }).click();
   await expect
     .poll(() =>
-      page.evaluate(() => {
-        const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      page.evaluate(async () => {
+        const saved = await Reflect.get(window, 'readTestProfile')();
         return saved.entries.find(
           (candidate) => candidate.id === 'running-entry'
         ).effectiveSeconds;
@@ -3003,9 +3088,7 @@ test('finance overview keeps direct purchases, planning, and history totals sepa
   await page.locator('#financeHistoryClear').click();
   await expect(page.locator('#financeHistoryList')).toContainText('Coffee');
 
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const saved = await readProfile(page);
   const direct = saved.groceries.find((item) => item.name === 'Coffee');
   const planned = saved.groceries.find((item) => item.name === 'Desk lamp');
   expect(direct).toMatchObject({
@@ -3104,9 +3187,7 @@ test('finance spending confirms destructive actions, supports undo, fixed costs,
     page.locator('.app-toast').filter({ hasText: 'Budget settings saved.' })
   ).toBeVisible();
 
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const saved = await readProfile(page);
   expect(saved.finance.budgets.weekly).toMatchObject({
     baseBudget: 777,
     openingCarry: -25
@@ -3174,11 +3255,11 @@ test('finance mobile sheets cover quick purchases, recurring costs, and budget a
   await budgetSheet.getByRole('button', { name: 'Save adjustments' }).click();
   await expect(budgetSheet).toBeHidden();
 
-  const metrics = await page.evaluate(() => ({
+  const metrics = await page.evaluate(async () => ({
     documentScrollWidth: document.documentElement.scrollWidth,
     bodyScrollWidth: document.body.scrollWidth,
     viewportWidth: window.innerWidth,
-    stored: JSON.parse(localStorage.getItem('timekeeperDataPro'))
+    stored: await Reflect.get(window, 'readTestProfile')()
   }));
   expect(
     Math.max(metrics.documentScrollWidth, metrics.bodyScrollWidth)
@@ -3301,9 +3382,7 @@ test('wealth leads with goal status, validates the two goal inputs, and supports
   await expect(
     page.locator('.app-toast').filter({ hasText: 'Wealth goal saved.' })
   ).toBeVisible();
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const saved = await readProfile(page);
   expect(saved.wealthGoal).toMatchObject({
     amount: 250000,
     date: '2027-08-31'
@@ -3448,9 +3527,7 @@ test('wealth supports dated conflicts, account archiving, legacy goal compatibil
   );
   await page.locator('#wealthCsvApplyButton').click();
   await expect(page.locator('#wealthAccountsList')).toContainText('Wallet');
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const saved = await readProfile(page);
   expect(saved.wealthHistory).toHaveLength(2);
   expect(
     saved.wealthHistory.find((row) => row.date === '2026-08-31').amount
@@ -3530,9 +3607,7 @@ test('mobile wealth leads with freshness, supports detailed updates, and avoids 
   await expect(page.locator('#wealthProjectionUpdate')).toContainText(
     'Wealth point added'
   );
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const saved = await readProfile(page);
   expect(saved.wealthHistory).toHaveLength(2);
   expect(saved.wealthHistory.at(-1)).toMatchObject({
     date: '2026-08-31',
@@ -4265,8 +4340,8 @@ test('Claude and Antigravity inboxes import together and remain readable on a ph
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          JSON.parse(localStorage.getItem('timekeeperDataPro')).entries.filter(
+        async () =>
+          (await Reflect.get(window, 'readTestProfile')()).entries.filter(
             (entry) => entry.source === 'claude'
           ).length
       )
@@ -4275,8 +4350,8 @@ test('Claude and Antigravity inboxes import together and remain readable on a ph
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          JSON.parse(localStorage.getItem('timekeeperDataPro')).entries.filter(
+        async () =>
+          (await Reflect.get(window, 'readTestProfile')()).entries.filter(
             (entry) => entry.source === 'antigravity'
           ).length
       )
@@ -4309,16 +4384,14 @@ test('Claude and Antigravity inboxes import together and remain readable on a ph
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          JSON.parse(localStorage.getItem('timekeeperDataPro')).entries.filter(
+        async () =>
+          (await Reflect.get(window, 'readTestProfile')()).entries.filter(
             (entry) => entry.source === 'claude'
           ).length
       )
     )
     .toBe(1);
-  const saved = await page.evaluate(() =>
-    localStorage.getItem('timekeeperDataPro')
-  );
+  const saved = JSON.stringify(await readProfile(page));
   expect(saved).not.toContain('private prompt');
   expect(saved).not.toContain('C:\\Users');
 
@@ -4458,9 +4531,7 @@ test('Antigravity can be enabled, published, and imported once from a phone', as
   ).toBeHidden();
   await page.getByRole('button', { name: 'Refresh' }).click();
   await expect(page.getByRole('button', { name: 'Refresh' })).toBeEnabled();
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const saved = await readProfile(page);
   expect(saved.entries).toEqual([
     expect.objectContaining({
       source: 'antigravity',
@@ -5063,8 +5134,8 @@ test('timer presets can be pinned started and unpinned', async ({ page }) => {
     })
   ).toBeVisible();
   await expect(
-    page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+    page.evaluate(async () => {
+      const data = await Reflect.get(window, 'readTestProfile')();
       return data.timerPresets;
     })
   ).resolves.toHaveLength(1);
@@ -5084,8 +5155,8 @@ test('timer presets can be pinned started and unpinned', async ({ page }) => {
   await page.getByRole('button', { name: 'Stop All Timers' }).click();
   await page.getByRole('button', { name: 'Unpin' }).click();
   await expect(
-    page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+    page.evaluate(async () => {
+      const data = await Reflect.get(window, 'readTestProfile')();
       return data.timerPresets || [];
     })
   ).resolves.toHaveLength(0);
@@ -5273,9 +5344,7 @@ test('GitHub focus bridge publishes paid focus state without exporting the token
     'Focus bridge: published'
   );
   await expect
-    .poll(async () =>
-      page.evaluate(() => localStorage.getItem('timekeeperDataPro') || '')
-    )
+    .poll(async () => readProfile(page).then(JSON.stringify))
     .not.toContain('ghp_test_focus_bridge');
 });
 
@@ -5530,15 +5599,13 @@ test('Codex inbox reconciles delegated entries and recalibrates changed records 
 
   await expect
     .poll(async () =>
-      page.evaluate(() => {
-        const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      page.evaluate(async () => {
+        const data = await Reflect.get(window, 'readTestProfile')();
         return data.entries.length;
       })
     )
     .toBe(3);
-  let data = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  let data = await readProfile(page);
   expect(data.entries).toContainEqual(
     expect.objectContaining({
       id: 'existing-aggregate-entry',
@@ -5654,8 +5721,8 @@ test('Codex inbox reconciles delegated entries and recalibrates changed records 
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          JSON.parse(localStorage.getItem('timekeeperDataPro')).codexIntegration
+        async () =>
+          (await Reflect.get(window, 'readTestProfile')()).codexIntegration
             .lastImportSummary
       )
     )
@@ -5672,15 +5739,13 @@ test('Codex inbox reconciles delegated entries and recalibrates changed records 
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          JSON.parse(localStorage.getItem('timekeeperDataPro')).codexIntegration
+        async () =>
+          (await Reflect.get(window, 'readTestProfile')()).codexIntegration
             .lastImportSummary
       )
     )
     .toMatchObject({ imported: 0, updated: 0 });
-  data = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  data = await readProfile(page);
   expect(data.entries).toHaveLength(3);
   expect(JSON.stringify(data)).not.toContain('codex-too-old-absent');
 
@@ -5783,9 +5848,7 @@ test('migrates persisted Codex entries under policy v7 on app startup', async ({
 
   await page.goto('/');
   await expect
-    .poll(() =>
-      page.evaluate(() => JSON.parse(localStorage.getItem('timekeeperDataPro')))
-    )
+    .poll(() => readProfile(page))
     .toMatchObject({
       codexIntegration: {
         codexPolicyMigration: expect.objectContaining({
@@ -5795,9 +5858,7 @@ test('migrates persisted Codex entries under policy v7 on app startup', async ({
         })
       }
     });
-  const data = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('timekeeperDataPro'))
-  );
+  const data = await readProfile(page);
   const migrated = data.entries.find(
     (entry) => entry.externalId === 'codex-historical-sol'
   );
@@ -6002,9 +6063,7 @@ test('Codex config publish retries after a stale GitHub sha', async ({
     'error'
   );
   await expect
-    .poll(async () =>
-      page.evaluate(() => localStorage.getItem('timekeeperDataPro') || '')
-    )
+    .poll(async () => readProfile(page).then(JSON.stringify))
     .not.toContain('ghp_codex_test');
 });
 
@@ -6104,8 +6163,8 @@ test('focus blocker can edit blocked websites and resend the active block', asyn
     'example.com,music.youtube.com'
   );
   expect(parsed.searchParams.get('replaceDefaultSites')).toBe('1');
-  const savedSites = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const savedSites = await page.evaluate(async () => {
+    const data = await Reflect.get(window, 'readTestProfile')();
     return data.focusBlockerSites;
   });
   expect(savedSites).toEqual(['example.com', 'music.youtube.com']);
@@ -6289,9 +6348,9 @@ test('Codex private context automatically publishes scoped real usage', async ({
     branch: 'main'
   });
 
-  expect(
-    await page.evaluate(() => localStorage.getItem('timekeeperDataPro'))
-  ).not.toContain('private-token');
+  expect(JSON.stringify(await readProfile(page))).not.toContain(
+    'private-token'
+  );
 });
 
 test('Codex context falls back to end-to-end encrypted repository storage', async ({
@@ -6499,9 +6558,9 @@ test('backup snapshots can be listed and restored from the selected folder', asy
   await page.getByRole('button', { name: 'Verify Backup' }).click();
   await expect(page.locator('#backupHealthPanel')).toContainText('Verified');
   await expect(page.locator('#lastBackupStatus')).toContainText('verified');
-  const verification = await page.evaluate(() => {
+  const verification = await page.evaluate(async () => {
     const root = window['__timekeeperBackupRoot'];
-    const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+    const data = await Reflect.get(window, 'readTestProfile')();
     const manifest = JSON.parse(root.files.get('timekeeper-manifest.json'));
     const snapshotDir = root.directories.get('timekeeper-snapshots');
     return {
@@ -6542,7 +6601,7 @@ test('backup snapshots can be listed and restored from the selected folder', asy
     0
   );
   const restoredEntries = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('timekeeperDataPro')).entries
+    async () => (await Reflect.get(window, 'readTestProfile')()).entries
   );
   expect(restoredEntries).toHaveLength(1);
   expect(restoredEntries[0]).toMatchObject(pausedTimer);

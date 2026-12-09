@@ -1,4 +1,4 @@
-const { expect, test } = require('./fixtures');
+const { expect, test, readProfile } = require('./fixtures');
 
 for (const width of [390, 1280]) {
   test(`Claude history corrections survive reload and stale feeds at ${width}px`, async ({
@@ -137,10 +137,7 @@ for (const width of [390, 1280]) {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/#entries');
-    const read = () =>
-      page.evaluate(() =>
-        JSON.parse(localStorage.getItem('timekeeperDataPro'))
-      );
+    const read = () => readProfile(page);
     await expect.poll(async () => (await read()).entries.length).toBe(3);
     let data = await read();
     for (const id of ['keep-current-id', 'keep-historical-id']) {

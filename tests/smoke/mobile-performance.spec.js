@@ -79,7 +79,7 @@ test('mobile long history loads on demand and pages without changing totals or s
   }));
   expect(viewport.contentWidth).toBeLessThanOrEqual(viewport.width + 2);
   const entryCount = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('timekeeperDataPro')).entries.length
+    async () => (await Reflect.get(window, 'readTestProfile')()).entries.length
   );
   expect(entryCount).toBe(250);
 });
@@ -127,8 +127,8 @@ test('mobile timer skips hidden updates and catches up on foreground return', as
     .locator('#mobileNowBar')
     .getByRole('button', { name: 'Stop', exact: true })
     .click();
-  const stoppedSeconds = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+  const stoppedSeconds = await page.evaluate(async () => {
+    const saved = await Reflect.get(window, 'readTestProfile')();
     return saved.entries.at(-1).duration;
   });
   expect(stoppedSeconds).toBe(67);

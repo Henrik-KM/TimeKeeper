@@ -21,9 +21,9 @@ explicitly asks for that architectural change.
 
 - Read the current repo before editing. This app has a lot of behavior in
   `src/main.mjs`, and many surfaces share the same underlying data.
-- Preserve existing browser data. Saved data is stored in `localStorage` under
-  `timekeeperDataPro`; schema changes must be additive and normalized through
-  defaults/migration code.
+- Preserve existing browser data. The profile lives in IndexedDB and migrates
+  from the legacy `timekeeperDataPro` browser storage keys. Schema changes must
+  be additive and normalized through defaults/migration code.
 - Treat mobile as a first-class product surface. Changes to timer, workouts,
   finances, wealth, sync, entries, and charts should be usable from a phone
   without falling back to desktop-only controls.

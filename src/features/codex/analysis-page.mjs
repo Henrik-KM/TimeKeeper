@@ -8,7 +8,8 @@ import {
   writeCodexTopPerformanceCache
 } from './top-performance-cache.mjs';
 
-const TIMEKEEPER_DATA_KEY = 'timekeeperDataPro';
+import { readSavedProfile } from '../../shared/profile-database.mjs';
+
 const USAGE_HISTORY_URL = new URL(
   '../../../assets/timekeeper-codex-usage-history.json',
   import.meta.url
@@ -55,10 +56,9 @@ function byId(id) {
   return document.getElementById(id);
 }
 
-function readTimekeeperData() {
+async function readTimekeeperData() {
   try {
-    const raw = localStorage.getItem(TIMEKEEPER_DATA_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
+    const parsed = await readSavedProfile();
     return parsed && typeof parsed === 'object' ? parsed : null;
   } catch (error) {
     console.warn('Unable to read TimeKeeper data:', error);
@@ -1432,7 +1432,7 @@ async function initialize() {
   window.addEventListener('resize', () => {
     if (state.analytics) drawCharts(state.analytics);
   });
-  state.data = readTimekeeperData();
+  state.data = await readTimekeeperData();
   if (!state.data) {
     byId('loadingState').className = 'fatal-state';
     byId('loadingState').textContent =

@@ -76,7 +76,7 @@ for (const width of [412, 1280]) {
         const reports = await navigate(page, 'analytics');
         samples.push(reports);
         expect(reports.blockingMs).toBeLessThan(800);
-        const chartState = await page.evaluate(() => {
+        const chartState = await page.evaluate(async () => {
           const chartApi = window['Chart'];
           const ids = Object.keys(chartApi.instances);
           const worked = chartApi.getChart('hoursByProjectChart').data
@@ -84,7 +84,7 @@ for (const width of [412, 1280]) {
           const month = new Date();
           month.setDate(1);
           month.setHours(0, 0, 0, 0);
-          const stored = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+          const stored = await Reflect.get(window, 'readTestProfile')();
           const expectedHours = stored.entries
             .filter((entry) => new Date(entry.startTime) >= month)
             .reduce((total, entry) => total + entry.duration / 3600, 0);
@@ -122,8 +122,8 @@ for (const width of [412, 1280]) {
       await expect(page.locator('#entryBulkActions')).toContainText(
         '250 selected'
       );
-      const saved = await page.evaluate(() => {
-        const data = JSON.parse(localStorage.getItem('timekeeperDataPro'));
+      const saved = await page.evaluate(async () => {
+        const data = await Reflect.get(window, 'readTestProfile')();
         return {
           count: data.entries.length,
           seconds: data.entries.reduce(

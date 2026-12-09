@@ -1,4 +1,4 @@
-const { expect, test } = require('./fixtures');
+const { expect, test, readProfile } = require('./fixtures');
 
 for (const width of [390, 1280]) {
   test(`Codex corrections survive reload, expired feeds and stale replay at ${width}px`, async ({
@@ -137,15 +137,7 @@ for (const width of [390, 1280]) {
         localStorage.setItem('timekeeperDataPro', JSON.stringify(data));
       }
     }, profile);
-    const read = () =>
-      page.evaluate(async () => {
-        const moduleUrl = new URL(
-          '/src/shared/profile-storage.mjs',
-          location.href
-        ).href;
-        const { loadStoredProfile } = await import(moduleUrl);
-        return loadStoredProfile(localStorage, 'timekeeperDataPro');
-      });
+    const read = () => readProfile(page);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/');
