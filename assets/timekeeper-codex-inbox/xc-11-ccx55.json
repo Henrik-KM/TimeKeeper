@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-09T09:17:02.672Z",
+  "updatedAt": "2026-12-09T09:52:45.962Z",
   "dayStart": "2026-12-08T23:00:00.000Z",
   "rangeStart": "2026-09-10T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-09T09:17:08.161Z",
+    "observedAt": "2026-12-09T10:08:20.489Z",
     "primary": {
-      "usedPercent": 58,
-      "remainingPercent": 42,
+      "usedPercent": 60,
+      "remainingPercent": 40,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-10T07:54:49.000Z"
     },
@@ -28,6 +28,20 @@
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/timekeeper",
+      "displayPath": "GitHub/TimeKeeper",
+      "projectFolder": "TimeKeeper",
+      "repoName": "TimeKeeper",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 2,
+      "assistantSessionCount": 2,
+      "lastSeenAt": "2026-12-09T09:58:23.831Z"
+    },
     {
       "key": "github/scholarships",
       "displayPath": "GitHub/Scholarships",
@@ -41,20 +55,6 @@
       "sessionCount": 4,
       "assistantSessionCount": 4,
       "lastSeenAt": "2026-12-09T08:40:36.273Z"
-    },
-    {
-      "key": "github/timekeeper",
-      "displayPath": "GitHub/TimeKeeper",
-      "projectFolder": "TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-09T07:32:39.995Z"
     },
     {
       "key": "github/project ironwright",
@@ -236,7 +236,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-09T08:10:26.009Z"
+      "lastSeenAt": "2026-12-09T10:08:20.489Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -250,7 +250,7 @@
       "match": "IFLAI",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-09T08:05:58.060Z"
+      "lastSeenAt": "2026-12-09T10:01:28.524Z"
     },
     {
       "key": "github/anders/structured al",
@@ -325,6 +325,23 @@
   ],
   "sessionMappingAudit": [
     {
+      "key": "01a259a0-79ba-7292-8a78-e34d05a079f4",
+      "sessionId": "01a259a0-79ba-7292-8a78-e34d05a079f4",
+      "title": "Add Antigravity entry tracking",
+      "threadSource": "user",
+      "displayPath": "GitHub/TimeKeeper",
+      "repoName": "TimeKeeper",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 1187,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-09T09:58:23.831Z"
+    },
+    {
       "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
       "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
       "title": "",
@@ -340,23 +357,6 @@
       "activityCount": 35344,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-09T08:40:36.273Z"
-    },
-    {
-      "key": "01a259a0-79ba-7292-8a78-e34d05a079f4",
-      "sessionId": "01a259a0-79ba-7292-8a78-e34d05a079f4",
-      "title": "Add Antigravity entry tracking",
-      "threadSource": "user",
-      "displayPath": "GitHub/TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 547,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-09T07:32:39.995Z"
     },
     {
       "key": "01a25034-28ca-7291-a261-da7e2895f60c",
@@ -830,9 +830,26 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 13037,
+      "activityCount": 13073,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-09T08:10:26.009Z"
+      "lastSeenAt": "2026-12-09T10:08:20.489Z"
+    },
+    {
+      "key": "01a259a8-955f-7e61-b548-b286caee9739",
+      "sessionId": "01a259a8-955f-7e61-b548-b286caee9739",
+      "title": "Add contacts to LinkedIn list",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 851,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-09T10:01:28.524Z"
     },
     {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
@@ -952,23 +969,6 @@
       "activityCount": 12817,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-09T07:32:26.142Z"
-    },
-    {
-      "key": "01a259a8-955f-7e61-b548-b286caee9739",
-      "sessionId": "01a259a8-955f-7e61-b548-b286caee9739",
-      "title": "Add contacts to LinkedIn list",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 161,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-09T07:22:14.956Z"
     },
     {
       "key": "01a22725-d3f9-7950-b81c-1c5f77da4590",
@@ -1211,9 +1211,9 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 117,
+    "discovered": 118,
     "imported": 117,
-    "invalid": 0,
+    "invalid": 1,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
