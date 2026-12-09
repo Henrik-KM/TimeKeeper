@@ -3,7 +3,7 @@
   "focusPolicyVersion": 2,
   "source": "timekeeper-antigravity-bridge",
   "machineId": "desktop-5efmvpq-hkm",
-  "updatedAt": "2026-12-09T07:38:02.930Z",
+  "updatedAt": "2026-12-09T08:18:02.205Z",
   "rangeStart": "2026-11-09T23:00:00.000Z",
   "lookbackDays": 30,
   "records": [
@@ -166,13 +166,30 @@
       "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
       "repoName": "IFLAI",
       "startTime": "2026-12-08T12:54:09.290Z",
-      "endTime": "2026-12-08T15:03:37.357Z",
-      "wallSeconds": 3078,
-      "effectiveSeconds": 1538,
+      "endTime": "2026-12-08T13:08:49.685Z",
+      "wallSeconds": 50,
+      "effectiveSeconds": 25,
       "modelBreakdown": [
         {
           "model": "gemini-4-neon",
-          "wallMs": 3071492
+          "wallMs": 50687
+        }
+      ],
+      "focusPolicyVersion": 2
+    },
+    {
+      "id": "antigravity:018df749bc927b64b7c3c7df4a31a186",
+      "sessionId": "23869a3e-45a2-46a2-9c2c-b98eb56be3fb",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "repoName": "IFLAI",
+      "startTime": "2026-12-08T13:24:04.523Z",
+      "endTime": "2026-12-08T15:03:37.357Z",
+      "wallSeconds": 2339,
+      "effectiveSeconds": 1169,
+      "modelBreakdown": [
+        {
+          "model": "gemini-4-neon",
+          "wallMs": 2332685
         },
         {
           "model": "unknown",
