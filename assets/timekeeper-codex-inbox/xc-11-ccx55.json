@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-09T13:18:20.971Z",
+  "updatedAt": "2026-12-09T13:22:02.097Z",
   "dayStart": "2026-12-08T23:00:00.000Z",
   "rangeStart": "2026-09-10T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-09T13:08:39.826Z",
+    "observedAt": "2026-12-09T13:22:17.473Z",
     "primary": {
-      "usedPercent": 65,
-      "remainingPercent": 35,
+      "usedPercent": 66,
+      "remainingPercent": 34,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-10T07:54:49.000Z"
     },
@@ -236,7 +236,7 @@
       "match": "IFLAI",
       "sessionCount": 2,
       "assistantSessionCount": 2,
-      "lastSeenAt": "2026-12-09T13:08:40.713Z"
+      "lastSeenAt": "2026-12-09T13:22:13.091Z"
     },
     {
       "key": "github/anders/bao",
@@ -830,9 +830,9 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 2240,
+      "activityCount": 2282,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-09T13:08:40.713Z"
+      "lastSeenAt": "2026-12-09T13:22:13.091Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -12131,6 +12131,38 @@
         "output_tokens": 19429,
         "reasoning_output_tokens": 9306
       }
+    },
+    {
+      "id": "codex-51d3130e1e3ddfdb1920e097",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-09T12:47:21.700Z",
+      "endTime": "2026-12-09T13:02:50.405Z",
+      "wallSeconds": 873,
+      "focusFactor": 0.4994,
+      "effectiveSeconds": 436,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 873,
+          "effectiveSeconds": 436
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
     },
     {
       "id": "codex-b8d918b64b5748a8b1a8ab77",
