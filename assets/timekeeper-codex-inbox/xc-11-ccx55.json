@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-09T10:47:04.959Z",
+  "updatedAt": "2026-12-09T11:02:08.511Z",
   "dayStart": "2026-12-08T23:00:00.000Z",
   "rangeStart": "2026-09-10T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-09T10:47:14.790Z",
+    "observedAt": "2026-12-09T10:51:26.151Z",
     "primary": {
       "usedPercent": 61,
       "remainingPercent": 39,
@@ -236,7 +236,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-09T10:47:46.900Z"
+      "lastSeenAt": "2026-12-09T10:51:27.586Z"
     },
     {
       "key": "github/anders/structured al",
@@ -830,9 +830,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 13796,
+      "activityCount": 13897,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-09T10:47:46.900Z"
+      "lastSeenAt": "2026-12-09T10:51:27.586Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -1212,8 +1212,8 @@
   "emailUsageAudit": {
     "source": "henrik-email",
     "discovered": 121,
-    "imported": 120,
-    "invalid": 1,
+    "imported": 121,
+    "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
@@ -11901,6 +11901,38 @@
       }
     },
     {
+      "id": "codex-a4a5b3ea4c0b9148779d409f",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-09T10:30:49.741Z",
+      "endTime": "2026-12-09T10:31:27.880Z",
+      "wallSeconds": 38,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 19,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 38,
+          "effectiveSeconds": 19
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
       "id": "codex-c17c61a9422b0195a9f80d25",
       "threadId": "01a25a5c-1b23-7283-a674-70359cdb2b47",
       "projectKey": "email-helper",
@@ -11940,6 +11972,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1596,
         "reasoning_output_tokens": 390
+      }
+    },
+    {
+      "id": "codex-3ddef01464645955ed7bb87e",
+      "threadId": "01a25a6a-7a76-7ce3-8e19-cc6389da7d8f",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-09T10:47:31.015Z",
+      "endTime": "2026-12-09T10:55:28.547Z",
+      "wallSeconds": 477,
+      "focusFactor": 0.2495,
+      "effectiveSeconds": 119,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 477,
+          "effectiveSeconds": 119
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 128719,
+        "cached_input_tokens": 101632,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 991,
+        "reasoning_output_tokens": 334
       }
     }
   ]
