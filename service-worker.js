@@ -3,13 +3,13 @@
 const sw = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE_NAME = 'timekeeper-app-v76';
+const CACHE_NAME = 'timekeeper-app-v77';
 const APP_SHELL = [
   './',
   './index.html',
   './codex-analysis.html',
   './style.css?v=52',
-  './src/main.mjs?v=71',
+  './src/main.mjs?v=72',
   './src/shared/vendor/chart.umd.js?v=4.6.1',
   './src/features/agents/activity.mjs?v=1',
   './src/features/claude/policy.mjs?v=3',
@@ -19,7 +19,7 @@ const APP_SHELL = [
   './src/features/antigravity/policy.mjs',
   './src/features/codex/performance-worker.mjs',
   './src/features/codex/top-performance-cache.mjs',
-  './src/features/codex/analysis-page.mjs?v=3',
+  './src/features/codex/analysis-page.mjs?v=4',
   './src/features/codex/analytics.mjs?v=2',
   './src/features/codex/reconciliation.mjs?v=2',
   './src/features/codex/policy.mjs',
@@ -27,11 +27,12 @@ const APP_SHELL = [
   './src/shared/runtime-helpers.mjs',
   './src/shared/id.mjs',
   './src/shared/profile-storage.mjs',
-  './src/shared/profile-database.mjs',
-  './src/shared/profile-session.mjs?v=2',
+  './src/shared/profile-database.mjs?v=2',
+  './src/shared/profile-session.mjs?v=3',
   './src/shared/profile-changes.mjs',
   './src/shared/profile-compression-worker.mjs',
   './src/shared/vendor/lz-string.mjs',
+  './src/shared/vendor/lz-string.mjs?v=2',
   './src/shared/ui.mjs',
   './src/features/codex/context.mjs?v=14',
   './src/features/codex/encryption.mjs?v=13',
@@ -106,8 +107,8 @@ sw.addEventListener('activate', (event) => {
         if (!refreshExistingClients) return;
         clients.forEach((client) => {
           const url = new URL(client.url);
-          if (url.searchParams.get('timekeeper-update') === '76') return;
-          url.searchParams.set('timekeeper-update', '76');
+          if (url.searchParams.get('timekeeper-update') === '77') return;
+          url.searchParams.set('timekeeper-update', '77');
           client.navigate(url.href).catch(() => undefined);
         });
       })

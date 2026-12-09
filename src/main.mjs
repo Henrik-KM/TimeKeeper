@@ -28,8 +28,8 @@ import {
 } from './shared/runtime-helpers.mjs';
 import { uuid } from './shared/id.mjs';
 import { acceptsCodexActivityRecord } from './features/agents/activity.mjs?v=1';
-import { openProfileSession } from './shared/profile-session.mjs?v=2';
-import { readSavedProfile } from './shared/profile-database.mjs';
+import { openProfileSession } from './shared/profile-session.mjs?v=3';
+import { readSavedProfile } from './shared/profile-database.mjs?v=2';
 import { openFormDialog, requestConfirm, showToast } from './shared/ui.mjs';
 import { encryptCodexContext } from './features/codex/encryption.mjs?v=13';
 import {
@@ -3510,7 +3510,7 @@ import {
     error: '',
     apiUrl: ''
   };
-  let { initial: data, session: profileSession } = await openProfileSession(
+  const openedProfile = await openProfileSession(
     normalizeProfile,
     showToast,
     (edits, clear) =>
@@ -3524,7 +3524,12 @@ import {
           }
         }
       )
-  );
+  ).catch((error) => {
+    console.error('TimeKeeper could not open browser storage:', error?.name);
+    showToast('TimeKeeper could not open its saved data. Reload to try again.');
+  });
+  if (!openedProfile) return;
+  let { initial: data, session: profileSession } = openedProfile;
   async function reloadSharedProfile(force = false) {
     // Dialogs may hold a reference to the record being edited. Rebase those
     // changes at save time, allowing the user to finish the open form.
@@ -5792,13 +5797,8 @@ import {
     return badge;
   }
 
-  let storedDataSizeCache;
   function getStoredDataSizeLabel() {
-    const raw = profileSession.savedRaw;
-    if (storedDataSizeCache?.raw !== raw) {
-      storedDataSizeCache = { raw, bytes: new Blob([raw]).size };
-    }
-    const { bytes } = storedDataSizeCache;
+    const bytes = profileSession.savedBytes;
     if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
     return bytes + ' B';
@@ -21809,7 +21809,7 @@ import {
       updatePwaStatusPanel();
     });
     navigator.serviceWorker
-      .register('./service-worker.js?v=76')
+      .register('./service-worker.js?v=77')
       .then((registration) => {
         pendingServiceWorkerRegistration = registration;
         if (registration.waiting) updatePwaStatusPanel();

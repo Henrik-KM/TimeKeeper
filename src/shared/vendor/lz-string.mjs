@@ -533,3 +533,5 @@ var LZString = (function () {
 
 export const compressToUTF16 = LZString.compressToUTF16;
 export const decompressFromUTF16 = LZString.decompressFromUTF16;
+export const compressToUint8Array = LZString.compressToUint8Array;
+export const decompressFromUint8Array = LZString.decompressFromUint8Array;

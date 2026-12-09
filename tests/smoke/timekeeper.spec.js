@@ -1867,12 +1867,12 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain(
     'if (requestUrl.origin !== sw.location.origin) return;'
   );
-  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v76';");
-  expect(serviceWorker).toContain("'./src/main.mjs?v=71'");
+  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v77';");
+  expect(serviceWorker).toContain("'./src/main.mjs?v=72'");
   expect(serviceWorker).toContain("'./src/shared/vendor/chart.umd.js?v=4.6.1'");
   expect(serviceWorker).toContain("'./src/shared/profile-storage.mjs'");
-  expect(serviceWorker).toContain("'./src/shared/profile-database.mjs'");
-  expect(serviceWorker).toContain("'./src/shared/profile-session.mjs?v=2'");
+  expect(serviceWorker).toContain("'./src/shared/profile-database.mjs?v=2'");
+  expect(serviceWorker).toContain("'./src/shared/profile-session.mjs?v=3'");
   expect(serviceWorker).toContain(
     "'./src/shared/profile-compression-worker.mjs'"
   );
@@ -1890,17 +1890,17 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain("'./src/features/codex/policy.mjs'");
   expect(serviceWorker).toContain("'./src/features/codex/revaluation.mjs?v=2'");
   expect(serviceWorker).toContain(
-    "url.searchParams.set('timekeeper-update', '76')"
+    "url.searchParams.set('timekeeper-update', '77')"
   );
   expect(serviceWorker).toContain("'./codex-analysis.html'");
   expect(serviceWorker).toContain(
-    "'./src/features/codex/analysis-page.mjs?v=3'"
+    "'./src/features/codex/analysis-page.mjs?v=4'"
   );
   expect(serviceWorker).toContain(
     "'./assets/timekeeper-codex-usage-history.json'"
   );
   const mainSource = await readFile('src/main.mjs', 'utf8');
-  expect(mainSource).toContain(".register('./service-worker.js?v=76')");
+  expect(mainSource).toContain(".register('./service-worker.js?v=77')");
 });
 
 test('Codex deep analysis renders windows, filters, charts, and CSV export', async ({

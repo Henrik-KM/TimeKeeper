@@ -8,7 +8,9 @@ import {
   writeCodexTopPerformanceCache
 } from './top-performance-cache.mjs';
 
-import { readSavedProfile } from '../../shared/profile-database.mjs';
+const databaseModule = '../../shared/profile-database.mjs?v=2';
+/** @type {typeof import('../../shared/profile-database.mjs')} */
+const { readSavedProfile } = await import(databaseModule);
 
 const USAGE_HISTORY_URL = new URL(
   '../../../assets/timekeeper-codex-usage-history.json',
