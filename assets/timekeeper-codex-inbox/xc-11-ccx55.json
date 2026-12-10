@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-10T16:12:06.194Z",
+  "updatedAt": "2026-12-10T16:17:05.792Z",
   "dayStart": "2026-12-09T23:00:00.000Z",
   "rangeStart": "2026-09-11T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-10T16:12:08.672Z",
+    "observedAt": "2026-12-10T16:17:08.791Z",
     "primary": {
       "usedPercent": 10,
       "remainingPercent": 90,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-17T07:55:06.000Z"
+      "resetsAt": "2026-12-17T07:55:07.000Z"
     },
     "secondary": null
   },
@@ -11981,6 +11981,70 @@
         "output_tokens": 3016,
         "reasoning_output_tokens": 1211
       }
+    },
+    {
+      "id": "codex-5b8c31923f096b9fa13a3b2b",
+      "threadId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-10T15:55:47.080Z",
+      "endTime": "2026-12-10T15:58:53.963Z",
+      "wallSeconds": 186,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 93,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 186,
+          "effectiveSeconds": 93
+        }
+      ],
+      "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-7a72c7f43f627d7fbd1817e5",
+      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-10T15:57:17.752Z",
+      "endTime": "2026-12-10T15:59:14.256Z",
+      "wallSeconds": 115,
+      "focusFactor": 0.4957,
+      "effectiveSeconds": 57,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 115,
+          "effectiveSeconds": 57
+        }
+      ],
+      "description": "Codex: Stanford insurance"
     }
   ]
 }
