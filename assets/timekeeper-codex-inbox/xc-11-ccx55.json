@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-10T13:52:03.909Z",
+  "updatedAt": "2026-12-10T13:57:06.795Z",
   "dayStart": "2026-12-09T23:00:00.000Z",
   "rangeStart": "2026-09-11T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-10T13:52:08.215Z",
+    "observedAt": "2026-12-10T13:57:10.394Z",
     "primary": {
       "usedPercent": 9,
       "remainingPercent": 91,
@@ -722,8 +722,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 133,
-    "imported": 133,
+    "discovered": 134,
+    "imported": 134,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -11938,6 +11938,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 2529,
         "reasoning_output_tokens": 727
+      }
+    },
+    {
+      "id": "codex-87ded99a871b0691c28983a2",
+      "threadId": "01a2603a-9af1-74e2-a0ad-f8105ebaf254",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-10T13:53:01.425Z",
+      "endTime": "2026-12-10T13:54:43.332Z",
+      "wallSeconds": 101,
+      "focusFactor": 0.2475,
+      "effectiveSeconds": 25,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 101,
+          "effectiveSeconds": 25
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 222888,
+        "cached_input_tokens": 165888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3016,
+        "reasoning_output_tokens": 1211
       }
     }
   ]
