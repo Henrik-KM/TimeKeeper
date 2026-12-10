@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-10T13:07:04.729Z",
+  "updatedAt": "2026-12-10T13:12:19.435Z",
   "dayStart": "2026-12-09T23:00:00.000Z",
   "rangeStart": "2026-09-11T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-10T13:07:13.483Z",
+    "observedAt": "2026-12-10T13:12:28.962Z",
     "primary": {
       "usedPercent": 8,
       "remainingPercent": 92,
@@ -166,7 +166,7 @@
       "match": "Anders",
       "sessionCount": 4,
       "assistantSessionCount": 4,
-      "lastSeenAt": "2026-12-10T13:07:48.180Z"
+      "lastSeenAt": "2026-12-10T13:08:04.621Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -477,9 +477,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 13073,
+      "activityCount": 13083,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-10T13:07:48.180Z"
+      "lastSeenAt": "2026-12-10T13:08:04.621Z"
     },
     {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
@@ -722,8 +722,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 132,
-    "imported": 132,
+    "discovered": 133,
+    "imported": 133,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -11865,6 +11865,48 @@
         }
       ],
       "description": "Codex: email-helper"
+    },
+    {
+      "id": "codex-bdf5cb89375331420491c884",
+      "threadId": "01a26011-9543-7221-9583-d37ff6216a66",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-10T13:08:11.502Z",
+      "endTime": "2026-12-10T13:12:17.611Z",
+      "wallSeconds": 246,
+      "focusFactor": 0.248,
+      "effectiveSeconds": 61,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 246,
+          "effectiveSeconds": 61
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 284584,
+        "cached_input_tokens": 231424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2529,
+        "reasoning_output_tokens": 727
+      }
     }
   ]
 }
