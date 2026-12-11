@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-11T21:07:05.964Z",
+  "updatedAt": "2026-12-11T21:12:03.494Z",
   "dayStart": "2026-12-10T23:00:00.000Z",
   "rangeStart": "2026-09-12T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-11T21:07:09.210Z",
+    "observedAt": "2026-12-11T21:12:08.029Z",
     "primary": {
       "usedPercent": 26,
       "remainingPercent": 74,
@@ -623,8 +623,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 139,
-    "imported": 139,
+    "discovered": 140,
+    "imported": 140,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -11930,6 +11930,48 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-70daa07a2c8381c4e0efaf26",
+      "threadId": "01a266f0-083a-7ac3-9c84-bd5f7b89a79c",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-11T21:08:55.149Z",
+      "endTime": "2026-12-11T21:09:43.806Z",
+      "wallSeconds": 48,
+      "focusFactor": 0.25,
+      "effectiveSeconds": 12,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 48,
+          "effectiveSeconds": 12
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 97362,
+        "cached_input_tokens": 60288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1062,
+        "reasoning_output_tokens": 326
+      }
     }
   ]
 }
