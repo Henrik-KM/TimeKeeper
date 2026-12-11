@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-11T13:22:08.686Z",
+  "updatedAt": "2026-12-11T13:27:03.036Z",
   "dayStart": "2026-12-10T23:00:00.000Z",
   "rangeStart": "2026-09-12T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-11T13:22:13.293Z",
+    "observedAt": "2026-12-11T13:27:21.199Z",
     "primary": {
       "usedPercent": 25,
       "remainingPercent": 75,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-17T07:55:06.000Z"
+      "resetsAt": "2026-12-17T07:55:07.000Z"
     },
     "secondary": null
   },
@@ -623,8 +623,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 138,
-    "imported": 138,
+    "discovered": 139,
+    "imported": 139,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -11856,6 +11856,48 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-3692ebd4ca37ad328fb2ab40",
+      "threadId": "01a26544-4aa0-7200-9c1b-29f652ca8fab",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-11T13:21:42.155Z",
+      "endTime": "2026-12-11T13:22:45.124Z",
+      "wallSeconds": 62,
+      "focusFactor": 0.2419,
+      "effectiveSeconds": 15,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 62,
+          "effectiveSeconds": 15
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 155637,
+        "cached_input_tokens": 106752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1068,
+        "reasoning_output_tokens": 278
+      }
     }
   ]
 }
