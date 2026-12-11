@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-11T12:37:06.265Z",
+  "updatedAt": "2026-12-11T12:42:08.069Z",
   "dayStart": "2026-12-10T23:00:00.000Z",
   "rangeStart": "2026-09-12T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-11T12:37:10.046Z",
+    "observedAt": "2026-12-11T12:42:13.629Z",
     "primary": {
-      "usedPercent": 23,
-      "remainingPercent": 77,
+      "usedPercent": 24,
+      "remainingPercent": 76,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-17T07:55:06.000Z"
     },
@@ -141,6 +141,20 @@
       "lastSeenAt": "2026-11-20T07:22:55.024Z"
     },
     {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 6,
+      "assistantSessionCount": 6,
+      "lastSeenAt": "2026-12-11T12:42:13.633Z"
+    },
+    {
       "key": "github/iflai/email-helper",
       "displayPath": "GitHub/IFLAI/email-helper",
       "projectFolder": "IFLAI",
@@ -167,20 +181,6 @@
       "sessionCount": 2,
       "assistantSessionCount": 2,
       "lastSeenAt": "2026-12-11T10:51:21.143Z"
-    },
-    {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 6,
-      "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-11T09:37:13.482Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -400,6 +400,23 @@
       "lastSeenAt": "2026-11-20T07:22:55.024Z"
     },
     {
+      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "title": "Stanford housing and payment",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 17784,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-11T12:42:13.633Z"
+    },
+    {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
       "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
       "title": "",
@@ -432,23 +449,6 @@
       "activityCount": 13274,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-11T10:51:21.143Z"
-    },
-    {
-      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "title": "Stanford housing and payment",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 17744,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-11T09:37:13.482Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -623,8 +623,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 137,
-    "imported": 137,
+    "discovered": 138,
+    "imported": 138,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -11781,6 +11781,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 5030,
         "reasoning_output_tokens": 1922
+      }
+    },
+    {
+      "id": "codex-57c43f3759f22b95304d4a8c",
+      "threadId": "01a2651b-9b75-7302-a319-b2d149302f85",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-11T12:37:15.780Z",
+      "endTime": "2026-12-11T12:38:06.030Z",
+      "wallSeconds": 50,
+      "focusFactor": 0.24,
+      "effectiveSeconds": 12,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 50,
+          "effectiveSeconds": 12
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 133776,
+        "cached_input_tokens": 95104,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1052,
+        "reasoning_output_tokens": 325
       }
     }
   ]
