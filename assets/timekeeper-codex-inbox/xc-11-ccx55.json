@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-12T12:42:02.634Z",
+  "updatedAt": "2026-12-12T12:47:02.928Z",
   "dayStart": "2026-12-11T23:00:00.000Z",
   "rangeStart": "2026-09-13T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-12T12:42:10.853Z",
+    "observedAt": "2026-12-12T12:47:17.561Z",
     "primary": {
       "usedPercent": 5,
       "remainingPercent": 95,
@@ -138,7 +138,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-12T12:38:12.446Z"
+      "lastSeenAt": "2026-12-12T12:47:06.858Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -347,9 +347,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 20157,
+      "activityCount": 20177,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-12T12:38:12.446Z"
+      "lastSeenAt": "2026-12-12T12:47:06.858Z"
     },
     {
       "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
@@ -11258,6 +11258,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-c3e7d66e5adf8f4271beb52c",
+      "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-12T12:14:16.668Z",
+      "endTime": "2026-12-12T12:25:41.101Z",
+      "wallSeconds": 623,
+      "focusFactor": 0.199,
+      "effectiveSeconds": 124,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-terra",
+          "effort": "low",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 623,
+          "effectiveSeconds": 124
+        }
+      ],
+      "description": "Codex: email-helper"
     },
     {
       "id": "codex-753e7b3e90c1ca3607b5e286",
