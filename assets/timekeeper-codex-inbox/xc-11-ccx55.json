@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-13T09:27:09.963Z",
+  "updatedAt": "2026-12-13T09:32:12.760Z",
   "dayStart": "2026-12-12T23:00:00.000Z",
   "rangeStart": "2026-09-14T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-13T09:27:19.111Z",
+    "observedAt": "2026-12-13T09:33:08.879Z",
     "primary": {
-      "usedPercent": 14,
-      "remainingPercent": 86,
+      "usedPercent": 15,
+      "remainingPercent": 85,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-19T04:01:03.000Z"
     },
@@ -138,7 +138,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-13T09:27:23.335Z"
+      "lastSeenAt": "2026-12-13T09:33:08.879Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -333,9 +333,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 22989,
+      "activityCount": 23115,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-13T09:27:23.335Z"
+      "lastSeenAt": "2026-12-13T09:33:08.879Z"
     },
     {
       "key": "01a22725-d3f9-7950-b81c-1c5f77da4590",
@@ -11518,6 +11518,38 @@
         }
       ],
       "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-b092b38e896d2c58a60b2fb2",
+      "threadId": "01a22725-d3f9-7950-b81c-1c5f77da4590",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-13T09:02:04.022Z",
+      "endTime": "2026-12-13T09:12:05.726Z",
+      "wallSeconds": 529,
+      "focusFactor": 0.2495,
+      "effectiveSeconds": 132,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 529,
+          "effectiveSeconds": 132
+        }
+      ],
+      "description": "Codex: email-helper"
     }
   ]
 }
