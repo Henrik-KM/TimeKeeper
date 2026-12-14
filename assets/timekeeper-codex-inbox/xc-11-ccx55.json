@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-14T22:07:02.158Z",
+  "updatedAt": "2026-12-14T22:12:02.108Z",
   "dayStart": "2026-12-13T23:00:00.000Z",
   "rangeStart": "2026-09-15T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-14T22:07:10.336Z",
+    "observedAt": "2026-12-14T22:12:10.246Z",
     "primary": {
       "usedPercent": 2,
       "remainingPercent": 98,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-21T21:01:31.000Z"
+      "resetsAt": "2026-12-21T21:01:32.000Z"
     },
     "secondary": null
   },
@@ -527,8 +527,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 155,
-    "imported": 155,
+    "discovered": 156,
+    "imported": 156,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -12869,6 +12869,48 @@
         }
       ],
       "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-9564397d82297be687103c11",
+      "threadId": "01a27699-ff55-75f1-99f3-c40b97213d3e",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-14T22:08:52.477Z",
+      "endTime": "2026-12-14T22:11:12.259Z",
+      "wallSeconds": 139,
+      "focusFactor": 0.2446,
+      "effectiveSeconds": 34,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 139,
+          "effectiveSeconds": 34
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 272059,
+        "cached_input_tokens": 213430,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5495,
+        "reasoning_output_tokens": 2053
+      }
     }
   ]
 }
