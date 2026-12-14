@@ -3,7 +3,7 @@
   "focusPolicyVersion": 2,
   "source": "timekeeper-antigravity-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-14T11:57:01.569Z",
+  "updatedAt": "2026-12-14T12:07:01.579Z",
   "rangeStart": "2026-11-14T23:00:00.000Z",
   "lookbackDays": 30,
   "records": [
@@ -149,13 +149,30 @@
       "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
       "repoName": "sem-imaging",
       "startTime": "2026-12-09T15:54:07.913Z",
-      "endTime": "2026-12-09T16:49:29.845Z",
-      "wallSeconds": 1238,
-      "effectiveSeconds": 619,
+      "endTime": "2026-12-09T15:55:02.174Z",
+      "wallSeconds": 54,
+      "effectiveSeconds": 27,
       "modelBreakdown": [
         {
           "model": "gemini-4-neon",
-          "wallMs": 1238930
+          "wallMs": 54261
+        }
+      ],
+      "focusPolicyVersion": 2
+    },
+    {
+      "id": "antigravity:080434cfe54bd03fb4eedde01f91f9e4",
+      "sessionId": "9b994579-eee0-478f-a416-81bc6be7bd6f",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "repoName": "sem-imaging",
+      "startTime": "2026-12-09T16:10:32.530Z",
+      "endTime": "2026-12-09T16:49:29.845Z",
+      "wallSeconds": 1003,
+      "effectiveSeconds": 501,
+      "modelBreakdown": [
+        {
+          "model": "gemini-4-neon",
+          "wallMs": 1003737
         }
       ],
       "focusPolicyVersion": 2
