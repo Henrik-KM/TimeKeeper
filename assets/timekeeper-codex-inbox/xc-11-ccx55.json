@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-14T08:17:03.498Z",
+  "updatedAt": "2026-12-14T08:22:03.072Z",
   "dayStart": "2026-12-13T23:00:00.000Z",
   "rangeStart": "2026-09-15T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-14T08:11:31.967Z",
+    "observedAt": "2026-12-14T08:22:15.882Z",
     "primary": {
-      "usedPercent": 22,
-      "remainingPercent": 78,
+      "usedPercent": 23,
+      "remainingPercent": 77,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-19T04:01:03.000Z"
     },
@@ -11628,6 +11628,102 @@
         }
       ],
       "description": "Codex: Stanford IP and legal"
+    },
+    {
+      "id": "codex-07f89bdbdd68b2f214d54ae2",
+      "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-14T07:56:56.673Z",
+      "endTime": "2026-12-14T08:04:29.546Z",
+      "wallSeconds": 452,
+      "focusFactor": 0.1991,
+      "effectiveSeconds": 90,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-terra",
+          "effort": "low",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 452,
+          "effectiveSeconds": 90
+        }
+      ],
+      "description": "Codex: email-helper"
+    },
+    {
+      "id": "codex-f7e280f9192e5380ed8ddac4",
+      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-14T07:59:26.677Z",
+      "endTime": "2026-12-14T08:01:37.960Z",
+      "wallSeconds": 130,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 65,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 130,
+          "effectiveSeconds": 65
+        }
+      ],
+      "description": "Codex: Stanford insurance"
+    },
+    {
+      "id": "codex-1ebda9a80e2a235124d147da",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-14T08:01:56.884Z",
+      "endTime": "2026-12-14T08:03:29.338Z",
+      "wallSeconds": 73,
+      "focusFactor": 0.4932,
+      "effectiveSeconds": 36,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 73,
+          "effectiveSeconds": 36
+        }
+      ],
+      "description": "Codex: Stanford family visas"
     },
     {
       "id": "codex-0cccc50489556744920541d4",
