@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T19:52:02.210Z",
+  "updatedAt": "2026-12-15T19:57:02.048Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T19:52:11.297Z",
+    "observedAt": "2026-12-15T19:57:10.703Z",
     "primary": {
       "usedPercent": 25,
       "remainingPercent": 75,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-15T19:52:14.033Z"
+      "lastSeenAt": "2026-12-15T19:54:25.687Z"
     },
     {
       "key": "documents/codex/2026-12-09/can-you-see-the-lingoloop-project",
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 8,
       "assistantSessionCount": 8,
-      "lastSeenAt": "2026-12-15T19:50:45.267Z"
+      "lastSeenAt": "2026-12-15T19:57:15.671Z"
     },
     {
       "key": "github/anders/structured al",
@@ -155,9 +155,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 36664,
+      "activityCount": 36730,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T19:52:14.033Z"
+      "lastSeenAt": "2026-12-15T19:54:25.687Z"
     },
     {
       "key": "01a25c6a-b1f2-7fd1-a53a-cb7be3088917",
@@ -223,9 +223,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 35834,
+      "activityCount": 36116,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T19:50:45.267Z"
+      "lastSeenAt": "2026-12-15T19:57:15.671Z"
     },
     {
       "key": "01a27b35-6704-70b1-99e4-c264ef5cb200",
@@ -13349,6 +13349,52 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-14aadcebfee1c45577fb5eb2",
+      "threadId": "01a27b35-6704-70b1-99e4-c264ef5cb200",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T19:37:07.770Z",
+      "endTime": "2026-12-15T19:39:58.387Z",
+      "wallSeconds": 170,
+      "focusFactor": 0.7471,
+      "effectiveSeconds": 127,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 170,
+          "effectiveSeconds": 127
+        }
+      ],
+      "description": "Codex: Summarize new Bao group mail"
     }
   ]
 }
