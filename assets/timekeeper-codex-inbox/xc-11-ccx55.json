@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T16:42:02.755Z",
+  "updatedAt": "2026-12-15T16:47:02.793Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T16:42:11.384Z",
+    "observedAt": "2026-12-15T16:47:07.578Z",
     "primary": {
       "usedPercent": 19,
       "remainingPercent": 81,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-21T21:01:32.000Z"
+      "resetsAt": "2026-12-21T21:01:31.000Z"
     },
     "secondary": null
   },
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-15T16:42:10.373Z"
+      "lastSeenAt": "2026-12-15T16:47:07.756Z"
     },
     {
       "key": "github/anders/structured al",
@@ -223,9 +223,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 32614,
+      "activityCount": 32663,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T16:42:10.373Z"
+      "lastSeenAt": "2026-12-15T16:47:07.756Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -13076,6 +13076,70 @@
         }
       ],
       "description": "Codex: Stanford insurance"
+    },
+    {
+      "id": "codex-aa10afb12bdd3349f6760e69",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T16:00:53.205Z",
+      "endTime": "2026-12-15T16:27:53.733Z",
+      "wallSeconds": 837,
+      "focusFactor": 0.4994,
+      "effectiveSeconds": 418,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 837,
+          "effectiveSeconds": 418
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-3e2b173b7e1111b4237c35ae",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T16:02:51.931Z",
+      "endTime": "2026-12-15T16:26:52.481Z",
+      "wallSeconds": 885,
+      "focusFactor": 0.4994,
+      "effectiveSeconds": 442,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 885,
+          "effectiveSeconds": 442
+        }
+      ],
+      "description": "Codex: Stanford budget"
     }
   ]
 }
