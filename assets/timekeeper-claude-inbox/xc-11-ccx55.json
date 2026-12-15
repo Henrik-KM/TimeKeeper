@@ -3,7 +3,7 @@
   "focusPolicyVersion": 3,
   "source": "timekeeper-claude-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T01:16:02.090Z",
+  "updatedAt": "2026-12-15T06:06:02.459Z",
   "rangeStart": "2026-11-15T23:00:00.000Z",
   "lookbackDays": 30,
   "retractedExternalIds": [
@@ -5962,6 +5962,33 @@
           "creditedFactor": 0.5,
           "wallSeconds": 10,
           "effectiveSeconds": 5
+        }
+      ],
+      "focusFactor": 0.5,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:613d3094a77fec25ba4ca6ee54ab6de1",
+      "sessionId": "da3d1bad-8498-4eca-adb4-839feddc30ef",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "Structured AL",
+      "description": "Claude: Structured AL",
+      "startTime": "2026-12-15T05:46:29.312Z",
+      "endTime": "2026-12-15T05:46:47.395Z",
+      "wallSeconds": 18,
+      "effectiveSeconds": 9,
+      "delegatedSessionCount": 0,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 18,
+          "effectiveSeconds": 9
         }
       ],
       "focusFactor": 0.5,
