@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T07:32:27.541Z",
+  "updatedAt": "2026-12-15T07:37:01.956Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T07:32:44.932Z",
+    "observedAt": "2026-12-15T07:37:10.977Z",
     "primary": {
       "usedPercent": 6,
       "remainingPercent": 94,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-21T21:01:32.000Z"
+      "resetsAt": "2026-12-21T21:01:31.000Z"
     },
     "secondary": null
   },
@@ -417,8 +417,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 157,
-    "imported": 157,
+    "discovered": 158,
+    "imported": 158,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -12214,6 +12214,38 @@
       "description": "Codex: Structured AL"
     },
     {
+      "id": "codex-5e53658d114c2e9153aacf13",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T06:48:34.468Z",
+      "endTime": "2026-12-15T07:17:25.886Z",
+      "wallSeconds": 1727,
+      "focusFactor": 0.4997,
+      "effectiveSeconds": 863,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1727,
+          "effectiveSeconds": 863
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
       "id": "codex-7c925d68bfa84cb199d2383c",
       "threadId": "01a27894-a79f-70d2-a091-c63c60543d35",
       "projectKey": "email-helper",
@@ -12253,6 +12285,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 2331,
         "reasoning_output_tokens": 742
+      }
+    },
+    {
+      "id": "codex-97940d1cbf61050caf868739",
+      "threadId": "01a2789c-42e0-7c30-b520-11dab49036a2",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-15T07:30:32.785Z",
+      "endTime": "2026-12-15T07:33:19.004Z",
+      "wallSeconds": 166,
+      "focusFactor": 0.247,
+      "effectiveSeconds": 41,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 166,
+          "effectiveSeconds": 41
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 242180,
+        "cached_input_tokens": 183167,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1793,
+        "reasoning_output_tokens": 910
       }
     }
   ]
