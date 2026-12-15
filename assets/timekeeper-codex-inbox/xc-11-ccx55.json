@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T14:47:02.740Z",
+  "updatedAt": "2026-12-15T14:52:02.615Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T14:47:11.465Z",
+    "observedAt": "2026-12-15T14:52:16.682Z",
     "primary": {
-      "usedPercent": 15,
-      "remainingPercent": 85,
+      "usedPercent": 16,
+      "remainingPercent": 84,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-21T21:01:32.000Z"
     },
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-15T14:40:22.334Z"
+      "lastSeenAt": "2026-12-15T14:52:12.466Z"
     },
     {
       "key": "github/anders/structured al",
@@ -211,23 +211,6 @@
       "lastSeenAt": "2026-12-09T13:00:39.896Z"
     },
     {
-      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "title": "Stanford budget",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 3001,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T14:40:22.334Z"
-    },
-    {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
       "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
       "title": "Stanford family visas",
@@ -240,9 +223,26 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 4711,
+      "activityCount": 4797,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T14:33:32.330Z"
+      "lastSeenAt": "2026-12-15T14:52:12.466Z"
+    },
+    {
+      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "title": "Stanford budget",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 3082,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-15T14:52:00.988Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -257,9 +257,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 31642,
+      "activityCount": 31677,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T14:25:59.461Z"
+      "lastSeenAt": "2026-12-15T14:49:20.266Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -12852,6 +12852,38 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-6be4357242701e2ecfd41a99",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T14:00:39.935Z",
+      "endTime": "2026-12-15T14:33:32.330Z",
+      "wallSeconds": 1423,
+      "focusFactor": 0.4996,
+      "effectiveSeconds": 711,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1423,
+          "effectiveSeconds": 711
+        }
+      ],
+      "description": "Codex: Stanford family visas"
     }
   ]
 }
