@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T21:37:02.150Z",
+  "updatedAt": "2026-12-15T21:42:02.136Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T21:37:04.837Z",
+    "observedAt": "2026-12-15T21:42:04.768Z",
     "primary": {
       "usedPercent": 30,
       "remainingPercent": 70,
@@ -13346,6 +13346,52 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 1375,
           "effectiveSeconds": 687
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-2b8055ae6695abd953079a34",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T19:22:41.078Z",
+      "endTime": "2026-12-15T21:22:47.507Z",
+      "wallSeconds": 6199,
+      "focusFactor": 0.7372,
+      "effectiveSeconds": 4570,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 318,
+          "effectiveSeconds": 159
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 5881,
+          "effectiveSeconds": 4410
         }
       ],
       "description": "Codex: Stanford housing and payment"
