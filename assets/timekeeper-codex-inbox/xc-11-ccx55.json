@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T17:57:02.867Z",
+  "updatedAt": "2026-12-15T18:02:02.856Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T17:57:09.268Z",
+    "observedAt": "2026-12-15T18:02:10.277Z",
     "primary": {
       "usedPercent": 20,
       "remainingPercent": 80,
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-15T17:41:58.671Z"
+      "lastSeenAt": "2026-12-15T18:02:11.740Z"
     },
     {
       "key": "github/anders/structured al",
@@ -211,6 +211,23 @@
       "lastSeenAt": "2026-12-09T13:00:39.896Z"
     },
     {
+      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "title": "Stanford housing and payment",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 33607,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-15T18:02:11.740Z"
+    },
+    {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
       "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
       "title": "Stanford travel and arrival",
@@ -243,23 +260,6 @@
       "activityCount": 3742,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-15T17:31:38.487Z"
-    },
-    {
-      "key": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "sessionId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "title": "Stanford housing and payment",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 33590,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T17:30:45.397Z"
     },
     {
       "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
@@ -13204,6 +13204,38 @@
         }
       ],
       "description": "Codex: Stanford budget"
+    },
+    {
+      "id": "codex-d4c6ee64fa3cda1ca53048cb",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-15T17:30:27.727Z",
+      "endTime": "2026-12-15T17:41:58.671Z",
+      "wallSeconds": 690,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 345,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 690,
+          "effectiveSeconds": 345
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
     }
   ]
 }
