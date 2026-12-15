@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-15T08:02:02.244Z",
+  "updatedAt": "2026-12-15T08:07:14.233Z",
   "dayStart": "2026-12-14T23:00:00.000Z",
   "rangeStart": "2026-09-16T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-15T08:02:16.388Z",
+    "observedAt": "2026-12-15T08:07:21.413Z",
     "primary": {
-      "usedPercent": 6,
-      "remainingPercent": 94,
+      "usedPercent": 7,
+      "remainingPercent": 93,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-21T21:01:32.000Z"
     },
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-14T08:11:32.113Z"
+      "lastSeenAt": "2026-12-15T08:07:13.426Z"
     },
     {
       "key": "documents/codex/2026-12-09/can-you-see-the-lingoloop-project",
@@ -96,7 +96,21 @@
       "match": "Anders",
       "sessionCount": 7,
       "assistantSessionCount": 7,
-      "lastSeenAt": "2026-12-15T08:02:12.076Z"
+      "lastSeenAt": "2026-12-15T08:07:16.494Z"
+    },
+    {
+      "key": "github/iflai/email-helper",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "projectFolder": "IFLAI",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "matchType": "githubParentFolder",
+      "match": "IFLAI",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-15T08:07:02.918Z"
     },
     {
       "key": "github/anders/structured al",
@@ -111,20 +125,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-15T06:03:23.318Z"
-    },
-    {
-      "key": "github/iflai/email-helper",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "projectFolder": "IFLAI",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "matchType": "githubParentFolder",
-      "match": "IFLAI",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-14T08:04:29.546Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -155,9 +155,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 36060,
+      "activityCount": 36123,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-14T08:11:32.113Z"
+      "lastSeenAt": "2026-12-15T08:07:13.426Z"
     },
     {
       "key": "01a25c6a-b1f2-7fd1-a53a-cb7be3088917",
@@ -211,10 +211,10 @@
       "lastSeenAt": "2026-12-09T13:00:39.896Z"
     },
     {
-      "key": "01a23212-e881-7221-b085-e4ba670bf74f",
-      "sessionId": "01a23212-e881-7221-b085-e4ba670bf74f",
-      "title": "Stanford insurance",
-      "threadSource": "user",
+      "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "sessionId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
+      "title": "Stanford IP and legal",
+      "threadSource": "",
       "displayPath": "GitHub/Anders/Bao",
       "repoName": "Bao",
       "status": "automatic",
@@ -223,9 +223,26 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 2958,
+      "activityCount": 5185,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T08:02:12.076Z"
+      "lastSeenAt": "2026-12-15T08:07:16.494Z"
+    },
+    {
+      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "title": "Stanford budget",
+      "threadSource": "agent_created_thread",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 2579,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-15T08:07:16.479Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -240,9 +257,60 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 3910,
+      "activityCount": 4108,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-15T08:02:10.441Z"
+      "lastSeenAt": "2026-12-15T08:07:08.584Z"
+    },
+    {
+      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 2646,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-15T08:07:02.918Z"
+    },
+    {
+      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "title": "Stanford family visas",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 4217,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-15T08:06:00.998Z"
+    },
+    {
+      "key": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "sessionId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "title": "Stanford insurance",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 2978,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-15T08:02:39.928Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -279,23 +347,6 @@
       "lastSeenAt": "2026-12-15T06:03:23.318Z"
     },
     {
-      "key": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
-      "sessionId": "01a226dd-fafc-71c0-8a40-d557a27b1cb4",
-      "title": "Stanford IP and legal",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 5146,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-14T21:10:52.954Z"
-    },
-    {
       "key": "01a27611-b96e-73a1-8bf2-ada5651c958c",
       "sessionId": "01a27611-b96e-73a1-8bf2-ada5651c958c",
       "title": "Communicate Andrew's onboarding",
@@ -311,57 +362,6 @@
       "activityCount": 257,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-14T19:53:26.589Z"
-    },
-    {
-      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "title": "Stanford family visas",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 4132,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-14T19:53:10.955Z"
-    },
-    {
-      "key": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "sessionId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "title": "Stanford budget",
-      "threadSource": "agent_created_thread",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 2520,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-14T15:58:35.032Z"
-    },
-    {
-      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 2588,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-14T08:04:29.546Z"
     },
     {
       "key": "01a22725-d3f9-7950-b81c-1c5f77da4590",
@@ -417,8 +417,8 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 158,
-    "imported": 158,
+    "discovered": 159,
+    "imported": 159,
     "invalid": 0,
     "outsideWindow": 0,
     "duplicateSessions": 0,
@@ -12327,6 +12327,48 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1793,
         "reasoning_output_tokens": 910
+      }
+    },
+    {
+      "id": "codex-04e7b7e242e2bc9d032d1051",
+      "threadId": "01a278b9-003c-7f71-8987-66dde9c6d4c4",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-15T08:01:58.988Z",
+      "endTime": "2026-12-15T08:02:52.769Z",
+      "wallSeconds": 53,
+      "focusFactor": 0.2453,
+      "effectiveSeconds": 13,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.25,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.25,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 53,
+          "effectiveSeconds": 13
+        }
+      ],
+      "description": "Codex: email-helper",
+      "usageSource": "henrik-email",
+      "timingSource": "measured",
+      "executionOutcome": "completed",
+      "tokenUsage": {
+        "input_tokens": 108488,
+        "cached_input_tokens": 59817,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 956,
+        "reasoning_output_tokens": 380
       }
     }
   ]
