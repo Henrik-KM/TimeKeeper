@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-16T12:22:06.581Z",
+  "updatedAt": "2026-12-16T12:27:10.298Z",
   "dayStart": "2026-12-15T23:00:00.000Z",
   "rangeStart": "2026-09-17T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-16T12:23:25.588Z",
+    "observedAt": "2026-12-16T12:27:17.899Z",
     "primary": {
-      "usedPercent": 45,
-      "remainingPercent": 55,
+      "usedPercent": 46,
+      "remainingPercent": 54,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-21T21:01:32.000Z"
     },
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 8,
       "assistantSessionCount": 8,
-      "lastSeenAt": "2026-12-16T12:23:25.588Z"
+      "lastSeenAt": "2026-12-16T12:26:10.853Z"
     },
     {
       "key": "github/anders/structured al",
@@ -223,9 +223,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 41383,
+      "activityCount": 41458,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-16T12:23:25.588Z"
+      "lastSeenAt": "2026-12-16T12:26:10.853Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -13356,6 +13356,38 @@
         "output_tokens": 8683,
         "reasoning_output_tokens": 3439
       }
+    },
+    {
+      "id": "codex-e0930c424e8e586f357b1ac1",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-16T12:07:09.393Z",
+      "endTime": "2026-12-16T12:08:23.242Z",
+      "wallSeconds": 73,
+      "focusFactor": 0.4932,
+      "effectiveSeconds": 36,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 73,
+          "effectiveSeconds": 36
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
