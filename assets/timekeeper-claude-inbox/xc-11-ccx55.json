@@ -3,7 +3,7 @@
   "focusPolicyVersion": 3,
   "source": "timekeeper-claude-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-16T10:51:03.077Z",
+  "updatedAt": "2026-12-16T11:01:02.598Z",
   "rangeStart": "2026-11-16T23:00:00.000Z",
   "lookbackDays": 30,
   "retractedExternalIds": [
@@ -6221,6 +6221,42 @@
       "delegationCredit": 0.35
     },
     {
+      "id": "claude:1ecd1e9bcd1bbb5a7156c49cc14b1c45",
+      "sessionId": "67072183-18b5-4d4f-b785-b9dbfb3455cf",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "Research",
+      "description": "Claude: Research",
+      "startTime": "2026-12-16T10:02:23.857Z",
+      "endTime": "2026-12-16T10:40:09.923Z",
+      "wallSeconds": 2266,
+      "effectiveSeconds": 1456,
+      "delegatedSessionCount": 4,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 1602,
+          "effectiveSeconds": 801
+        },
+        {
+          "role": "subagent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 0.35,
+          "creditedFactor": 0.175,
+          "wallSeconds": 3746,
+          "effectiveSeconds": 655
+        }
+      ],
+      "focusFactor": 0.6425,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
       "id": "claude:afd88e736cc13cd10b794e4741ec9a3b",
       "sessionId": "b9ced5db-3945-468a-acc3-3bb23a3ee2b3",
       "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
@@ -6244,6 +6280,33 @@
         }
       ],
       "focusFactor": 0.5,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:ea5f381dcbe43848f050ea3a8a0b9035",
+      "sessionId": "21213ab8-b12e-408e-9648-6037705a5dd0",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "particle_iden",
+      "description": "Claude: particle_iden",
+      "startTime": "2026-12-16T10:30:41.012Z",
+      "endTime": "2026-12-16T10:40:17.960Z",
+      "wallSeconds": 567,
+      "effectiveSeconds": 283,
+      "delegatedSessionCount": 0,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 567,
+          "effectiveSeconds": 283
+        }
+      ],
+      "focusFactor": 0.4991,
       "focusPolicyVersion": 3,
       "delegationCredit": 0.35
     }
