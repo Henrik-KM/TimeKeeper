@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-16T08:22:05.715Z",
+  "updatedAt": "2026-12-16T08:27:14.009Z",
   "dayStart": "2026-12-15T23:00:00.000Z",
   "rangeStart": "2026-09-17T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-16T08:22:32.576Z",
+    "observedAt": "2026-12-16T08:27:39.949Z",
     "primary": {
       "usedPercent": 37,
       "remainingPercent": 63,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-16T08:22:39.567Z"
+      "lastSeenAt": "2026-12-16T08:27:43.179Z"
     },
     {
       "key": "documents/codex/2026-12-09/can-you-see-the-lingoloop-project",
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 8,
       "assistantSessionCount": 8,
-      "lastSeenAt": "2026-12-16T08:22:30.387Z"
+      "lastSeenAt": "2026-12-16T08:27:47.144Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -155,9 +155,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 37362,
+      "activityCount": 37481,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-16T08:22:39.567Z"
+      "lastSeenAt": "2026-12-16T08:27:43.179Z"
     },
     {
       "key": "01a25c6a-b1f2-7fd1-a53a-cb7be3088917",
@@ -211,23 +211,6 @@
       "lastSeenAt": "2026-12-09T13:00:39.896Z"
     },
     {
-      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
-      "title": "Stanford family visas",
-      "threadSource": "",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 5929,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-16T08:22:30.387Z"
-    },
-    {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
       "sessionId": "01a226dc-c1a9-7593-a17c-4212957b7044",
       "title": "Stanford travel and arrival",
@@ -240,9 +223,26 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 6340,
+      "activityCount": 6565,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-16T08:12:49.220Z"
+      "lastSeenAt": "2026-12-16T08:27:47.144Z"
+    },
+    {
+      "key": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "sessionId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "title": "Stanford family visas",
+      "threadSource": "",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 6090,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-16T08:25:53.955Z"
     },
     {
       "key": "01a23212-e881-7221-b085-e4ba670bf74f",
@@ -12872,6 +12872,52 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-761d6880e9eab8545985f858",
+      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-16T07:39:02.479Z",
+      "endTime": "2026-12-16T08:05:19.599Z",
+      "wallSeconds": 828,
+      "focusFactor": 0.7234,
+      "effectiveSeconds": 599,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 87,
+          "effectiveSeconds": 43
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 740,
+          "effectiveSeconds": 555
+        }
+      ],
+      "description": "Codex: Stanford insurance"
     },
     {
       "id": "codex-aa6311b564076ff02fa173ff",
