@@ -4,9 +4,9 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-17T22:57:02.192Z",
-  "dayStart": "2026-12-16T23:00:00.000Z",
-  "rangeStart": "2026-09-18T22:00:00.000Z",
+  "updatedAt": "2026-12-17T23:02:02.231Z",
+  "dayStart": "2026-12-17T23:00:00.000Z",
+  "rangeStart": "2026-09-19T22:00:00.000Z",
   "lookbackDays": 90,
   "recentLookbackDays": 7,
   "policyBackfillRepositories": [
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-17T22:57:09.297Z",
+    "observedAt": "2026-12-17T23:02:06.976Z",
     "primary": {
       "usedPercent": 78,
       "remainingPercent": 22,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-21T21:01:31.000Z"
+      "resetsAt": "2026-12-21T21:01:32.000Z"
     },
     "secondary": null
   },
@@ -6712,198 +6712,6 @@
       "codexBackfill": true
     },
     {
-      "id": "codex-45b0baa0ed97457c1d97377b",
-      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T00:05:24.720Z",
-      "endTime": "2026-12-11T00:15:13.149Z",
-      "wallSeconds": 587,
-      "focusFactor": 0.4991,
-      "effectiveSeconds": 293,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 587,
-          "effectiveSeconds": 293
-        }
-      ],
-      "description": "Codex: Stanford housing and payment"
-    },
-    {
-      "id": "codex-6bb1629308cc24100196a908",
-      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "projectKey": "Structured AL",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T01:09:25.423Z",
-      "endTime": "2026-12-11T01:10:21.836Z",
-      "wallSeconds": 56,
-      "focusFactor": 0.5,
-      "effectiveSeconds": 28,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.1-sol",
-          "effort": "low",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 56,
-          "effectiveSeconds": 28
-        }
-      ],
-      "description": "Codex: Structured AL"
-    },
-    {
-      "id": "codex-79833b9d634f15a4512e7944",
-      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "projectKey": "Structured AL",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T04:14:28.461Z",
-      "endTime": "2026-12-11T04:15:09.636Z",
-      "wallSeconds": 41,
-      "focusFactor": 0.4878,
-      "effectiveSeconds": 20,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.1-sol",
-          "effort": "low",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 41,
-          "effectiveSeconds": 20
-        }
-      ],
-      "description": "Codex: Structured AL"
-    },
-    {
-      "id": "codex-d4c8fd13452ff108fbcc15fa",
-      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "projectKey": "Structured AL",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T07:15:30.926Z",
-      "endTime": "2026-12-11T07:16:14.956Z",
-      "wallSeconds": 43,
-      "focusFactor": 0.4884,
-      "effectiveSeconds": 21,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.1-sol",
-          "effort": "low",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 43,
-          "effectiveSeconds": 21
-        }
-      ],
-      "description": "Codex: Structured AL"
-    },
-    {
-      "id": "codex-fcaf9183b8f33847bc96847d",
-      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T07:55:33.711Z",
-      "endTime": "2026-12-11T07:57:36.412Z",
-      "wallSeconds": 122,
-      "focusFactor": 0.5,
-      "effectiveSeconds": 61,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 122,
-          "effectiveSeconds": 61
-        }
-      ],
-      "description": "Codex: Stanford budget"
-    },
-    {
-      "id": "codex-e92b92e7425463af173bbc76",
-      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T08:02:33.897Z",
-      "endTime": "2026-12-11T08:03:23.684Z",
-      "wallSeconds": 49,
-      "focusFactor": 0.4898,
-      "effectiveSeconds": 24,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 49,
-          "effectiveSeconds": 24
-        }
-      ],
-      "description": "Codex: Stanford insurance"
-    },
-    {
       "id": "codex-990a1a441262923dc36d7805",
       "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
       "projectKey": "email-helper",
@@ -6933,39 +6741,8 @@
           "effectiveSeconds": 3
         }
       ],
-      "description": "Codex: email-helper"
-    },
-    {
-      "id": "codex-96465a44cad338716f700a5f",
-      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T08:05:01.783Z",
-      "endTime": "2026-12-11T08:07:46.417Z",
-      "wallSeconds": 164,
-      "focusFactor": 0.5,
-      "effectiveSeconds": 82,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 164,
-          "effectiveSeconds": 82
-        }
-      ],
-      "description": "Codex: Stanford travel and arrival"
+      "description": "Codex: email-helper",
+      "codexBackfill": true
     },
     {
       "id": "codex-14c47b802f19ac20f14f2929",
@@ -7007,71 +6784,8 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 2407,
         "reasoning_output_tokens": 927
-      }
-    },
-    {
-      "id": "codex-830102d2fe717f248a556f56",
-      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T08:42:04.676Z",
-      "endTime": "2026-12-11T09:37:13.482Z",
-      "wallSeconds": 1256,
-      "focusFactor": 0.5,
-      "effectiveSeconds": 628,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 1256,
-          "effectiveSeconds": 628
-        }
-      ],
-      "description": "Codex: Stanford housing and payment"
-    },
-    {
-      "id": "codex-6916017ad3782826c61a33e8",
-      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
-      "projectKey": "Structured AL",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T10:50:35.031Z",
-      "endTime": "2026-12-11T10:51:21.143Z",
-      "wallSeconds": 45,
-      "focusFactor": 0.4889,
-      "effectiveSeconds": 22,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.1-sol",
-          "effort": "low",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 45,
-          "effectiveSeconds": 22
-        }
-      ],
-      "description": "Codex: Structured AL"
+      },
+      "codexBackfill": true
     },
     {
       "id": "codex-d8ef4ed3c65bee3b9826996b",
@@ -7103,7 +6817,8 @@
           "effectiveSeconds": 20
         }
       ],
-      "description": "Codex: email-helper"
+      "description": "Codex: email-helper",
+      "codexBackfill": true
     },
     {
       "id": "codex-819f1d50f8b0bcd33bdfe40f",
@@ -7145,7 +6860,8 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 5030,
         "reasoning_output_tokens": 1922
-      }
+      },
+      "codexBackfill": true
     },
     {
       "id": "codex-57c43f3759f22b95304d4a8c",
@@ -7187,39 +6903,8 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1052,
         "reasoning_output_tokens": 325
-      }
-    },
-    {
-      "id": "codex-3e0cbeeb2163f01a47a64cc0",
-      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T12:40:40.285Z",
-      "endTime": "2026-12-11T12:46:55.800Z",
-      "wallSeconds": 371,
-      "focusFactor": 0.4987,
-      "effectiveSeconds": 185,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 371,
-          "effectiveSeconds": 185
-        }
-      ],
-      "description": "Codex: Stanford housing and payment"
+      },
+      "codexBackfill": true
     },
     {
       "id": "codex-3692ebd4ca37ad328fb2ab40",
@@ -7261,39 +6946,8 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1068,
         "reasoning_output_tokens": 278
-      }
-    },
-    {
-      "id": "codex-8dc14729858a1429a27be48a",
-      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
-      "projectKey": "Bao",
-      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "timekeeperProjectName": "Anders",
-      "startTime": "2026-12-11T16:52:50.963Z",
-      "endTime": "2026-12-11T17:06:36.999Z",
-      "wallSeconds": 825,
-      "focusFactor": 0.4994,
-      "effectiveSeconds": 412,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 1,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "gpt-6.2-sol",
-          "effort": "max",
-          "baseFactor": 0.5,
-          "factor": 0.5,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.5,
-          "repositoryMultiplier": 1,
-          "wallSeconds": 825,
-          "effectiveSeconds": 412
-        }
-      ],
-      "description": "Codex: Stanford housing and payment"
+      },
+      "codexBackfill": true
     },
     {
       "id": "codex-70daa07a2c8381c4e0efaf26",
@@ -7335,7 +6989,8 @@
         "cache_write_input_tokens": 0,
         "output_tokens": 1062,
         "reasoning_output_tokens": 326
-      }
+      },
+      "codexBackfill": true
     },
     {
       "id": "codex-d887aeff7416cfb48aa247b0",
