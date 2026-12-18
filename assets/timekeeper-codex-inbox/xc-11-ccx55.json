@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-18T18:22:02.881Z",
+  "updatedAt": "2026-12-18T18:27:02.533Z",
   "dayStart": "2026-12-17T23:00:00.000Z",
   "rangeStart": "2026-09-19T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-18T18:22:18.924Z",
+    "observedAt": "2026-12-18T18:27:15.043Z",
     "primary": {
       "usedPercent": 95,
       "remainingPercent": 5,
@@ -14881,6 +14881,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-f153b2d313a0e3f614385a4d",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-18T18:01:18.224Z",
+      "endTime": "2026-12-18T18:09:33.384Z",
+      "wallSeconds": 495,
+      "focusFactor": 0.499,
+      "effectiveSeconds": 247,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 495,
+          "effectiveSeconds": 247
+        }
+      ],
+      "description": "Codex: Stanford budget"
     }
   ]
 }
