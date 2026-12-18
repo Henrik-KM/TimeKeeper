@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "desktop-5efmvpq-hkm",
-  "updatedAt": "2026-12-18T08:52:02.078Z",
+  "updatedAt": "2026-12-18T09:07:02.144Z",
   "dayStart": "2026-12-17T23:00:00.000Z",
   "rangeStart": "2026-12-02T23:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-18T08:46:18.362Z",
+    "observedAt": "2026-12-18T09:06:59.713Z",
     "primary": {
-      "usedPercent": 87,
-      "remainingPercent": 13,
+      "usedPercent": 88,
+      "remainingPercent": 12,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-21T21:01:31.000Z"
     },
@@ -1954,6 +1954,52 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 5273,
           "effectiveSeconds": 3954
+        }
+      ],
+      "description": "Codex: IFLAI"
+    },
+    {
+      "id": "codex-5d3380d5eb3a854ee3d4c92a",
+      "threadId": "01a13f64-e505-7641-88bf-13a69afc07a0",
+      "projectKey": "IFLAI",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-18T06:16:45.683Z",
+      "endTime": "2026-12-18T08:46:18.976Z",
+      "wallSeconds": 6534,
+      "focusFactor": 0.7499,
+      "effectiveSeconds": 4900,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 6363,
+          "effectiveSeconds": 4772
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 170,
+          "effectiveSeconds": 127
         }
       ],
       "description": "Codex: IFLAI"
