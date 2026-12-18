@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-18T19:12:02.374Z",
+  "updatedAt": "2026-12-18T19:17:02.659Z",
   "dayStart": "2026-12-17T23:00:00.000Z",
   "rangeStart": "2026-09-19T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,12 +17,12 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-18T19:12:15.752Z",
+    "observedAt": "2026-12-18T19:17:14.568Z",
     "primary": {
-      "usedPercent": 95,
-      "remainingPercent": 5,
+      "usedPercent": 96,
+      "remainingPercent": 4,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-21T21:01:32.000Z"
+      "resetsAt": "2026-12-21T21:01:31.000Z"
     },
     "secondary": null
   },
@@ -68,7 +68,7 @@
       "match": "Anders",
       "sessionCount": 9,
       "assistantSessionCount": 9,
-      "lastSeenAt": "2026-12-18T19:12:21.951Z"
+      "lastSeenAt": "2026-12-18T19:16:48.685Z"
     },
     {
       "key": "github/anders/structured al",
@@ -161,9 +161,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 51220,
+      "activityCount": 51403,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-18T19:12:21.951Z"
+      "lastSeenAt": "2026-12-18T19:16:48.685Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -14959,6 +14959,38 @@
         }
       ],
       "description": "Codex: Stanford budget"
+    },
+    {
+      "id": "codex-f599f05b932addbe9bea8675",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-18T18:55:18.922Z",
+      "endTime": "2026-12-18T18:56:26.191Z",
+      "wallSeconds": 67,
+      "focusFactor": 0.4925,
+      "effectiveSeconds": 33,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 67,
+          "effectiveSeconds": 33
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
