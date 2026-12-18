@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-18T07:57:02.792Z",
+  "updatedAt": "2026-12-18T08:02:02.108Z",
   "dayStart": "2026-12-17T23:00:00.000Z",
   "rangeStart": "2026-09-19T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,17 +17,31 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-18T07:57:07.383Z",
+    "observedAt": "2026-12-18T08:02:14.644Z",
     "primary": {
-      "usedPercent": 84,
-      "remainingPercent": 16,
+      "usedPercent": 85,
+      "remainingPercent": 15,
       "windowMinutes": 10080,
-      "resetsAt": "2026-12-21T21:01:32.000Z"
+      "resetsAt": "2026-12-21T21:01:31.000Z"
     },
     "secondary": null
   },
   "retractedExternalIds": [],
   "mappingAudit": [
+    {
+      "key": "github/scholarships",
+      "displayPath": "GitHub/Scholarships",
+      "projectFolder": "Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "projectId": null,
+      "projectName": "",
+      "matchType": null,
+      "match": "",
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
+      "lastSeenAt": "2026-12-18T08:02:19.475Z"
+    },
     {
       "key": "github/timekeeper",
       "displayPath": "GitHub/TimeKeeper",
@@ -43,18 +57,18 @@
       "lastSeenAt": "2026-12-17T18:04:41.500Z"
     },
     {
-      "key": "github/scholarships",
-      "displayPath": "GitHub/Scholarships",
-      "projectFolder": "Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "projectId": null,
-      "projectName": "",
-      "matchType": null,
-      "match": "",
-      "sessionCount": 1,
-      "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-17T08:39:01.089Z"
+      "key": "github/iflai/email-helper",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "projectFolder": "IFLAI",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "matchType": "githubParentFolder",
+      "match": "IFLAI",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-18T08:02:09.428Z"
     },
     {
       "key": "github/anders/bao",
@@ -68,7 +82,7 @@
       "match": "Anders",
       "sessionCount": 8,
       "assistantSessionCount": 8,
-      "lastSeenAt": "2026-12-18T07:57:18.683Z"
+      "lastSeenAt": "2026-12-18T08:00:17.194Z"
     },
     {
       "key": "github/anders/structured al",
@@ -83,23 +97,26 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-18T06:52:17.375Z"
-    },
-    {
-      "key": "github/iflai/email-helper",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "projectFolder": "IFLAI",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "matchType": "githubParentFolder",
-      "match": "IFLAI",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-17T17:23:23.051Z"
     }
   ],
   "sessionMappingAudit": [
+    {
+      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/Scholarships",
+      "repoName": "Scholarships",
+      "status": "unmapped",
+      "mappingSource": null,
+      "projectId": null,
+      "projectName": "",
+      "match": "",
+      "backfillDays": 7,
+      "activityCount": 38700,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-18T08:02:19.475Z"
+    },
     {
       "key": "01a284fe-103a-79d0-b2bf-7a1bd9e9bf15",
       "sessionId": "01a284fe-103a-79d0-b2bf-7a1bd9e9bf15",
@@ -118,21 +135,21 @@
       "lastSeenAt": "2026-12-17T18:04:41.500Z"
     },
     {
-      "key": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
-      "sessionId": "01a18d79-7f15-7d71-97d7-1f0fc5d5b05f",
+      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
       "title": "",
       "threadSource": "user",
-      "displayPath": "GitHub/Scholarships",
-      "repoName": "Scholarships",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 38689,
+      "activityCount": 3077,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-17T08:39:01.089Z"
+      "lastSeenAt": "2026-12-18T08:02:09.428Z"
     },
     {
       "key": "01a226df-09f9-73a1-b141-15b2bd244611",
@@ -147,9 +164,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 4396,
+      "activityCount": 4467,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-18T07:57:18.683Z"
+      "lastSeenAt": "2026-12-18T08:00:17.194Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -252,23 +269,6 @@
       "activityCount": 4434,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-17T16:06:33.630Z"
-    },
-    {
-      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 3068,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-17T08:08:58.426Z"
     },
     {
       "key": "01a27b35-6704-70b1-99e4-c264ef5cb200",
