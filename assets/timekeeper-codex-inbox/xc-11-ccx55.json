@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-18T20:52:02.629Z",
+  "updatedAt": "2026-12-18T20:57:02.533Z",
   "dayStart": "2026-12-17T23:00:00.000Z",
   "rangeStart": "2026-09-19T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-18T20:52:15.929Z",
+    "observedAt": "2026-12-18T20:57:15.206Z",
     "primary": {
       "usedPercent": 0,
       "remainingPercent": 100,
@@ -15055,6 +15055,52 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-763c34a5cbf49d44235aa938",
+      "threadId": "01a23b5c-c23a-7a50-8ed8-478d3f898a7a",
+      "projectKey": "sem-imaging",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-18T20:20:21.850Z",
+      "endTime": "2026-12-18T20:37:44.333Z",
+      "wallSeconds": 352,
+      "focusFactor": 0.7472,
+      "effectiveSeconds": 263,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 351,
+          "effectiveSeconds": 263
+        }
+      ],
+      "description": "Codex: sem-imaging"
     }
   ]
 }
