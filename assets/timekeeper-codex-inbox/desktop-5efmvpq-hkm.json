@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "desktop-5efmvpq-hkm",
-  "updatedAt": "2026-12-18T17:07:03.113Z",
+  "updatedAt": "2026-12-18T17:22:03.127Z",
   "dayStart": "2026-12-17T23:00:00.000Z",
   "rangeStart": "2026-12-02T23:00:00.000Z",
   "lookbackDays": 90,
@@ -2340,6 +2340,38 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 263,
           "effectiveSeconds": 197
+        }
+      ],
+      "description": "Codex: IFLAI"
+    },
+    {
+      "id": "codex-d247465b793c9794cb95e129",
+      "threadId": "01a289e3-9244-7862-a4f5-c9f282884dfb",
+      "projectKey": "IFLAI",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-18T16:42:20.859Z",
+      "endTime": "2026-12-18T16:53:12.524Z",
+      "wallSeconds": 289,
+      "focusFactor": 0.7474,
+      "effectiveSeconds": 216,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 289,
+          "effectiveSeconds": 216
         }
       ],
       "description": "Codex: IFLAI"
