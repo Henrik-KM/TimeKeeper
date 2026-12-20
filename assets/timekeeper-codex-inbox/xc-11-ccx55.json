@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-20T08:22:03.048Z",
+  "updatedAt": "2026-12-20T08:27:02.988Z",
   "dayStart": "2026-12-19T23:00:00.000Z",
   "rangeStart": "2026-09-21T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-20T08:22:12.198Z",
+    "observedAt": "2026-12-20T08:27:09.378Z",
     "primary": {
       "usedPercent": 13,
       "remainingPercent": 87,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-20T08:22:13.725Z"
+      "lastSeenAt": "2026-12-20T08:24:45.340Z"
     },
     {
       "key": "github/timekeeper",
@@ -127,9 +127,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 41578,
+      "activityCount": 41666,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-20T08:22:13.725Z"
+      "lastSeenAt": "2026-12-20T08:24:45.340Z"
     },
     {
       "key": "01a284fe-103a-79d0-b2bf-7a1bd9e9bf15",
@@ -389,9 +389,9 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 201,
+    "discovered": 202,
     "imported": 182,
-    "invalid": 19,
+    "invalid": 20,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
@@ -14807,6 +14807,38 @@
         }
       ],
       "description": "Codex: Suggest Stanford email responses"
+    },
+    {
+      "id": "codex-7dd895e055fc4a4fdb128e34",
+      "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-20T07:58:52.616Z",
+      "endTime": "2026-12-20T08:05:57.325Z",
+      "wallSeconds": 424,
+      "focusFactor": 0.1981,
+      "effectiveSeconds": 84,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-terra",
+          "effort": "low",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 424,
+          "effectiveSeconds": 84
+        }
+      ],
+      "description": "Codex: email-helper"
     },
     {
       "id": "codex-13db0f71d33ca7b5ac20b7a7",
