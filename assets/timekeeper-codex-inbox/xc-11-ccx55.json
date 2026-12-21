@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-21T07:52:01.927Z",
+  "updatedAt": "2026-12-21T07:57:02.058Z",
   "dayStart": "2026-12-20T23:00:00.000Z",
   "rangeStart": "2026-09-22T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-21T07:52:13.804Z",
+    "observedAt": "2026-12-21T07:57:14.304Z",
     "primary": {
-      "usedPercent": 31,
-      "remainingPercent": 69,
+      "usedPercent": 32,
+      "remainingPercent": 68,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-26T22:14:22.000Z"
     },
@@ -57,6 +57,20 @@
       "lastSeenAt": "2026-12-17T18:04:41.500Z"
     },
     {
+      "key": "github/iflai/email-helper",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "projectFolder": "IFLAI",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "matchType": "githubParentFolder",
+      "match": "IFLAI",
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
+      "lastSeenAt": "2026-12-21T07:57:13.202Z"
+    },
+    {
       "key": "github/anders/bao",
       "displayPath": "GitHub/Anders/Bao",
       "projectFolder": "Anders",
@@ -83,20 +97,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-21T06:57:51.267Z"
-    },
-    {
-      "key": "github/iflai/email-helper",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "projectFolder": "IFLAI",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "matchType": "githubParentFolder",
-      "match": "IFLAI",
-      "sessionCount": 3,
-      "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-20T09:10:33.884Z"
     },
     {
       "key": "github/iflai/sem-imaging",
@@ -147,6 +147,23 @@
       "activityCount": 1091,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-17T18:04:41.500Z"
+    },
+    {
+      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "title": "",
+      "threadSource": "user",
+      "displayPath": "GitHub/IFLAI/email-helper",
+      "repoName": "email-helper",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "projectName": "IFLAI",
+      "match": "IFLAI",
+      "backfillDays": 7,
+      "activityCount": 4560,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-21T07:57:13.202Z"
     },
     {
       "key": "01a28a4e-bb1b-7223-b3a9-d498aa71c14e",
@@ -268,23 +285,6 @@
       "lastSeenAt": "2026-12-20T09:10:33.884Z"
     },
     {
-      "key": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "sessionId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
-      "title": "",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 4409,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-20T08:05:57.325Z"
-    },
-    {
       "key": "01a23b5c-c23a-7a50-8ed8-478d3f898a7a",
       "sessionId": "01a23b5c-c23a-7a50-8ed8-478d3f898a7a",
       "title": "",
@@ -389,9 +389,9 @@
   ],
   "emailUsageAudit": {
     "source": "henrik-email",
-    "discovered": 209,
+    "discovered": 210,
     "imported": 182,
-    "invalid": 27,
+    "invalid": 28,
     "outsideWindow": 0,
     "duplicateSessions": 0,
     "estimatedSessions": 0,
@@ -14581,6 +14581,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-cbcca5522d74e270c91f961b",
+      "threadId": "01a28a4e-bb1b-7223-b3a9-d498aa71c14e",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-21T07:28:43.184Z",
+      "endTime": "2026-12-21T07:38:59.338Z",
+      "wallSeconds": 615,
+      "focusFactor": 0.7496,
+      "effectiveSeconds": 461,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 615,
+          "effectiveSeconds": 461
+        }
+      ],
+      "description": "Codex: Suggest Stanford email responses"
     }
   ]
 }
