@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-21T19:12:21.173Z",
+  "updatedAt": "2026-12-21T19:17:08.035Z",
   "dayStart": "2026-12-20T23:00:00.000Z",
   "rangeStart": "2026-09-22T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-21T19:12:37.698Z",
+    "observedAt": "2026-12-21T19:17:21.936Z",
     "primary": {
       "usedPercent": 48,
       "remainingPercent": 52,
@@ -68,7 +68,7 @@
       "match": "Anders",
       "sessionCount": 9,
       "assistantSessionCount": 9,
-      "lastSeenAt": "2026-12-21T19:12:56.693Z"
+      "lastSeenAt": "2026-12-21T19:14:23.589Z"
     },
     {
       "key": "github/anders/structured al",
@@ -161,9 +161,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 64319,
+      "activityCount": 64360,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-21T19:12:56.693Z"
+      "lastSeenAt": "2026-12-21T19:14:23.589Z"
     },
     {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
@@ -15221,6 +15221,38 @@
         }
       ],
       "description": "Codex: Stanford budget"
+    },
+    {
+      "id": "codex-cd246ead478a0f422d52629b",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-21T18:56:23.071Z",
+      "endTime": "2026-12-21T18:57:30.459Z",
+      "wallSeconds": 67,
+      "focusFactor": 0.4925,
+      "effectiveSeconds": 33,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 67,
+          "effectiveSeconds": 33
+        }
+      ],
+      "description": "Codex: Structured AL"
     }
   ]
 }
