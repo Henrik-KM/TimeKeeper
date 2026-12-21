@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-21T06:17:02.938Z",
+  "updatedAt": "2026-12-21T06:22:03.041Z",
   "dayStart": "2026-12-20T23:00:00.000Z",
   "rangeStart": "2026-09-22T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,10 +17,10 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-21T06:17:12.574Z",
+    "observedAt": "2026-12-21T06:22:12.677Z",
     "primary": {
-      "usedPercent": 29,
-      "remainingPercent": 71,
+      "usedPercent": 30,
+      "remainingPercent": 70,
       "windowMinutes": 10080,
       "resetsAt": "2026-12-26T22:14:22.000Z"
     },
@@ -14485,6 +14485,38 @@
         }
       ],
       "description": "Codex: Stanford housing and payment"
+    },
+    {
+      "id": "codex-b7d4578c90b81500ec2a992c",
+      "threadId": "01a226dd-fc57-7950-bd9a-032f73548de2",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-21T05:58:42.333Z",
+      "endTime": "2026-12-21T06:03:27.544Z",
+      "wallSeconds": 227,
+      "focusFactor": 0.7489,
+      "effectiveSeconds": 170,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 227,
+          "effectiveSeconds": 170
+        }
+      ],
+      "description": "Codex: Stanford family visas"
     }
   ]
 }
