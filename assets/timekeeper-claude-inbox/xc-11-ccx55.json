@@ -3,7 +3,7 @@
   "focusPolicyVersion": 3,
   "source": "timekeeper-claude-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-22T11:01:02.442Z",
+  "updatedAt": "2026-12-22T11:11:05.670Z",
   "rangeStart": "2026-11-22T23:00:00.000Z",
   "lookbackDays": 30,
   "retractedExternalIds": [
@@ -65,7 +65,9 @@
     "claude:aa7ab49d5e291e722cb55fd93fdf2980",
     "claude:783253a09e69162fd694a9414ad9c4a5",
     "claude:427dea8d95217232d8c550ae2509537b",
-    "claude:622650818b76987d4e1f9454d4d85157"
+    "claude:622650818b76987d4e1f9454d4d85157",
+    "claude:f56540b8b4d4b6e7664d522887244235",
+    "claude:42cb49d30a9fbb5710e953ac0dbc8488"
   ],
   "records": [
     {
@@ -6005,6 +6007,87 @@
         }
       ],
       "focusFactor": 0.4961,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:3166a3df2d2dca9b1240288244e59493",
+      "sessionId": "c7f92e07-1158-4d78-92bf-522649e40c0a",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "genAI-review",
+      "description": "Claude: genAI-review",
+      "startTime": "2026-12-22T10:44:38.378Z",
+      "endTime": "2026-12-22T10:49:47.249Z",
+      "wallSeconds": 308,
+      "effectiveSeconds": 154,
+      "delegatedSessionCount": 0,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 308,
+          "effectiveSeconds": 154
+        }
+      ],
+      "focusFactor": 0.5,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:d09df100f47bbe8691981f889f32ebeb",
+      "sessionId": "cde79dfa-4cd9-4516-8772-b7dfe666e8cf",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "Experiment_reporting_protocol",
+      "description": "Claude: Experiment_reporting_protocol",
+      "startTime": "2026-12-22T10:44:41.716Z",
+      "endTime": "2026-12-22T10:53:22.276Z",
+      "wallSeconds": 519,
+      "effectiveSeconds": 259,
+      "delegatedSessionCount": 0,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 519,
+          "effectiveSeconds": 259
+        }
+      ],
+      "focusFactor": 0.499,
+      "focusPolicyVersion": 3,
+      "delegationCredit": 0.35
+    },
+    {
+      "id": "claude:6793c5dd2f2c21997cdb19eab1ee0ed5",
+      "sessionId": "6a17d6fa-891f-4e62-a569-16510bd42b8b",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "repoName": "Bao",
+      "description": "Claude: Bao",
+      "startTime": "2026-12-22T10:44:58.350Z",
+      "endTime": "2026-12-22T10:53:31.004Z",
+      "wallSeconds": 512,
+      "effectiveSeconds": 256,
+      "delegatedSessionCount": 0,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "opus",
+          "factor": 0.5,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "wallSeconds": 512,
+          "effectiveSeconds": 256
+        }
+      ],
+      "focusFactor": 0.5,
       "focusPolicyVersion": 3,
       "delegationCredit": 0.35
     }
