@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-22T08:22:03.401Z",
+  "updatedAt": "2026-12-22T08:27:02.930Z",
   "dayStart": "2026-12-21T23:00:00.000Z",
   "rangeStart": "2026-09-23T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-22T08:22:22.535Z",
+    "observedAt": "2026-12-22T08:27:18.818Z",
     "primary": {
       "usedPercent": 59,
       "remainingPercent": 41,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-22T08:21:58.593Z"
+      "lastSeenAt": "2026-12-22T08:27:16.421Z"
     },
     {
       "key": "github/timekeeper",
@@ -127,9 +127,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 43688,
+      "activityCount": 43806,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-22T08:21:58.593Z"
+      "lastSeenAt": "2026-12-22T08:27:16.421Z"
     },
     {
       "key": "01a284fe-103a-79d0-b2bf-7a1bd9e9bf15",
@@ -14464,6 +14464,70 @@
         }
       ],
       "description": "Codex: Suggest Stanford email responses"
+    },
+    {
+      "id": "codex-c32ff56ae6ddeb58583e9aa4",
+      "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-22T07:56:47.840Z",
+      "endTime": "2026-12-22T08:06:33.728Z",
+      "wallSeconds": 585,
+      "focusFactor": 0.2,
+      "effectiveSeconds": 117,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-terra",
+          "effort": "low",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 585,
+          "effectiveSeconds": 117
+        }
+      ],
+      "description": "Codex: email-helper"
+    },
+    {
+      "id": "codex-2983f999f0e1d78569453652",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-22T08:00:48.126Z",
+      "endTime": "2026-12-22T08:05:15.431Z",
+      "wallSeconds": 265,
+      "focusFactor": 0.4981,
+      "effectiveSeconds": 132,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 265,
+          "effectiveSeconds": 132
+        }
+      ],
+      "description": "Codex: Stanford budget"
     }
   ]
 }
