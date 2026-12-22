@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-22T11:52:03.808Z",
+  "updatedAt": "2026-12-22T11:57:04.566Z",
   "dayStart": "2026-12-21T23:00:00.000Z",
   "rangeStart": "2026-09-23T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-22T11:52:17.325Z",
+    "observedAt": "2026-12-22T11:57:17.974Z",
     "primary": {
       "usedPercent": 65,
       "remainingPercent": 35,
@@ -14557,6 +14557,38 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 581,
           "effectiveSeconds": 435
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-c7f91ff04cb0abcb9e4cd2ab",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-22T11:21:43.715Z",
+      "endTime": "2026-12-22T11:36:48.344Z",
+      "wallSeconds": 755,
+      "focusFactor": 0.7497,
+      "effectiveSeconds": 566,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 755,
+          "effectiveSeconds": 566
         }
       ],
       "description": "Codex: Stanford travel and arrival"
