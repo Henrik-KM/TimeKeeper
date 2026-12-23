@@ -57,6 +57,12 @@ function hasContinuousTiming(entry) {
   return span > 0 && Math.abs(span - Number(entry.elapsedSeconds)) <= 2;
 }
 
+// Correction feeds identify the bridge's original credit, before profile rules.
+function bridgeSeconds(entry) {
+  const multiplier = Number(entry.codexChatFocusMultiplier) || 1;
+  return Number((Number(entry.duration) / multiplier).toFixed(8));
+}
+
 /**
  * Reconcile imported identity and explicit replacements, never descriptions or
  * overlapping timestamps alone. Removed entries are returned intact for recovery.
@@ -90,7 +96,7 @@ export function reconcileCodexEntries(
       replacement.projectId !== entry.projectId ||
       entry.startTime !== correction.startTime ||
       entry.endTime !== correction.endTime ||
-      Number(entry.duration) !== correction.effectiveSeconds ||
+      bridgeSeconds(entry) !== correction.effectiveSeconds ||
       Date.parse(replacement.startTime) > Date.parse(entry.startTime) ||
       Date.parse(replacement.endTime) < Date.parse(entry.endTime)
     )
@@ -99,7 +105,7 @@ export function reconcileCodexEntries(
       correction.reason === 'duplicate' &&
       (replacement.startTime !== entry.startTime ||
         replacement.endTime !== entry.endTime ||
-        replacement.duration !== entry.duration ||
+        bridgeSeconds(replacement) !== bridgeSeconds(entry) ||
         replacement.description !== entry.description)
     )
       continue;

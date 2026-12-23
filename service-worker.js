@@ -3,13 +3,13 @@
 const sw = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE_NAME = 'timekeeper-app-v77';
+const CACHE_NAME = 'timekeeper-app-v78';
 const APP_SHELL = [
   './',
   './index.html',
   './codex-analysis.html',
   './style.css?v=52',
-  './src/main.mjs?v=72',
+  './src/main.mjs?v=73',
   './src/shared/vendor/chart.umd.js?v=4.6.1',
   './src/features/agents/activity.mjs?v=1',
   './src/features/claude/policy.mjs?v=3',
@@ -21,9 +21,10 @@ const APP_SHELL = [
   './src/features/codex/top-performance-cache.mjs',
   './src/features/codex/analysis-page.mjs?v=4',
   './src/features/codex/analytics.mjs?v=2',
-  './src/features/codex/reconciliation.mjs?v=2',
+  './src/features/codex/reconciliation.mjs?v=3',
   './src/features/codex/policy.mjs',
-  './src/features/codex/revaluation.mjs?v=2',
+  './src/features/codex/revaluation.mjs?v=3',
+  './src/features/codex/chat-focus.mjs',
   './src/shared/runtime-helpers.mjs',
   './src/shared/id.mjs',
   './src/shared/profile-storage.mjs',
@@ -107,8 +108,8 @@ sw.addEventListener('activate', (event) => {
         if (!refreshExistingClients) return;
         clients.forEach((client) => {
           const url = new URL(client.url);
-          if (url.searchParams.get('timekeeper-update') === '77') return;
-          url.searchParams.set('timekeeper-update', '77');
+          if (url.searchParams.get('timekeeper-update') === '78') return;
+          url.searchParams.set('timekeeper-update', '78');
           client.navigate(url.href).catch(() => undefined);
         });
       })

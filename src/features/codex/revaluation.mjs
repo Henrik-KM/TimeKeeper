@@ -5,6 +5,7 @@ import {
   normalizeCodexFocusPolicy,
   resolveCodexFocusFactor
 } from './policy.mjs';
+import { chatFocusPatch, collectChatFocusRules } from './chat-focus.mjs';
 
 function finiteNumber(value) {
   const number = Number(value);
@@ -22,6 +23,12 @@ function firstText(...values) {
 export function isCodexEntry(entry) {
   if (!entry || typeof entry !== 'object') return false;
   const source = String(entry.source || '').toLowerCase();
+  if (
+    entry.isRunning ||
+    entry.manual === true ||
+    (source && !source.includes('codex'))
+  )
+    return false;
   const externalId = String(entry.externalId || '').toLowerCase();
   const description = String(entry.description || '').toLowerCase();
   return (
@@ -268,11 +275,31 @@ export function revalueCodexEntry(
   return { status: changed ? 'updated' : 'unchanged', patch };
 }
 
+// Start with the bridge's normal model, repository and delegation credit.
+// The chat multiplier belongs to the profile, so it also applies to old feeds.
+export function resolveCodexEntryFocus(entry, policy, rules) {
+  let patch = null;
+  if (needsCodexFocusRevaluation(entry, policy)) {
+    const result = revalueCodexEntry(entry, policy);
+    if (!result.patch) return result;
+    patch = result.patch;
+    if (entry.codexChatFocusMultiplier) patch.codexChatFocusMultiplier = 1;
+  }
+  const chat = chatFocusPatch(patch ? { ...entry, ...patch } : entry, rules);
+  if (chat) patch = { ...patch, ...chat };
+  return { status: patch ? 'updated' : 'unchanged', patch };
+}
+
 export function migrateCodexEntries(
   entries = [],
-  focusPolicy = DEFAULT_CODEX_FOCUS_POLICY
+  focusPolicy = DEFAULT_CODEX_FOCUS_POLICY,
+  savedRules = []
 ) {
   const policy = normalizeCodexFocusPolicy(focusPolicy);
+  const rules = collectChatFocusRules(
+    Array.isArray(entries) ? entries : [],
+    savedRules
+  );
   let scanned = 0;
   let updated = 0;
   let unable = 0;
@@ -281,11 +308,7 @@ export function migrateCodexEntries(
     ? entries.map((entry) => {
         if (!isCodexEntry(entry)) return entry;
         scanned += 1;
-        if (!needsCodexFocusRevaluation(entry, policy)) {
-          unchanged += 1;
-          return entry;
-        }
-        const result = revalueCodexEntry(entry, policy);
+        const result = resolveCodexEntryFocus(entry, policy, rules);
         if (result.status === 'unable') {
           unable += 1;
           return entry;
@@ -300,6 +323,7 @@ export function migrateCodexEntries(
     : [];
   return {
     entries: migratedEntries,
+    chatFocusRules: [...rules.values()],
     report: {
       version: policy.version,
       scanned,

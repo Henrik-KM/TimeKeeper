@@ -1867,8 +1867,8 @@ test('service worker never caches private cross-origin API responses', async () 
   expect(serviceWorker).toContain(
     'if (requestUrl.origin !== sw.location.origin) return;'
   );
-  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v77';");
-  expect(serviceWorker).toContain("'./src/main.mjs?v=72'");
+  expect(serviceWorker).toContain("const CACHE_NAME = 'timekeeper-app-v78';");
+  expect(serviceWorker).toContain("'./src/main.mjs?v=73'");
   expect(serviceWorker).toContain("'./src/shared/vendor/chart.umd.js?v=4.6.1'");
   expect(serviceWorker).toContain("'./src/shared/profile-storage.mjs'");
   expect(serviceWorker).toContain("'./src/shared/profile-database.mjs?v=2'");
@@ -1888,9 +1888,13 @@ test('service worker never caches private cross-origin API responses', async () 
     "'./src/features/codex/performance-worker.mjs'"
   );
   expect(serviceWorker).toContain("'./src/features/codex/policy.mjs'");
-  expect(serviceWorker).toContain("'./src/features/codex/revaluation.mjs?v=2'");
+  expect(serviceWorker).toContain("'./src/features/codex/revaluation.mjs?v=3'");
+  expect(serviceWorker).toContain("'./src/features/codex/chat-focus.mjs'");
   expect(serviceWorker).toContain(
-    "url.searchParams.set('timekeeper-update', '77')"
+    "'./src/features/codex/reconciliation.mjs?v=3'"
+  );
+  expect(serviceWorker).toContain(
+    "url.searchParams.set('timekeeper-update', '78')"
   );
   expect(serviceWorker).toContain("'./codex-analysis.html'");
   expect(serviceWorker).toContain(

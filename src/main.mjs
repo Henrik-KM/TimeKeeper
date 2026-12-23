@@ -36,7 +36,7 @@ import {
   normalizeCodexCorrections,
   normalizeCodexRecordIds,
   reconcileCodexEntries
-} from './features/codex/reconciliation.mjs?v=2';
+} from './features/codex/reconciliation.mjs?v=3';
 import {
   buildWealthGoalChartSeries,
   calculateHistoricalRegression,
@@ -107,9 +107,13 @@ import {
 } from './features/codex/policy.mjs';
 import {
   migrateCodexEntries,
-  needsCodexFocusRevaluation,
-  revalueCodexEntry
-} from './features/codex/revaluation.mjs?v=2';
+  resolveCodexEntryFocus
+} from './features/codex/revaluation.mjs?v=3';
+import {
+  collectChatFocusRules,
+  getChatFocusOptions,
+  normalizeChatFocusRules
+} from './features/codex/chat-focus.mjs';
 import { DEFAULT_CLAUDE_POLICY } from './features/claude/policy.mjs?v=3';
 import {
   CLAUDE_INBOX_PATH,
@@ -2383,6 +2387,7 @@ import {
       contextPath: CODEX_CONTEXT_DEFAULT_PATH,
       mappings: [],
       sessionMappings: CODEX_DEFAULT_SESSION_MAPPINGS,
+      chatFocusRules: [],
       mappingAudit: [],
       sessionMappingAudit: [],
       importedCodexRecordIds: [],
@@ -2486,6 +2491,7 @@ import {
           ? config.sessionMappings
           : CODEX_DEFAULT_SESSION_MAPPINGS
       ),
+      chatFocusRules: normalizeChatFocusRules(config.chatFocusRules),
       mappingAudit: normalizeCodexMappingAudit(config.mappingAudit),
       sessionMappingAudit: normalizeCodexSessionMappingAudit(
         config.sessionMappingAudit
@@ -2784,7 +2790,16 @@ import {
   }
 
   function runCodexPolicyMigration({ persist = true } = {}) {
-    const result = migrateCodexEntries(data.entries, CODEX_FOCUS_POLICY);
+    const config = data.codexIntegration;
+    const result = migrateCodexEntries(
+      data.entries,
+      CODEX_FOCUS_POLICY,
+      config.chatFocusRules
+    );
+    const rulesChanged =
+      JSON.stringify(config.chatFocusRules) !==
+      JSON.stringify(result.chatFocusRules);
+    config.chatFocusRules = result.chatFocusRules;
     const previous = data.codexIntegration.codexPolicyMigration;
     if (result.report.updated > 0) {
       data.entries = result.entries;
@@ -2800,7 +2815,10 @@ import {
         lastRunAt: new Date().toISOString()
       };
     }
-    if (persist && (result.report.updated > 0 || shouldRecordReport))
+    if (
+      persist &&
+      (rulesChanged || result.report.updated > 0 || shouldRecordReport)
+    )
       saveData();
     return result.report;
   }
@@ -4794,6 +4812,7 @@ import {
   async function importCodexInboxPayloads(payloads = []) {
     const config = getCodexIntegrationConfig();
     const importedIds = getCodexExistingExternalIds(config);
+    const chatRules = collectChatFocusRules([], config.chatFocusRules);
     const windowStart = getCodexImportWindowStart();
     let imported = 0;
     let skipped = 0;
@@ -4991,12 +5010,23 @@ import {
               : {}),
             ...(codexRepoName ? { codexRepoName } : {})
           };
-          if (needsCodexFocusRevaluation(codexMetadata, CODEX_FOCUS_POLICY)) {
-            const valuation = revalueCodexEntry(
-              { source: 'codex', ...codexMetadata },
-              CODEX_FOCUS_POLICY
-            );
-            if (valuation.patch) Object.assign(codexMetadata, valuation.patch);
+          // A replay can carry today's title for an older, unrelated interval.
+          const valuation = resolveCodexEntryFocus(
+            {
+              source: 'codex',
+              description: existingEntry?.description || record.description,
+              codexThreadId: existingEntry?.codexThreadId,
+              ...codexMetadata
+            },
+            CODEX_FOCUS_POLICY,
+            chatRules
+          );
+          if (valuation.patch) Object.assign(codexMetadata, valuation.patch);
+          if (
+            existingEntry?.codexChatFocusMultiplier &&
+            !codexMetadata.codexChatFocusMultiplier
+          ) {
+            codexMetadata.codexChatFocusMultiplier = 1;
           }
           if (alreadyImported) {
             const existingPolicyVersion =
@@ -5052,7 +5082,8 @@ import {
       updated,
       outdatedActivityRecords
     };
-    if (imported > 0) runCodexPolicyMigration({ persist: false });
+    if (imported > 0 || updated > 0)
+      runCodexPolicyMigration({ persist: false });
     codexImportRuntimeStatus = {
       pending: false,
       checkedAt: nowIso,
@@ -14596,14 +14627,137 @@ import {
     }
   }
 
+  let selectedFocusChat = '';
+
+  async function editChatFocus(chat) {
+    const automatic = chat.rule?.automaticFrom ? 50 : 100;
+    const values = await openFormDialog({
+      title: `Chat focus · ${chat.title}`,
+      fields: [
+        {
+          name: 'chatFocusMode',
+          label: 'Share of normal credit',
+          type: 'select',
+          value: chat.rule?.percent ? 'custom' : 'auto',
+          options: [
+            { value: 'auto', label: `Automatic · ${automatic}%` },
+            { value: 'custom', label: 'Custom' }
+          ]
+        },
+        {
+          name: 'chatFocusPercent',
+          label: 'Custom credit (1–200%)',
+          type: 'number',
+          value: chat.rule?.percent ?? automatic,
+          step: 1,
+          visibleWhen: (fields) => fields.chatFocusMode.value === 'custom'
+        }
+      ],
+      submitLabel: 'Save focus'
+    });
+    if (!values) return;
+    const percent =
+      values.chatFocusMode === 'custom'
+        ? Number(values.chatFocusPercent)
+        : null;
+    if (
+      percent !== null &&
+      (!Number.isInteger(percent) || percent < 1 || percent > 200)
+    ) {
+      showToast('Choose a whole percentage from 1 to 200.');
+      return;
+    }
+    const previousEntries = data.entries;
+    const previousConfig = data.codexIntegration;
+    const config = getCodexIntegrationConfig();
+    const rules = collectChatFocusRules([], config.chatFocusRules);
+    rules.set(chat.id, { ...rules.get(chat.id), threadId: chat.id, percent });
+    config.chatFocusRules = normalizeChatFocusRules([...rules.values()]);
+    const report = runCodexPolicyMigration({ persist: false });
+    try {
+      await saveData({ wait: true, requireCurrent: true });
+    } catch {
+      data.entries = previousEntries;
+      data.codexIntegration = previousConfig;
+      showToast(
+        'Could not save chat focus. Your previous credit is unchanged.'
+      );
+      return;
+    }
+    refreshAllViews();
+    showToast(
+      `Chat focus saved · ${report.updated} ${report.updated === 1 ? 'entry' : 'entries'} updated`
+    );
+  }
+
+  function renderChatFocus(section, config) {
+    const chats = getChatFocusOptions(data.entries, config);
+    if (!chats.length) return;
+    const row = document.createElement('div');
+    row.className = 'codex-mapping-audit-row';
+    const copy = document.createElement('div');
+    copy.className = 'codex-mapping-audit-copy';
+    const label = document.createElement('label');
+    label.textContent = 'Chat focus';
+    label.htmlFor = 'codexChatFocus';
+    const picker = document.createElement('select');
+    picker.id = label.htmlFor;
+    picker.className = 'command-input';
+    picker.style.minWidth = '0';
+    picker.style.textOverflow = 'ellipsis';
+    picker.style.paddingRight = '1.75rem';
+    const titleCounts = new Map();
+    for (const { title } of chats) {
+      titleCounts.set(title, (titleCounts.get(title) || 0) + 1);
+    }
+    for (const chat of chats) {
+      const label =
+        titleCounts.get(chat.title) > 1
+          ? `${chat.title} · ${chat.last ? new Date(chat.last).toLocaleDateString() : chat.id.slice(-6)}`
+          : chat.title;
+      picker.add(new Option(label, chat.id));
+      if (chat.id === selectedFocusChat) picker.value = chat.id;
+    }
+    const scope = document.createElement('span');
+    const status = document.createElement('span');
+    status.className = 'health-pill';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'btn secondary';
+    edit.textContent = 'Edit focus';
+    const sync = () => {
+      const chat = chats[picker.selectedIndex];
+      const rule = chat.rule;
+      const from = rule?.automaticFrom;
+      const percent = rule?.percent ?? (from ? 50 : 100);
+      scope.textContent = from
+        ? `Stanford logistics · From ${new Date(from).toLocaleString()}`
+        : 'Entire chat';
+      status.textContent = `${rule?.percent ? 'Custom' : 'Auto'} · ${percent}%`;
+    };
+    picker.addEventListener('change', () => {
+      selectedFocusChat = picker.value;
+      sync();
+    });
+    edit.addEventListener('click', () => {
+      selectedFocusChat = picker.value;
+      editChatFocus(chats[picker.selectedIndex]);
+    });
+    sync();
+    copy.append(label, picker, scope);
+    row.append(copy, status, edit);
+    section.appendChild(row);
+  }
+
   function renderCodexMappingAudit(section) {
     section.id = 'codexMappingAudit';
+    const config = getCodexIntegrationConfig();
+    renderChatFocus(section, config);
     const note = document.createElement('small');
     note.className = 'codex-summary-note';
     note.textContent =
       'Path and session diagnostics come from the desktop bridge. Session rules keep scratch-backed tasks mapped even when their temporary folder changes.';
     section.appendChild(note);
-    const config = getCodexIntegrationConfig();
     const sessionRows = config.sessionMappingAudit || [];
     const pathRows = config.mappingAudit || [];
     const renderList = (rows, { session = false } = {}) => {
@@ -21291,6 +21445,7 @@ import {
       delete entry.lastUpdateTime;
       delete entry.factor;
     });
+    runCodexPolicyMigration({ persist: false });
     updateEntryGroupingToggleLabel();
     data.projects.forEach((project) => {
       if (!project.color) project.color = getUniqueColor();
