@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-23T13:27:03.994Z",
+  "updatedAt": "2026-12-23T13:32:02.582Z",
   "dayStart": "2026-12-22T23:00:00.000Z",
   "rangeStart": "2026-09-24T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-23T13:27:48.941Z",
+    "observedAt": "2026-12-23T13:32:19.456Z",
     "primary": {
       "usedPercent": 25,
       "remainingPercent": 75,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-23T13:27:16.732Z"
+      "lastSeenAt": "2026-12-23T13:28:32.518Z"
     },
     {
       "key": "github/timekeeper",
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-23T13:27:48.941Z"
+      "lastSeenAt": "2026-12-23T13:32:24.111Z"
     },
     {
       "key": "github/anders/structured al",
@@ -155,9 +155,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 2495,
+      "activityCount": 2533,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-23T13:27:16.732Z"
+      "lastSeenAt": "2026-12-23T13:28:32.518Z"
     },
     {
       "key": "01a2a1f1-1bfe-7002-b605-23880dbf460d",
@@ -240,9 +240,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 81985,
+      "activityCount": 82116,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-23T13:27:48.941Z"
+      "lastSeenAt": "2026-12-23T13:32:24.111Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -14637,6 +14637,38 @@
         }
       ],
       "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-7fa2324f3774fc56c49e7096",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-23T13:04:59.053Z",
+      "endTime": "2026-12-23T13:12:14.485Z",
+      "wallSeconds": 434,
+      "focusFactor": 0.7512,
+      "effectiveSeconds": 326,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 434,
+          "effectiveSeconds": 325
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
     }
   ]
 }
