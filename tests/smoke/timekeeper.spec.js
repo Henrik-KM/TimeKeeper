@@ -65,6 +65,8 @@ async function gotoSection(page, sectionId, headingText) {
       grocery: 'Finances'
     };
     const moreItem = page.locator('.mobile-more-nav-item');
+    // The mobile menu is attached after the saved profile opens.
+    await moreItem.waitFor({ state: 'attached' });
     if (moreLabels[sectionId] && (await moreItem.isVisible())) {
       await moreItem.click();
       await page
