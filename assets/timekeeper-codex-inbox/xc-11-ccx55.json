@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-23T15:17:02.448Z",
+  "updatedAt": "2026-12-23T15:22:02.448Z",
   "dayStart": "2026-12-22T23:00:00.000Z",
   "rangeStart": "2026-09-24T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-23T15:17:16.526Z",
+    "observedAt": "2026-12-23T15:22:15.234Z",
     "primary": {
       "usedPercent": 28,
       "remainingPercent": 72,
@@ -96,7 +96,7 @@
       "match": "Anders",
       "sessionCount": 6,
       "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-23T15:17:15.800Z"
+      "lastSeenAt": "2026-12-23T15:17:58.261Z"
     },
     {
       "key": "github/anders/structured al",
@@ -240,9 +240,9 @@
       "projectName": "Anders",
       "match": "Anders",
       "backfillDays": 7,
-      "activityCount": 21107,
+      "activityCount": 21142,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-23T15:17:15.800Z"
+      "lastSeenAt": "2026-12-23T15:17:58.261Z"
     },
     {
       "key": "01a226dd-f957-7460-96e7-3146cd967af6",
@@ -14733,6 +14733,38 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-260b91193fbe3ef1019c3ac0",
+      "threadId": "01a226dd-f957-7460-96e7-3146cd967af6",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-23T14:30:05.708Z",
+      "endTime": "2026-12-23T15:01:22.732Z",
+      "wallSeconds": 1802,
+      "focusFactor": 0.7503,
+      "effectiveSeconds": 1352,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1802,
+          "effectiveSeconds": 1351
+        }
+      ],
+      "description": "Codex: Stanford housing and payment"
     }
   ]
 }
