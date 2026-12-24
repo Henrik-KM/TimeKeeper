@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-24T15:52:02.824Z",
+  "updatedAt": "2026-12-24T15:57:02.995Z",
   "dayStart": "2026-12-23T23:00:00.000Z",
   "rangeStart": "2026-09-25T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-24T15:52:16.400Z",
+    "observedAt": "2026-12-24T15:57:15.508Z",
     "primary": {
       "usedPercent": 37,
       "remainingPercent": 63,
@@ -14681,6 +14681,38 @@
         }
       ],
       "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-c755ee8af041fd89f782c15e",
+      "threadId": "01a23212-e881-7221-b085-e4ba670bf74f",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-24T15:28:00.555Z",
+      "endTime": "2026-12-24T15:35:19.167Z",
+      "wallSeconds": 437,
+      "focusFactor": 0.7506,
+      "effectiveSeconds": 328,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 437,
+          "effectiveSeconds": 327
+        }
+      ],
+      "description": "Codex: Stanford insurance"
     }
   ]
 }
