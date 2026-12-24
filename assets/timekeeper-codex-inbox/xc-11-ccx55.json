@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-24T21:32:02.308Z",
+  "updatedAt": "2026-12-24T21:37:02.471Z",
   "dayStart": "2026-12-23T23:00:00.000Z",
   "rangeStart": "2026-09-25T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-24T21:32:19.425Z",
+    "observedAt": "2026-12-24T21:37:17.464Z",
     "primary": {
       "usedPercent": 39,
       "remainingPercent": 61,
@@ -14872,6 +14872,52 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-066a03d3627071095dba6614",
+      "threadId": "01a2a9d8-7860-7222-85eb-db987d6dbdfa",
+      "projectKey": "Anders",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-24T20:57:46.487Z",
+      "endTime": "2026-12-24T21:16:07.779Z",
+      "wallSeconds": 1016,
+      "focusFactor": 0.75,
+      "effectiveSeconds": 762,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "unknown",
+          "effort": "unknown",
+          "baseFactor": 0.4,
+          "factor": 0.4,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.4,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 0,
+          "effectiveSeconds": 0
+        },
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 1016,
+          "effectiveSeconds": 762
+        }
+      ],
+      "description": "Codex: Fix Wiley date statement"
     }
   ]
 }
