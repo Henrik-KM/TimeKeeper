@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-24T08:22:02.161Z",
+  "updatedAt": "2026-12-24T08:27:02.321Z",
   "dayStart": "2026-12-23T23:00:00.000Z",
   "rangeStart": "2026-09-25T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-24T08:22:15.614Z",
+    "observedAt": "2026-12-24T08:27:18.089Z",
     "primary": {
       "usedPercent": 35,
       "remainingPercent": 65,
@@ -40,7 +40,7 @@
       "match": "",
       "sessionCount": 1,
       "assistantSessionCount": 1,
-      "lastSeenAt": "2026-12-24T08:22:24.722Z"
+      "lastSeenAt": "2026-12-24T08:26:33.913Z"
     },
     {
       "key": "documents/codex/2026-12-23/emergency-pleaae-help-i-forgot-to",
@@ -169,9 +169,9 @@
       "projectName": "",
       "match": "",
       "backfillDays": 7,
-      "activityCount": 46005,
+      "activityCount": 46133,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-24T08:22:24.722Z"
+      "lastSeenAt": "2026-12-24T08:26:33.913Z"
     },
     {
       "key": "01a2a4c7-bac6-7ee1-b770-8065076a3bdd",
@@ -14457,6 +14457,38 @@
         }
       ],
       "description": "Codex: Suggest Stanford email responses"
+    },
+    {
+      "id": "codex-1aec277d9ad0302b7f839e97",
+      "threadId": "01a226df-09f9-73a1-b141-15b2bd244611",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-24T08:02:46.193Z",
+      "endTime": "2026-12-24T08:07:09.932Z",
+      "wallSeconds": 252,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 126,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.2-sol",
+          "effort": "max",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 252,
+          "effectiveSeconds": 126
+        }
+      ],
+      "description": "Codex: Stanford budget"
     }
   ]
 }
