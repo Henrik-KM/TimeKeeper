@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-25T12:47:05.209Z",
+  "updatedAt": "2026-12-25T12:52:03.797Z",
   "dayStart": "2026-12-24T23:00:00.000Z",
   "rangeStart": "2026-09-26T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-25T12:47:25.700Z",
+    "observedAt": "2026-12-25T12:37:07.594Z",
     "primary": {
       "usedPercent": 42,
       "remainingPercent": 58,
@@ -80,8 +80,8 @@
       "projectName": "",
       "matchType": null,
       "match": "",
-      "sessionCount": 2,
-      "assistantSessionCount": 2,
+      "sessionCount": 1,
+      "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-23T08:44:29.065Z"
     },
     {
@@ -122,8 +122,8 @@
       "projectName": "IFLAI",
       "matchType": "githubParentFolder",
       "match": "IFLAI",
-      "sessionCount": 4,
-      "assistantSessionCount": 4,
+      "sessionCount": 3,
+      "assistantSessionCount": 3,
       "lastSeenAt": "2026-12-25T08:13:24.911Z"
     },
     {
@@ -254,23 +254,6 @@
       "activityCount": 1214,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-22T17:40:02.058Z"
-    },
-    {
-      "key": "01a284fe-103a-79d0-b2bf-7a1bd9e9bf15",
-      "sessionId": "01a284fe-103a-79d0-b2bf-7a1bd9e9bf15",
-      "title": "Audit agent logging completeness",
-      "threadSource": "user",
-      "displayPath": "GitHub/TimeKeeper",
-      "repoName": "TimeKeeper",
-      "status": "unmapped",
-      "mappingSource": null,
-      "projectId": null,
-      "projectName": "",
-      "match": "",
-      "backfillDays": 7,
-      "activityCount": 1091,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-17T18:04:41.500Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -475,23 +458,6 @@
       "activityCount": 2661,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-18T20:37:44.333Z"
-    },
-    {
-      "key": "01a28506-dd41-79b2-bd89-34a262381560",
-      "sessionId": "01a28506-dd41-79b2-bd89-34a262381560",
-      "title": "Set email agent to 6.3 Astra Max",
-      "threadSource": "user",
-      "displayPath": "GitHub/IFLAI/email-helper",
-      "repoName": "email-helper",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "projectName": "IFLAI",
-      "match": "IFLAI",
-      "backfillDays": 7,
-      "activityCount": 54,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-17T17:23:23.051Z"
     }
   ],
   "emailUsageAudit": {
@@ -9182,53 +9148,6 @@
         "output_tokens": 5471,
         "reasoning_output_tokens": 2031
       },
-      "codexBackfill": true
-    },
-    {
-      "id": "codex-0e5a7661675f0894c6b7968a",
-      "threadId": "01a28506-dd41-79b2-bd89-34a262381560",
-      "projectKey": "email-helper",
-      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
-      "timekeeperProjectName": "IFLAI",
-      "startTime": "2026-12-17T17:22:30.037Z",
-      "endTime": "2026-12-17T17:23:23.051Z",
-      "wallSeconds": 52,
-      "focusFactor": 0.3654,
-      "effectiveSeconds": 19,
-      "activityPolicyVersion": 1,
-      "focusPolicyVersion": 7,
-      "repositoryFocusMultiplier": 0.5,
-      "modelBreakdown": [
-        {
-          "role": "parent",
-          "model": "unknown",
-          "effort": "unknown",
-          "baseFactor": 0.4,
-          "factor": 0.2,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.2,
-          "repositoryMultiplier": 0.5,
-          "wallSeconds": 0,
-          "effectiveSeconds": 0
-        },
-        {
-          "role": "parent",
-          "model": "gpt-6.3-astra",
-          "effort": "high",
-          "baseFactor": 0.75,
-          "factor": 0.375,
-          "fastMode": false,
-          "fastModeMultiplier": 1,
-          "creditMultiplier": 1,
-          "creditedFactor": 0.375,
-          "repositoryMultiplier": 0.5,
-          "wallSeconds": 52,
-          "effectiveSeconds": 19
-        }
-      ],
-      "description": "Codex: Set email agent to 6.3 Astra Max",
       "codexBackfill": true
     },
     {
