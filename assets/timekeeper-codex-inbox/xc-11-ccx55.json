@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-25T07:22:02.359Z",
+  "updatedAt": "2026-12-25T07:27:02.342Z",
   "dayStart": "2026-12-24T23:00:00.000Z",
   "rangeStart": "2026-09-26T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-25T07:22:16.670Z",
+    "observedAt": "2026-12-25T07:27:16.885Z",
     "primary": {
       "usedPercent": 40,
       "remainingPercent": 60,
@@ -99,6 +99,20 @@
       "lastSeenAt": "2026-12-22T17:40:02.058Z"
     },
     {
+      "key": "github/anders/bao",
+      "displayPath": "GitHub/Anders/Bao",
+      "projectFolder": "Anders",
+      "repoName": "Bao",
+      "status": "automatic",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "matchType": "githubParentFolder",
+      "match": "Anders",
+      "sessionCount": 6,
+      "assistantSessionCount": 6,
+      "lastSeenAt": "2026-12-25T07:26:55.173Z"
+    },
+    {
       "key": "github/anders/structured al",
       "displayPath": "GitHub/Anders/Structured AL",
       "projectFolder": "Anders",
@@ -125,20 +139,6 @@
       "sessionCount": 1,
       "assistantSessionCount": 1,
       "lastSeenAt": "2026-12-24T21:16:07.779Z"
-    },
-    {
-      "key": "github/anders/bao",
-      "displayPath": "GitHub/Anders/Bao",
-      "projectFolder": "Anders",
-      "repoName": "Bao",
-      "status": "automatic",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "matchType": "githubParentFolder",
-      "match": "Anders",
-      "sessionCount": 6,
-      "assistantSessionCount": 6,
-      "lastSeenAt": "2026-12-24T20:18:13.894Z"
     },
     {
       "key": "github/iflai/email-helper",
@@ -273,6 +273,23 @@
       "lastSeenAt": "2026-12-17T18:04:41.500Z"
     },
     {
+      "key": "01a28a4e-bb1b-7223-b3a9-d498aa71c14e",
+      "sessionId": "01a28a4e-bb1b-7223-b3a9-d498aa71c14e",
+      "title": "Suggest Stanford email responses",
+      "threadSource": "user",
+      "displayPath": "GitHub/Anders/Bao",
+      "repoName": "Bao",
+      "status": "automatic",
+      "mappingSource": "githubParentFolder",
+      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "projectName": "Anders",
+      "match": "Anders",
+      "backfillDays": 7,
+      "activityCount": 1590,
+      "assistantActivity": true,
+      "lastSeenAt": "2026-12-25T07:26:55.173Z"
+    },
+    {
       "key": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
       "sessionId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
       "title": "",
@@ -390,23 +407,6 @@
       "activityCount": 6844,
       "assistantActivity": true,
       "lastSeenAt": "2026-12-24T08:14:35.596Z"
-    },
-    {
-      "key": "01a28a4e-bb1b-7223-b3a9-d498aa71c14e",
-      "sessionId": "01a28a4e-bb1b-7223-b3a9-d498aa71c14e",
-      "title": "Suggest Stanford email responses",
-      "threadSource": "user",
-      "displayPath": "GitHub/Anders/Bao",
-      "repoName": "Bao",
-      "status": "automatic",
-      "mappingSource": "githubParentFolder",
-      "projectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
-      "projectName": "Anders",
-      "match": "Anders",
-      "backfillDays": 7,
-      "activityCount": 1553,
-      "assistantActivity": true,
-      "lastSeenAt": "2026-12-24T07:35:03.592Z"
     },
     {
       "key": "01a2a1ff-3931-7381-8242-795bb89b970c",
@@ -14151,6 +14151,38 @@
           "creditedFactor": 0.5,
           "repositoryMultiplier": 1,
           "wallSeconds": 75,
+          "effectiveSeconds": 37
+        }
+      ],
+      "description": "Codex: Structured AL"
+    },
+    {
+      "id": "codex-4399734cbe5dc2bb45b884f1",
+      "threadId": "01a1b4e3-4c33-71c0-a5cd-14806a0432ea",
+      "projectKey": "Structured AL",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-25T07:05:14.227Z",
+      "endTime": "2026-12-25T07:06:28.678Z",
+      "wallSeconds": 74,
+      "focusFactor": 0.5,
+      "effectiveSeconds": 37,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "baseFactor": 0.5,
+          "factor": 0.5,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.5,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 74,
           "effectiveSeconds": 37
         }
       ],
