@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-26T15:22:02.949Z",
+  "updatedAt": "2026-12-26T15:27:03.040Z",
   "dayStart": "2026-12-25T23:00:00.000Z",
   "rangeStart": "2026-09-27T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-26T15:22:17.622Z",
+    "observedAt": "2026-12-26T15:27:19.679Z",
     "primary": {
       "usedPercent": 9,
       "remainingPercent": 91,
@@ -13787,6 +13787,38 @@
         }
       ],
       "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-88ac2c21cbdb771a3fd9149a",
+      "threadId": "01a22b7c-cf8d-7ac3-bca7-489f66058704",
+      "projectKey": "email-helper",
+      "timekeeperProjectId": "3e75fab0-bbaf-4e8c-8118-64233620e60c",
+      "timekeeperProjectName": "IFLAI",
+      "startTime": "2026-12-26T14:31:42.177Z",
+      "endTime": "2026-12-26T15:05:26.362Z",
+      "wallSeconds": 2001,
+      "focusFactor": 0.1999,
+      "effectiveSeconds": 400,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 0.5,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.1-terra",
+          "effort": "low",
+          "baseFactor": 0.4,
+          "factor": 0.2,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.2,
+          "repositoryMultiplier": 0.5,
+          "wallSeconds": 2001,
+          "effectiveSeconds": 400
+        }
+      ],
+      "description": "Codex: email-helper"
     }
   ]
 }
