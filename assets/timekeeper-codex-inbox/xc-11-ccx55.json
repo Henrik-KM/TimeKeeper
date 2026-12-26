@@ -4,7 +4,7 @@
   "schemaVersion": 2,
   "source": "timekeeper-codex-bridge",
   "machineId": "xc-11-ccx55",
-  "updatedAt": "2026-12-26T14:52:02.853Z",
+  "updatedAt": "2026-12-26T14:57:02.838Z",
   "dayStart": "2026-12-25T23:00:00.000Z",
   "rangeStart": "2026-09-27T22:00:00.000Z",
   "lookbackDays": 90,
@@ -17,7 +17,7 @@
     "01a05bde-fee1-7303-89e3-8f54b5e16505"
   ],
   "usageLimits": {
-    "observedAt": "2026-12-26T14:52:18.125Z",
+    "observedAt": "2026-12-26T14:57:19.006Z",
     "primary": {
       "usedPercent": 9,
       "remainingPercent": 91,
@@ -110,7 +110,7 @@
       "match": "IFLAI",
       "sessionCount": 3,
       "assistantSessionCount": 3,
-      "lastSeenAt": "2026-12-26T14:51:46.554Z"
+      "lastSeenAt": "2026-12-26T14:57:21.431Z"
     },
     {
       "key": "github/anders/bao",
@@ -268,9 +268,9 @@
       "projectName": "IFLAI",
       "match": "IFLAI",
       "backfillDays": 7,
-      "activityCount": 7934,
+      "activityCount": 7949,
       "assistantActivity": true,
-      "lastSeenAt": "2026-12-26T14:51:46.554Z"
+      "lastSeenAt": "2026-12-26T14:57:21.431Z"
     },
     {
       "key": "01a226dc-c1a9-7593-a17c-4212957b7044",
@@ -13752,6 +13752,38 @@
           "repositoryMultiplier": 1,
           "wallSeconds": 6161,
           "effectiveSeconds": 4620
+        }
+      ],
+      "description": "Codex: Stanford travel and arrival"
+    },
+    {
+      "id": "codex-b6b77ca4fc8f9ed07619d45c",
+      "threadId": "01a226dc-c1a9-7593-a17c-4212957b7044",
+      "projectKey": "Bao",
+      "timekeeperProjectId": "9d47c54d-348b-46ee-b6c8-e2165a146f8d",
+      "timekeeperProjectName": "Anders",
+      "startTime": "2026-12-26T13:37:50.999Z",
+      "endTime": "2026-12-26T14:39:59.477Z",
+      "wallSeconds": 2320,
+      "focusFactor": 0.75,
+      "effectiveSeconds": 1740,
+      "activityPolicyVersion": 1,
+      "focusPolicyVersion": 7,
+      "repositoryFocusMultiplier": 1,
+      "modelBreakdown": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "effort": "max",
+          "baseFactor": 0.75,
+          "factor": 0.75,
+          "fastMode": false,
+          "fastModeMultiplier": 1,
+          "creditMultiplier": 1,
+          "creditedFactor": 0.75,
+          "repositoryMultiplier": 1,
+          "wallSeconds": 2320,
+          "effectiveSeconds": 1740
         }
       ],
       "description": "Codex: Stanford travel and arrival"
